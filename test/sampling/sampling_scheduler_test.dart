@@ -144,6 +144,67 @@ void main() {
       expect(speedReadings.single.contexto, OperatingContext.paradoFrio);
     });
 
+    test('primeiro ciclo de uma sessão em rodovia não gera leitura em '
+        'parado_* — velocidade e arrefecimento são lidos antes dos demais',
+        () async {
+      // Regressão: no primeiro ciclo, os PIDs que vêm antes de
+      // `vehicle_speed` no catálogo eram classificados com os valores
+      // iniciais do agendador (0 km/h, 90 °C). Um veículo que nunca para
+      // ganhava leituras em parado_quente/parado_frio — e baselines que
+      // nunca chegavam a n = 100 (evidencias/sessoes/log_geracao.txt).
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+
+      final transport = MockTransport(
+        profile: MockProfile.rodovia,
+        minLatencyMs: 0,
+        maxLatencyMs: 1,
+      );
+      await transport.connect();
+      final client = Elm327Client(transport);
+      await client.handshake();
+
+      final discovery = await discoverSupportedPids(client);
+      final supportedCatalog = filterSupportedCatalog(discovery.valueOrNull!);
+
+      final vehicle = await LocalVehicleRepository(db).create(
+        vin: 'YV1MZ7B2XPB123456',
+        apelido: 'Meu Volvo',
+        modelo: 'V40 2019',
+        ano: 2019,
+        cilindradaL: 2.0,
+        tipoCombustivel: FuelType.flex,
+      );
+      final session = await LocalSessionRepository(db).start(
+        vehicleId: vehicle.id!,
+        iniciadaEm: DateTime.now(),
+        protocolo: 'ISO 15765-4 (CAN 11/500)',
+        adaptador: 'ELM327 v1.5',
+        origem: SessionOrigin.simulado,
+      );
+
+      final readingRepository = LocalReadingRepository(db);
+      final scheduler = SamplingScheduler(
+        client: client,
+        readingRepository: readingRepository,
+        supportedCatalog: supportedCatalog,
+      );
+
+      scheduler.attachSession(session.id!);
+      await scheduler.tick(); // ciclo 0: alta + media + baixa
+      scheduler.stop();
+
+      final readings = await readingRepository.forSession(session.id!);
+      // O ciclo 0 lê PIDs de todas as prioridades — inclusive os que vêm
+      // antes de vehicle_speed no catálogo, que eram os afetados.
+      expect(readings.map((r) => r.pidKey), contains('engine_load'));
+      expect(readings.map((r) => r.pidKey), contains('coolant_temp'));
+      expect(
+        readings.map((r) => r.contexto).toSet(),
+        {OperatingContext.rodovia},
+      );
+    });
+
     test('effectiveHzByPid mede taxa não-negativa para PIDs amostrados',
         () async {
       final db = AppDatabase(NativeDatabase.memory());

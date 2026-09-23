@@ -127,30 +127,49 @@ class SamplingScheduler {
     final duePids = _duePidsForCycle(_cycle);
     _cycle++;
 
-    for (final def in duePids) {
-      final result = await _client.readPid(def);
-      final value = result.valueOrNull;
+    // Duas etapas: primeiro as entradas do contexto (§12.2), depois o
+    // resto. As entradas só são gravadas depois que TODAS as do ciclo
+    // foram lidas — senão a própria leitura de velocidade do primeiro
+    // ciclo seria classificada com o arrefecimento inicial inventado.
+    final inputs = <(PidDefinition, double)>[];
+    for (final def in duePids.where((d) => isContextInput(d.key))) {
+      final value = (await _client.readPid(def)).valueOrNull;
       if (value == null) continue; // NO DATA/timeout — não persiste, ciclo segue
-
-      if (def.key == 'vehicle_speed') _lastKnownSpeedKmh = value;
-      if (def.key == 'coolant_temp') _lastKnownCoolantTempC = value;
-
-      final contexto = classifyContext(
-        speedKmh: _lastKnownSpeedKmh,
-        coolantTempC: _lastKnownCoolantTempC,
-      );
-
-      final reading = await _readingRepository.record(
-        sessionId: sessionId,
-        ts: DateTime.now(),
-        pidKey: def.key,
-        valor: value,
-        contexto: contexto,
-      );
-      await onReading?.call(reading);
-
-      _sampleCounts.update(def.key, (n) => n + 1, ifAbsent: () => 1);
-      _firstSampleAt.putIfAbsent(def.key, DateTime.now);
+      _observe(def.key, value);
+      inputs.add((def, value));
     }
+    for (final (def, value) in inputs) {
+      await _persist(sessionId, def, value);
+    }
+
+    for (final def in duePids.where((d) => !isContextInput(d.key))) {
+      final value = (await _client.readPid(def)).valueOrNull;
+      if (value == null) continue;
+      await _persist(sessionId, def, value);
+    }
+  }
+
+  void _observe(String pidKey, double value) {
+    if (pidKey == 'vehicle_speed') _lastKnownSpeedKmh = value;
+    if (pidKey == 'coolant_temp') _lastKnownCoolantTempC = value;
+  }
+
+  Future<void> _persist(int sessionId, PidDefinition def, double value) async {
+    final contexto = classifyContext(
+      speedKmh: _lastKnownSpeedKmh,
+      coolantTempC: _lastKnownCoolantTempC,
+    );
+
+    final reading = await _readingRepository.record(
+      sessionId: sessionId,
+      ts: DateTime.now(),
+      pidKey: def.key,
+      valor: value,
+      contexto: contexto,
+    );
+    await onReading?.call(reading);
+
+    _sampleCounts.update(def.key, (n) => n + 1, ifAbsent: () => 1);
+    _firstSampleAt.putIfAbsent(def.key, DateTime.now);
   }
 }
