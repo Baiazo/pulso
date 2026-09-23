@@ -1,0 +1,195 @@
+{
+  "estrategia": "agrupamento_ect",
+  "sessoes_para_treino": 3,
+  "sessao_ativacao": 3,
+  "ativacao": {
+    "sessoes_usadas": 3,
+    "ciclos_excluidos": 0,
+    "leituras_migradas": 64800,
+    "baselines_migradas": 48
+  },
+  "modelo": {
+    "versao": 1,
+    "features": [
+      {
+        "pid_key": "vehicle_speed",
+        "escala": 50.0,
+        "teto": null
+      },
+      {
+        "pid_key": "engine_rpm",
+        "escala": 1000.0,
+        "teto": null
+      },
+      {
+        "pid_key": "engine_load",
+        "escala": 25.0,
+        "teto": null
+      },
+      {
+        "pid_key": "run_time_since_start",
+        "escala": 300.0,
+        "teto": 899.0
+      },
+      {
+        "pid_key": "coolant_temp",
+        "escala": 20.0,
+        "teto": null
+      }
+    ],
+    "centroides": [
+      [
+        0.0,
+        0.7799985549132913,
+        0.7771052929842398,
+        0.5749999999999998,
+        2.478612716763006
+      ],
+      [
+        0.0,
+        0.7801299638989175,
+        0.7769519360090478,
+        2.0749999999999993,
+        4.0095667870036245
+      ]
+    ],
+    "raios": [
+      1.494251008528181,
+      1.0782578106950027
+    ],
+    "participacao": [
+      0.3844444444444444,
+      0.6155555555555555
+    ],
+    "silhueta": 0.6156096586388295,
+    "candidatos": [
+      {
+        "k": 2,
+        "silhueta": 0.6156096586388295,
+        "menor_participacao": 0.3844444444444444,
+        "viavel": true
+      },
+      {
+        "k": 3,
+        "silhueta": 0.5791004737582394,
+        "menor_participacao": 0.23666666666666666,
+        "viavel": true
+      },
+      {
+        "k": 4,
+        "silhueta": 0.5643067389095905,
+        "menor_participacao": 0.15777777777777777,
+        "viavel": true
+      },
+      {
+        "k": 5,
+        "silhueta": 0.5520928911848065,
+        "menor_participacao": 0.12777777777777777,
+        "viavel": true
+      },
+      {
+        "k": 6,
+        "silhueta": null,
+        "menor_participacao": 0.09333333333333334,
+        "viavel": false
+      }
+    ],
+    "pontos_treino": 2700
+  },
+  "centroides_fisicos": [
+    [
+      0.0,
+      779.9985549132913,
+      19.427632324605995,
+      172.49999999999994,
+      49.57225433526012
+    ],
+    [
+      0.0,
+      780.1299638989175,
+      19.423798400226193,
+      622.4999999999998,
+      80.19133574007249
+    ]
+  ],
+  "sessao_exportada": 11,
+  "por_sessao": [
+    {
+      "sessao": 1,
+      "perfil": "normal",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 2,
+      "perfil": "normal",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 3,
+      "perfil": "normal",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 4,
+      "perfil": "normal",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 5,
+      "perfil": "normal",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 6,
+      "perfil": "normal",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 7,
+      "perfil": "normal",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 8,
+      "perfil": "normal",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 9,
+      "perfil": "superaquecimento",
+      "leituras_em_grupo": 7360,
+      "fallback_novidade": 13340,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 10,
+      "perfil": "superaquecimento",
+      "leituras_em_grupo": 7360,
+      "fallback_novidade": 13340,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 11,
+      "perfil": "superaquecimento",
+      "leituras_em_grupo": 7360,
+      "fallback_novidade": 13340,
+      "fallback_sem_dados": 0
+    }
+  ]
+}

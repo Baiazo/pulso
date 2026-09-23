@@ -1,0 +1,119 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (108.0.0 available)
+  analyzer 13.3.0 (14.4.0 available)
+  build 4.0.10 (4.0.11 available)
+  build_config 1.3.2 (1.3.3 available)
+  build_daemon 4.1.5 (4.1.6 available)
+  build_runner 2.16.0 (2.16.1 available)
+  built_value 8.12.7 (8.13.0 available)
+  cli_util 0.5.2 (0.6.0 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.1.0 available)
+  cross_file 0.3.5+4 (0.3.5+5 available)
+  csv 6.0.0 (8.0.0 available)
+  dart_style 3.1.12 (3.1.13 available)
+  drift 2.34.3 (2.35.0 available)
+  drift_dev 2.34.5 (2.35.0 available)
+  equatable 2.1.0 (3.0.0 available)
+  flutter_foreground_task 11.0.1 (11.0.3 available)
+  flutter_riverpod 3.4.2 (3.4.3 available)
+  glob 2.1.3 (2.2.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  io 1.0.5 (1.1.0 available)
+  jni_flutter 1.0.2 (1.0.3 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mime 2.0.0 (2.1.0 available)
+  native_toolchain_c 0.19.2 (0.19.5 available)
+  objective_c 9.5.0 (9.6.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 11.3.1 (13.0.2 available)
+  permission_handler_android 12.1.0 (14.1.0 available)
+  permission_handler_platform_interface 4.4.0 (4.4.1 available)
+  platform 3.1.6 (3.2.0 available)
+  pool 1.5.2 (1.5.3 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  pubspec_parse 1.5.0 (1.6.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  riverpod 3.4.2 (3.4.3 available)
+  share_plus 11.1.0 (13.3.0 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_android 2.4.27 (2.4.28 available)
+  shared_preferences_foundation 2.5.6 (2.5.7 available)
+  source_gen 4.2.4 (4.3.0 available)
+  sqlite3 3.5.2 (3.6.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  test 1.31.1 (1.32.0 available)
+  test_api 0.7.12 (0.7.14 available)
+  test_core 0.6.18 (0.6.20 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_windows 3.1.5 (3.1.6 available)
+  vector_math 2.4.0 (2.4.3 available)
+  win32 5.15.0 (6.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+53 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Users/matheusg/AppData/Local/Temp/claude/C--Users-matheusg-Documents-IFSC/e54a0b65-060e-46e4-ae77-a35425557c5e/scratchpad/gen_regra/tool/gerar_sessoes.dart
+00:00 +0: gera as quatro sessões simuladas em evidencias/sessoes
+
+=== perfil normal (referência: normal) · contexto: regra ===
+  aquecimento 1/8 [normal] sessão 1 · 23 PIDs suportados · 21600 leituras · 0 anomalias · contextos: parado_frio=360 parado_quente=540 · 15s
+  aquecimento 2/8 [normal] sessão 2 · 23 PIDs suportados · 21600 leituras · 8 anomalias · contextos: parado_frio=360 parado_quente=540 · 13s
+  aquecimento 3/8 [normal] sessão 3 · 23 PIDs suportados · 21600 leituras · 15 anomalias · contextos: parado_frio=360 parado_quente=540 · 13s
+  aquecimento 4/8 [normal] sessão 4 · 23 PIDs suportados · 21600 leituras · 16 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  aquecimento 5/8 [normal] sessão 5 · 23 PIDs suportados · 21600 leituras · 19 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  aquecimento 6/8 [normal] sessão 6 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  aquecimento 7/8 [normal] sessão 7 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 8/8 [normal] sessão 8 · 23 PIDs suportados · 21600 leituras · 24 anomalias · contextos: parado_frio=360 parado_quente=540 · 13s
+  avaliação 1/3 [normal] sessão 9 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  avaliação 2/3 [normal] sessão 10 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  avaliação 3/3 [normal] sessão 11 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  exportado: normal.csv (21600 leituras) · normal.json (48 baselines, 26 anomalias) · origem=simulado
+
+=== perfil urbano (referência: urbano) · contexto: regra ===
+  aquecimento 1/8 [urbano] sessão 1 · 23 PIDs suportados · 22407 leituras · 0 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 11s
+  aquecimento 2/8 [urbano] sessão 2 · 23 PIDs suportados · 22407 leituras · 25 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 14s
+  aquecimento 3/8 [urbano] sessão 3 · 23 PIDs suportados · 22407 leituras · 39 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 17s
+  aquecimento 4/8 [urbano] sessão 4 · 23 PIDs suportados · 22407 leituras · 46 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 17s
+  aquecimento 5/8 [urbano] sessão 5 · 23 PIDs suportados · 22407 leituras · 52 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 17s
+  aquecimento 6/8 [urbano] sessão 6 · 23 PIDs suportados · 22407 leituras · 57 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 18s
+  aquecimento 7/8 [urbano] sessão 7 · 23 PIDs suportados · 22407 leituras · 57 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 19s
+  aquecimento 8/8 [urbano] sessão 8 · 23 PIDs suportados · 22407 leituras · 57 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 19s
+  avaliação 1/3 [urbano] sessão 9 · 23 PIDs suportados · 22407 leituras · 59 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 17s
+  avaliação 2/3 [urbano] sessão 10 · 23 PIDs suportados · 22407 leituras · 60 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 16s
+  avaliação 3/3 [urbano] sessão 11 · 23 PIDs suportados · 22407 leituras · 62 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 14s
+  exportado: urbano.csv (22407 leituras) · urbano.json (73 baselines, 62 anomalias) · origem=simulado
+
+=== perfil rodovia (referência: rodovia) · contexto: regra ===
+  aquecimento 1/8 [rodovia] sessão 1 · 23 PIDs suportados · 22500 leituras · 0 anomalias · contextos: rodovia=900 · 16s
+  aquecimento 2/8 [rodovia] sessão 2 · 23 PIDs suportados · 22500 leituras · 28 anomalias · contextos: rodovia=900 · 17s
+  aquecimento 3/8 [rodovia] sessão 3 · 23 PIDs suportados · 22500 leituras · 41 anomalias · contextos: rodovia=900 · 18s
+  aquecimento 4/8 [rodovia] sessão 4 · 23 PIDs suportados · 22500 leituras · 48 anomalias · contextos: rodovia=900 · 18s
+  aquecimento 5/8 [rodovia] sessão 5 · 23 PIDs suportados · 22500 leituras · 54 anomalias · contextos: rodovia=900 · 17s
+  aquecimento 6/8 [rodovia] sessão 6 · 23 PIDs suportados · 22500 leituras · 59 anomalias · contextos: rodovia=900 · 15s
+  aquecimento 7/8 [rodovia] sessão 7 · 23 PIDs suportados · 22500 leituras · 62 anomalias · contextos: rodovia=900 · 13s
+  aquecimento 8/8 [rodovia] sessão 8 · 23 PIDs suportados · 22500 leituras · 65 anomalias · contextos: rodovia=900 · 16s
+  avaliação 1/3 [rodovia] sessão 9 · 23 PIDs suportados · 22500 leituras · 68 anomalias · contextos: rodovia=900 · 14s
+  avaliação 2/3 [rodovia] sessão 10 · 23 PIDs suportados · 22500 leituras · 70 anomalias · contextos: rodovia=900 · 16s
+  avaliação 3/3 [rodovia] sessão 11 · 23 PIDs suportados · 22500 leituras · 72 anomalias · contextos: rodovia=900 · 13s
+  exportado: rodovia.csv (22500 leituras) · rodovia.json (25 baselines, 72 anomalias) · origem=simulado
+
+=== perfil superaquecimento (referência: normal) · contexto: regra ===
+  aquecimento 1/8 [normal] sessão 1 · 23 PIDs suportados · 21600 leituras · 0 anomalias · contextos: parado_frio=360 parado_quente=540 · 13s
+  aquecimento 2/8 [normal] sessão 2 · 23 PIDs suportados · 21600 leituras · 8 anomalias · contextos: parado_frio=360 parado_quente=540 · 15s
+  aquecimento 3/8 [normal] sessão 3 · 23 PIDs suportados · 21600 leituras · 15 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 4/8 [normal] sessão 4 · 23 PIDs suportados · 21600 leituras · 16 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 5/8 [normal] sessão 5 · 23 PIDs suportados · 21600 leituras · 19 anomalias · contextos: parado_frio=360 parado_quente=540 · 14s
+  aquecimento 6/8 [normal] sessão 6 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 18s
+  aquecimento 7/8 [normal] sessão 7 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 17s
+  aquecimento 8/8 [normal] sessão 8 · 23 PIDs suportados · 21600 leituras · 24 anomalias · contextos: parado_frio=360 parado_quente=540 · 17s
+  avaliação 1/3 [superaquecimento] sessão 9 · 23 PIDs suportados · 21600 leituras · 1409 anomalias · contextos: parado_frio=155 parado_quente=745 · 16s
+  avaliação 2/3 [superaquecimento] sessão 10 · 23 PIDs suportados · 21600 leituras · 1407 anomalias · contextos: parado_frio=155 parado_quente=745 · 18s
+  avaliação 3/3 [superaquecimento] sessão 11 · 23 PIDs suportados · 21600 leituras · 1393 anomalias · contextos: parado_frio=155 parado_quente=745 · 18s
+  exportado: superaquecimento.csv (21600 leituras) · superaquecimento.json (48 baselines, 1393 anomalias) · origem=simulado
+
+Concluído em 691s.
+11:31 +1: All tests passed!

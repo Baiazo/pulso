@@ -1,0 +1,195 @@
+{
+  "estrategia": "agrupamento_ect",
+  "sessoes_para_treino": 3,
+  "sessao_ativacao": 3,
+  "ativacao": {
+    "sessoes_usadas": 3,
+    "ciclos_excluidos": 0,
+    "leituras_migradas": 67500,
+    "baselines_migradas": 50
+  },
+  "modelo": {
+    "versao": 1,
+    "features": [
+      {
+        "pid_key": "vehicle_speed",
+        "escala": 50.0,
+        "teto": null
+      },
+      {
+        "pid_key": "engine_rpm",
+        "escala": 1000.0,
+        "teto": null
+      },
+      {
+        "pid_key": "engine_load",
+        "escala": 25.0,
+        "teto": null
+      },
+      {
+        "pid_key": "run_time_since_start",
+        "escala": 300.0,
+        "teto": 899.0
+      },
+      {
+        "pid_key": "coolant_temp",
+        "escala": 20.0,
+        "teto": null
+      }
+    ],
+    "centroides": [
+      [
+        2.0046820809248524,
+        2.825141618497109,
+        1.772911708035826,
+        0.5749999999999998,
+        2.478612716763006
+      ],
+      [
+        2.0179783393501802,
+        2.8372355595667793,
+        1.774162950378706,
+        2.0749999999999993,
+        4.0095667870036245
+      ]
+    ],
+    "raios": [
+      1.7039890063112602,
+      1.2876422466193382
+    ],
+    "participacao": [
+      0.3844444444444444,
+      0.6155555555555555
+    ],
+    "silhueta": 0.5072699773028069,
+    "candidatos": [
+      {
+        "k": 2,
+        "silhueta": 0.5072699773028069,
+        "menor_participacao": 0.3844444444444444,
+        "viavel": true
+      },
+      {
+        "k": 3,
+        "silhueta": 0.4044372667138972,
+        "menor_participacao": 0.23666666666666666,
+        "viavel": true
+      },
+      {
+        "k": 4,
+        "silhueta": 0.3470163888042025,
+        "menor_participacao": 0.14222222222222222,
+        "viavel": true
+      },
+      {
+        "k": 5,
+        "silhueta": 0.2893348821223844,
+        "menor_participacao": 0.10666666666666667,
+        "viavel": true
+      },
+      {
+        "k": 6,
+        "silhueta": 0.31830077542650126,
+        "menor_participacao": 0.11333333333333333,
+        "viavel": true
+      }
+    ],
+    "pontos_treino": 2700
+  },
+  "centroides_fisicos": [
+    [
+      100.23410404624262,
+      2825.141618497109,
+      44.322792700895654,
+      172.49999999999994,
+      49.57225433526012
+    ],
+    [
+      100.89891696750901,
+      2837.235559566779,
+      44.35407375946765,
+      622.4999999999998,
+      80.19133574007249
+    ]
+  ],
+  "sessao_exportada": 11,
+  "por_sessao": [
+    {
+      "sessao": 1,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 2,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 3,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 4,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 5,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 6,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 7,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 8,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 9,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 10,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 11,
+      "perfil": "rodovia",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+00:00 +0: loading C:/Users/matheusg/Documents/IFSC/tool/gerar_sessoes.dart
+00:00 +0: gera as quatro sessões simuladas em evidencias/sessoes
+
+=== perfil normal (referência: normal) ===
+  aquecimento 1/8 [normal] sessão 1 · 23 PIDs suportados · 21600 leituras · 0 anomalias · contextos: parado_frio=360 parado_quente=540 · 26s
+  aquecimento 2/8 [normal] sessão 2 · 23 PIDs suportados · 21600 leituras · 8 anomalias · contextos: parado_frio=360 parado_quente=540 · 24s
+  aquecimento 3/8 [normal] sessão 3 · 23 PIDs suportados · 21600 leituras · 15 anomalias · contextos: parado_frio=360 parado_quente=540 · 22s
+  aquecimento 4/8 [normal] sessão 4 · 23 PIDs suportados · 21600 leituras · 16 anomalias · contextos: parado_frio=360 parado_quente=540 · 23s
+  aquecimento 5/8 [normal] sessão 5 · 23 PIDs suportados · 21600 leituras · 19 anomalias · contextos: parado_frio=360 parado_quente=540 · 21s
+  aquecimento 6/8 [normal] sessão 6 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 22s
+  aquecimento 7/8 [normal] sessão 7 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 19s
+  aquecimento 8/8 [normal] sessão 8 · 23 PIDs suportados · 21600 leituras · 24 anomalias · contextos: parado_frio=360 parado_quente=540 · 17s
+  avaliação 1/3 [normal] sessão 9 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: parado_frio=360 parado_quente=540 · 23s
+  avaliação 2/3 [normal] sessão 10 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: parado_frio=360 parado_quente=540 · 29s
+  avaliação 3/3 [normal] sessão 11 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: parado_frio=360 parado_quente=540 · 27s
+  exportado: normal.csv (21600 leituras) · normal.json (48 baselines, 26 anomalias) · origem=simulado
+
+=== perfil urbano (referência: urbano) ===
+  aquecimento 1/8 [urbano] sessão 1 · 23 PIDs suportados · 22407 leituras · 0 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 13s
+  aquecimento 2/8 [urbano] sessão 2 · 23 PIDs suportados · 22407 leituras · 25 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 17s
+  aquecimento 3/8 [urbano] sessão 3 · 23 PIDs suportados · 22407 leituras · 39 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 15s
+  aquecimento 4/8 [urbano] sessão 4 · 23 PIDs suportados · 22407 leituras · 46 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 15s
+  aquecimento 5/8 [urbano] sessão 5 · 23 PIDs suportados · 22407 leituras · 52 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 17s
+  aquecimento 6/8 [urbano] sessão 6 · 23 PIDs suportados · 22407 leituras · 57 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 15s
+  aquecimento 7/8 [urbano] sessão 7 · 23 PIDs suportados · 22407 leituras · 57 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 14s
+  aquecimento 8/8 [urbano] sessão 8 · 23 PIDs suportados · 22407 leituras · 57 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 13s
+  avaliação 1/3 [urbano] sessão 9 · 23 PIDs suportados · 22407 leituras · 59 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 13s
+  avaliação 2/3 [urbano] sessão 10 · 23 PIDs suportados · 22407 leituras · 60 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 13s
+  avaliação 3/3 [urbano] sessão 11 · 23 PIDs suportados · 22407 leituras · 62 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 12s
+  exportado: urbano.csv (22407 leituras) · urbano.json (73 baselines, 62 anomalias) · origem=simulado
+
+=== perfil rodovia (referência: rodovia) ===
+  aquecimento 1/8 [rodovia] sessão 1 · 23 PIDs suportados · 22500 leituras · 0 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 2/8 [rodovia] sessão 2 · 23 PIDs suportados · 22500 leituras · 28 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 3/8 [rodovia] sessão 3 · 23 PIDs suportados · 22500 leituras · 41 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 4/8 [rodovia] sessão 4 · 23 PIDs suportados · 22500 leituras · 48 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 5/8 [rodovia] sessão 5 · 23 PIDs suportados · 22500 leituras · 54 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 6/8 [rodovia] sessão 6 · 23 PIDs suportados · 22500 leituras · 59 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 7/8 [rodovia] sessão 7 · 23 PIDs suportados · 22500 leituras · 62 anomalias · contextos: rodovia=900 · 12s
+  aquecimento 8/8 [rodovia] sessão 8 · 23 PIDs suportados · 22500 leituras · 65 anomalias · contextos: rodovia=900 · 12s
+  avaliação 1/3 [rodovia] sessão 9 · 23 PIDs suportados · 22500 leituras · 68 anomalias · contextos: rodovia=900 · 12s
+  avaliação 2/3 [rodovia] sessão 10 · 23 PIDs suportados · 22500 leituras · 70 anomalias · contextos: rodovia=900 · 12s
+  avaliação 3/3 [rodovia] sessão 11 · 23 PIDs suportados · 22500 leituras · 72 anomalias · contextos: rodovia=900 · 13s
+  exportado: rodovia.csv (22500 leituras) · rodovia.json (32 baselines, 72 anomalias) · origem=simulado
+  AVISO: 7 baseline(s) abaixo de minSamplesForEvaluation (100), nunca avaliadas: engine_load@parado_quente=11, coolant_temp@parado_frio=11, short_fuel_trim_1@parado_frio=11, long_fuel_trim_1@parado_frio=11, fuel_pressure@parado_frio=11, intake_map@parado_frio=11, engine_rpm@parado_frio=11
+
+=== perfil superaquecimento (referência: normal) ===
+  aquecimento 1/8 [normal] sessão 1 · 23 PIDs suportados · 21600 leituras · 0 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 2/8 [normal] sessão 2 · 23 PIDs suportados · 21600 leituras · 8 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 3/8 [normal] sessão 3 · 23 PIDs suportados · 21600 leituras · 15 anomalias · contextos: parado_frio=360 parado_quente=540 · 13s
+  aquecimento 4/8 [normal] sessão 4 · 23 PIDs suportados · 21600 leituras · 16 anomalias · contextos: parado_frio=360 parado_quente=540 · 25s
+  aquecimento 5/8 [normal] sessão 5 · 23 PIDs suportados · 21600 leituras · 19 anomalias · contextos: parado_frio=360 parado_quente=540 · 41s
+  aquecimento 6/8 [normal] sessão 6 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 33s
+  aquecimento 7/8 [normal] sessão 7 · 23 PIDs suportados · 21600 leituras · 23 anomalias · contextos: parado_frio=360 parado_quente=540 · 44s
+  aquecimento 8/8 [normal] sessão 8 · 23 PIDs suportados · 21600 leituras · 24 anomalias · contextos: parado_frio=360 parado_quente=540 · 35s
+  avaliação 1/3 [superaquecimento] sessão 9 · 23 PIDs suportados · 21600 leituras · 1409 anomalias · contextos: parado_frio=155 parado_quente=745 · 39s
+  avaliação 2/3 [superaquecimento] sessão 10 · 23 PIDs suportados · 21600 leituras · 1407 anomalias · contextos: parado_frio=155 parado_quente=745 · 41s
+  avaliação 3/3 [superaquecimento] sessão 11 · 23 PIDs suportados · 21600 leituras · 1393 anomalias · contextos: parado_frio=155 parado_quente=745 · 43s
+  exportado: superaquecimento.csv (21600 leituras) · superaquecimento.json (48 baselines, 1393 anomalias) · origem=simulado
+
+Concluído em 924s.
+15:24 +1: All tests passed!

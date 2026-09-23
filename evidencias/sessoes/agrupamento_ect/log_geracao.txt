@@ -1,0 +1,135 @@
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 103.0.0 (108.0.0 available)
+  analyzer 13.3.0 (14.4.0 available)
+  build 4.0.10 (4.0.11 available)
+  build_config 1.3.2 (1.3.3 available)
+  build_daemon 4.1.5 (4.1.6 available)
+  build_runner 2.16.0 (2.16.1 available)
+  built_value 8.12.7 (8.13.0 available)
+  cli_util 0.5.2 (0.6.0 available)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.1.0 available)
+  cross_file 0.3.5+4 (0.3.5+5 available)
+  csv 6.0.0 (8.0.0 available)
+  dart_style 3.1.12 (3.1.13 available)
+  drift 2.34.3 (2.35.0 available)
+  drift_dev 2.34.5 (2.35.0 available)
+  equatable 2.1.0 (3.0.0 available)
+  flutter_foreground_task 11.0.1 (11.0.3 available)
+  flutter_riverpod 3.4.2 (3.4.3 available)
+  glob 2.1.3 (2.2.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  io 1.0.5 (1.1.0 available)
+  jni_flutter 1.0.2 (1.0.3 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  mime 2.0.0 (2.1.0 available)
+  native_toolchain_c 0.19.2 (0.19.5 available)
+  objective_c 9.5.0 (9.6.0 available)
+  package_config 2.2.0 (3.0.0 available)
+  permission_handler 11.3.1 (13.0.2 available)
+  permission_handler_android 12.1.0 (14.1.0 available)
+  permission_handler_platform_interface 4.4.0 (4.4.1 available)
+  platform 3.1.6 (3.2.0 available)
+  pool 1.5.2 (1.5.3 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  pubspec_parse 1.5.0 (1.6.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  riverpod 3.4.2 (3.4.3 available)
+  share_plus 11.1.0 (13.3.0 available)
+  share_plus_platform_interface 6.1.0 (7.2.0 available)
+  shared_preferences_android 2.4.27 (2.4.28 available)
+  shared_preferences_foundation 2.5.6 (2.5.7 available)
+  source_gen 4.2.4 (4.3.0 available)
+  sqlite3 3.5.2 (3.6.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  stream_transform 2.1.1 (2.1.2 available)
+  test 1.31.1 (1.32.0 available)
+  test_api 0.7.12 (0.7.14 available)
+  test_core 0.6.18 (0.6.20 available)
+  url_launcher_linux 3.2.2 (3.2.3 available)
+  url_launcher_windows 3.1.5 (3.1.6 available)
+  vector_math 2.4.0 (2.4.3 available)
+  win32 5.15.0 (6.4.0 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+53 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/Users/matheusg/AppData/Local/Temp/claude/C--Users-matheusg-Documents-IFSC/e54a0b65-060e-46e4-ae77-a35425557c5e/scratchpad/gen_agrupamento_ect/tool/gerar_sessoes.dart
+00:00 +0: gera as quatro sessões simuladas em evidencias/sessoes/agrupamento_ect
+
+=== perfil normal (referência: normal) · contexto: agrupamento_ect ===
+  aquecimento 1/8 [normal] sessão 1 · 23 PIDs suportados · 21600 leituras · 0 anomalias · contextos: parado_frio=360 parado_quente=540 · 14s
+  aquecimento 2/8 [normal] sessão 2 · 23 PIDs suportados · 21600 leituras · 8 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 3/8 [normal] sessão 3 · 23 PIDs suportados · 21600 leituras · 15 anomalias · contextos: parado_frio=360 parado_quente=540 · 13s
+  AGRUPAMENTO ativado após a sessão 3: k=2, silhueta=0.616, 2700 pontos de 3 sessões (0 ciclos excluídos) · candidatos: k=2:0.616 k=3:0.579 k=4:0.564 k=5:0.552 k=6:inviável(9.3%)
+    participação: 38.4% 61.6%
+    centróides (vehicle_speed/engine_rpm/engine_load/run_time_since_start/coolant_temp): g1_0=0.0/780.0/19.4/172.5/49.6 g1_1=0.0/780.1/19.4/622.5/80.2
+    migração: 64800 leituras reprocessadas, 48 baselines de grupo criadas
+  aquecimento 4/8 [normal] sessão 4 · 23 PIDs suportados · 21600 leituras · 19 anomalias · contextos: g1_0=346 g1_1=554 · 12s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 5/8 [normal] sessão 5 · 23 PIDs suportados · 21600 leituras · 22 anomalias · contextos: g1_0=346 g1_1=554 · 11s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 6/8 [normal] sessão 6 · 23 PIDs suportados · 21600 leituras · 25 anomalias · contextos: g1_0=346 g1_1=554 · 11s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 7/8 [normal] sessão 7 · 23 PIDs suportados · 21600 leituras · 24 anomalias · contextos: g1_0=346 g1_1=554 · 14s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 8/8 [normal] sessão 8 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: g1_0=346 g1_1=554 · 12s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 1/3 [normal] sessão 9 · 23 PIDs suportados · 21600 leituras · 29 anomalias · contextos: g1_0=346 g1_1=554 · 11s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 2/3 [normal] sessão 10 · 23 PIDs suportados · 21600 leituras · 29 anomalias · contextos: g1_0=346 g1_1=554 · 12s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 3/3 [normal] sessão 11 · 23 PIDs suportados · 21600 leituras · 29 anomalias · contextos: g1_0=346 g1_1=554 · 12s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  exportado: normal.csv (21600 leituras) · normal.json (96 baselines, 29 anomalias) · origem=simulado
+
+=== perfil urbano (referência: urbano) · contexto: agrupamento_ect ===
+  aquecimento 1/8 [urbano] sessão 1 · 23 PIDs suportados · 22407 leituras · 0 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 13s
+  aquecimento 2/8 [urbano] sessão 2 · 23 PIDs suportados · 22407 leituras · 25 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 16s
+  aquecimento 3/8 [urbano] sessão 3 · 23 PIDs suportados · 22407 leituras · 39 anomalias · contextos: urbano=807 parado_frio=36 parado_quente=57 · 16s
+  AGRUPAMENTO ativado após a sessão 3: k=2, silhueta=0.447, 2700 pontos de 3 sessões (0 ciclos excluídos) · candidatos: k=2:0.447 k=3:0.332 k=4:0.304 k=5:0.297 k=6:inviável(7.3%)
+    participação: 63.1% 36.9%
+    centróides (vehicle_speed/engine_rpm/engine_load/run_time_since_start/coolant_temp): g1_0=26.3/1466.7/41.5/615.5/79.9 g1_1=29.0/1522.9/42.4/165.5/48.8
+    migração: 67221 leituras reprocessadas, 50 baselines de grupo criadas
+  aquecimento 4/8 [urbano] sessão 4 · 23 PIDs suportados · 22407 leituras · 20 anomalias · contextos: g1_1=332 g1_0=568 · 17s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 5/8 [urbano] sessão 5 · 23 PIDs suportados · 22407 leituras · 23 anomalias · contextos: g1_1=332 g1_0=568 · 19s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 6/8 [urbano] sessão 6 · 23 PIDs suportados · 22407 leituras · 27 anomalias · contextos: g1_1=332 g1_0=568 · 20s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 7/8 [urbano] sessão 7 · 23 PIDs suportados · 22407 leituras · 26 anomalias · contextos: g1_1=332 g1_0=568 · 20s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 8/8 [urbano] sessão 8 · 23 PIDs suportados · 22407 leituras · 28 anomalias · contextos: g1_1=332 g1_0=568 · 18s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 1/3 [urbano] sessão 9 · 23 PIDs suportados · 22407 leituras · 31 anomalias · contextos: g1_1=332 g1_0=568 · 17s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 2/3 [urbano] sessão 10 · 23 PIDs suportados · 22407 leituras · 30 anomalias · contextos: g1_1=332 g1_0=568 · 14s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 3/3 [urbano] sessão 11 · 23 PIDs suportados · 22407 leituras · 31 anomalias · contextos: g1_1=332 g1_0=568 · 16s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  exportado: urbano.csv (22407 leituras) · urbano.json (123 baselines, 31 anomalias) · origem=simulado
+
+=== perfil rodovia (referência: rodovia) · contexto: agrupamento_ect ===
+  aquecimento 1/8 [rodovia] sessão 1 · 23 PIDs suportados · 22500 leituras · 0 anomalias · contextos: rodovia=900 · 18s
+  aquecimento 2/8 [rodovia] sessão 2 · 23 PIDs suportados · 22500 leituras · 28 anomalias · contextos: rodovia=900 · 18s
+  aquecimento 3/8 [rodovia] sessão 3 · 23 PIDs suportados · 22500 leituras · 41 anomalias · contextos: rodovia=900 · 18s
+  AGRUPAMENTO ativado após a sessão 3: k=2, silhueta=0.507, 2700 pontos de 3 sessões (0 ciclos excluídos) · candidatos: k=2:0.507 k=3:0.404 k=4:0.347 k=5:0.289 k=6:0.318
+    participação: 38.4% 61.6%
+    centróides (vehicle_speed/engine_rpm/engine_load/run_time_since_start/coolant_temp): g1_0=100.2/2825.1/44.3/172.5/49.6 g1_1=100.9/2837.2/44.4/622.5/80.2
+    migração: 67500 leituras reprocessadas, 50 baselines de grupo criadas
+  aquecimento 4/8 [rodovia] sessão 4 · 23 PIDs suportados · 22500 leituras · 19 anomalias · contextos: g1_0=346 g1_1=554 · 17s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 5/8 [rodovia] sessão 5 · 23 PIDs suportados · 22500 leituras · 22 anomalias · contextos: g1_0=346 g1_1=554 · 15s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 6/8 [rodovia] sessão 6 · 23 PIDs suportados · 22500 leituras · 25 anomalias · contextos: g1_0=346 g1_1=554 · 14s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 7/8 [rodovia] sessão 7 · 23 PIDs suportados · 22500 leituras · 24 anomalias · contextos: g1_0=346 g1_1=554 · 16s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 8/8 [rodovia] sessão 8 · 23 PIDs suportados · 22500 leituras · 26 anomalias · contextos: g1_0=346 g1_1=554 · 14s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 1/3 [rodovia] sessão 9 · 23 PIDs suportados · 22500 leituras · 29 anomalias · contextos: g1_0=346 g1_1=554 · 16s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 2/3 [rodovia] sessão 10 · 23 PIDs suportados · 22500 leituras · 29 anomalias · contextos: g1_0=346 g1_1=554 · 13s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 3/3 [rodovia] sessão 11 · 23 PIDs suportados · 22500 leituras · 29 anomalias · contextos: g1_0=346 g1_1=554 · 15s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  exportado: rodovia.csv (22500 leituras) · rodovia.json (75 baselines, 29 anomalias) · origem=simulado
+
+=== perfil superaquecimento (referência: normal) · contexto: agrupamento_ect ===
+  aquecimento 1/8 [normal] sessão 1 · 23 PIDs suportados · 21600 leituras · 0 anomalias · contextos: parado_frio=360 parado_quente=540 · 14s
+  aquecimento 2/8 [normal] sessão 2 · 23 PIDs suportados · 21600 leituras · 8 anomalias · contextos: parado_frio=360 parado_quente=540 · 12s
+  aquecimento 3/8 [normal] sessão 3 · 23 PIDs suportados · 21600 leituras · 15 anomalias · contextos: parado_frio=360 parado_quente=540 · 11s
+  AGRUPAMENTO ativado após a sessão 3: k=2, silhueta=0.616, 2700 pontos de 3 sessões (0 ciclos excluídos) · candidatos: k=2:0.616 k=3:0.579 k=4:0.564 k=5:0.552 k=6:inviável(9.3%)
+    participação: 38.4% 61.6%
+    centróides (vehicle_speed/engine_rpm/engine_load/run_time_since_start/coolant_temp): g1_0=0.0/780.0/19.4/172.5/49.6 g1_1=0.0/780.1/19.4/622.5/80.2
+    migração: 64800 leituras reprocessadas, 48 baselines de grupo criadas
+  aquecimento 4/8 [normal] sessão 4 · 23 PIDs suportados · 21600 leituras · 19 anomalias · contextos: g1_0=346 g1_1=554 · 18s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 5/8 [normal] sessão 5 · 23 PIDs suportados · 21600 leituras · 22 anomalias · contextos: g1_0=346 g1_1=554 · 17s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 6/8 [normal] sessão 6 · 23 PIDs suportados · 21600 leituras · 25 anomalias · contextos: g1_0=346 g1_1=554 · 17s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 7/8 [normal] sessão 7 · 23 PIDs suportados · 21600 leituras · 24 anomalias · contextos: g1_0=346 g1_1=554 · 17s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  aquecimento 8/8 [normal] sessão 8 · 23 PIDs suportados · 21600 leituras · 26 anomalias · contextos: g1_0=346 g1_1=554 · 18s · leituras em grupo 20700, na regra por novidade 0, por falta de dado 0
+  avaliação 1/3 [superaquecimento] sessão 9 · 23 PIDs suportados · 21600 leituras · 1328 anomalias · contextos: g1_0=197 parado_quente=580 g1_1=123 · 19s · leituras em grupo 7360, na regra por novidade 13340, por falta de dado 0
+  avaliação 2/3 [superaquecimento] sessão 10 · 23 PIDs suportados · 21600 leituras · 1334 anomalias · contextos: g1_0=197 parado_quente=580 g1_1=123 · 19s · leituras em grupo 7360, na regra por novidade 13340, por falta de dado 0
+  avaliação 3/3 [superaquecimento] sessão 11 · 23 PIDs suportados · 21600 leituras · 1328 anomalias · contextos: g1_0=197 parado_quente=580 g1_1=123 · 21s · leituras em grupo 7360, na regra por novidade 13340, por falta de dado 0
+  exportado: superaquecimento.csv (21600 leituras) · superaquecimento.json (96 baselines, 1328 anomalias) · origem=simulado
+
+Concluído em 725s.
+12:05 +1: All tests passed!

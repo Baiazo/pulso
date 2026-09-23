@@ -1,0 +1,1134 @@
+{
+ "descricao": "Estado ANTES da correcao do piso de sigma (piso = valor declarado no §12.4). Capturado de evidencias/sessoes/*.json antes de regenerar.",
+ "perfis": {
+  "normal": {
+   "total_anomalias": 382,
+   "grupos": [
+    {
+     "pid_key": "fuel_level",
+     "contexto": "parado_quente",
+     "tipo": "pontual",
+     "ocorrencias": 356,
+     "z_min": -7.843137254901933,
+     "z_max": -7.843137254901933
+    },
+    {
+     "pid_key": "catalyst_temp_b1s1",
+     "contexto": "parado_quente",
+     "tipo": "pontual",
+     "ocorrencias": 26,
+     "z_min": -4.269825651357929,
+     "z_max": -3.0589568343403624
+    }
+   ],
+   "baselines": {
+    "engine_load|parado_quente": {
+     "n": 5940,
+     "media": 19.424836601307238,
+     "m2": 1587.4509803921574
+    },
+    "coolant_temp|parado_frio": {
+     "n": 3960,
+     "media": 50.327777777777804,
+     "m2": 731470.5444444431
+    },
+    "short_fuel_trim_1|parado_frio": {
+     "n": 3960,
+     "media": 3.8349668230056115e-17,
+     "m2": 5102.539062499986
+    },
+    "long_fuel_trim_1|parado_frio": {
+     "n": 3960,
+     "media": 0.0021701388888888838,
+     "m2": 1792.5838894314272
+    },
+    "fuel_pressure|parado_frio": {
+     "n": 3960,
+     "media": 339.0,
+     "m2": 0.0
+    },
+    "intake_map|parado_frio": {
+     "n": 3960,
+     "media": 35.85555555555558,
+     "m2": 489.3777777777777
+    },
+    "engine_rpm|parado_frio": {
+     "n": 3960,
+     "media": 780.131944444443,
+     "m2": 445048.8090277783
+    },
+    "vehicle_speed|parado_frio": {
+     "n": 3960,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "timing_advance|parado_frio": {
+     "n": 3960,
+     "media": 10.0,
+     "m2": 0.0
+    },
+    "intake_air_temp|parado_frio": {
+     "n": 3960,
+     "media": 30.422222222222203,
+     "m2": 8556.044444444455
+    },
+    "maf_rate|parado_frio": {
+     "n": 3960,
+     "media": 2.5293611111111085,
+     "m2": 7.78088361111109
+    },
+    "throttle_position|parado_frio": {
+     "n": 3960,
+     "media": 9.24291938997819,
+     "m2": 1353.7720534837101
+    },
+    "run_time_since_start|parado_frio": {
+     "n": 3960,
+     "media": 179.50000000000014,
+     "m2": 42767669.99999999
+    },
+    "distance_with_mil|parado_frio": {
+     "n": 3960,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|parado_frio": {
+     "n": 3960,
+     "media": 71.81917211328988,
+     "m2": 72.83523431159031
+    },
+    "barometric_pressure|parado_frio": {
+     "n": 3960,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|parado_frio": {
+     "n": 3960,
+     "media": 321.7791666666668,
+     "m2": 41055000.73125003
+    },
+    "control_module_voltage|parado_frio": {
+     "n": 3960,
+     "media": 14.201350000000003,
+     "m2": 4.962098900000005
+    },
+    "absolute_load|parado_frio": {
+     "n": 3960,
+     "media": 23.413943355119834,
+     "m2": 996.0288777820509
+    },
+    "commanded_equiv_ratio|parado_frio": {
+     "n": 3960,
+     "media": 1.0004269070095495,
+     "m2": 0.7831794708139388
+    },
+    "ambient_air_temp|parado_frio": {
+     "n": 3960,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|parado_frio": {
+     "n": 3960,
+     "media": 47.388888888888836,
+     "m2": 718669.1111111111
+    },
+    "fuel_rate|parado_frio": {
+     "n": 3960,
+     "media": 3.313888888888892,
+     "m2": 13.481111111111124
+    },
+    "consumo_lh|parado_frio": {
+     "n": 3960,
+     "media": 3.313888888888892,
+     "m2": 13.481111111111124
+    },
+    "engine_load|parado_frio": {
+     "n": 3960,
+     "media": 19.42592592592594,
+     "m2": 1078.4830620701482
+    },
+    "coolant_temp|parado_quente": {
+     "n": 5940,
+     "media": 80.48148148148152,
+     "m2": 137618.96296296336
+    },
+    "short_fuel_trim_1|parado_quente": {
+     "n": 5940,
+     "media": 0.1085069444444447,
+     "m2": 7563.730875651037
+    },
+    "long_fuel_trim_1|parado_quente": {
+     "n": 5940,
+     "media": 0.03327546296296302,
+     "m2": 2712.5391077112386
+    },
+    "fuel_pressure|parado_quente": {
+     "n": 5940,
+     "media": 339.0,
+     "m2": 0.0
+    },
+    "intake_map|parado_quente": {
+     "n": 5940,
+     "media": 35.848148148148056,
+     "m2": 765.0296296296319
+    },
+    "engine_rpm|parado_quente": {
+     "n": 5940,
+     "media": 780.0444444444465,
+     "m2": 670633.5166666661
+    },
+    "vehicle_speed|parado_quente": {
+     "n": 5940,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "timing_advance|parado_quente": {
+     "n": 5940,
+     "media": 10.0,
+     "m2": 0.0
+    },
+    "intake_air_temp|parado_quente": {
+     "n": 5940,
+     "media": 30.03148148148146,
+     "m2": 12787.112962963021
+    },
+    "maf_rate|parado_quente": {
+     "n": 5940,
+     "media": 2.529,
+     "m2": 11.79045999999999
+    },
+    "throttle_position|parado_quente": {
+     "n": 5940,
+     "media": 9.239651416122017,
+     "m2": 2045.1851851851886
+    },
+    "run_time_since_start|parado_quente": {
+     "n": 5940,
+     "media": 629.4999999999987,
+     "m2": 144341505.00000024
+    },
+    "distance_with_mil|parado_quente": {
+     "n": 5940,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|parado_quente": {
+     "n": 1980,
+     "media": 71.76470588235294,
+     "m2": 0.0
+    },
+    "barometric_pressure|parado_quente": {
+     "n": 5940,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|parado_quente": {
+     "n": 5700,
+     "media": 419.002210526316,
+     "m2": 11040.232147368743
+    },
+    "control_module_voltage|parado_quente": {
+     "n": 5940,
+     "media": 14.199879629629633,
+     "m2": 7.369990935185188
+    },
+    "absolute_load|parado_quente": {
+     "n": 5940,
+     "media": 23.409586056644887,
+     "m2": 1513.32820709983
+    },
+    "commanded_equiv_ratio|parado_quente": {
+     "n": 5940,
+     "media": 0.9997167516637709,
+     "m2": 1.1922068031159843
+    },
+    "ambient_air_temp|parado_quente": {
+     "n": 5940,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|parado_quente": {
+     "n": 5940,
+     "media": 77.48148148148152,
+     "m2": 137618.96296296336
+    },
+    "fuel_rate|parado_quente": {
+     "n": 5940,
+     "media": 3.3137037037037063,
+     "m2": 20.4445185185184
+    },
+    "consumo_lh|parado_quente": {
+     "n": 5940,
+     "media": 3.3137037037037063,
+     "m2": 20.4445185185184
+    }
+   }
+  },
+  "urbano": {
+   "total_anomalias": 382,
+   "grupos": [
+    {
+     "pid_key": "fuel_level",
+     "contexto": "urbano",
+     "tipo": "pontual",
+     "ocorrencias": 320,
+     "z_min": -3.6220745427624936,
+     "z_max": -3.6220745427624936
+    },
+    {
+     "pid_key": "catalyst_temp_b1s1",
+     "contexto": "urbano",
+     "tipo": "pontual",
+     "ocorrencias": 62,
+     "z_min": -7.080202804923288,
+     "z_max": -3.0244557897423077
+    }
+   ],
+   "baselines": {
+    "engine_load|parado_quente": {
+     "n": 584,
+     "media": 20.71380607037336,
+     "m2": 13284.447762451748
+    },
+    "coolant_temp|parado_frio": {
+     "n": 407,
+     "media": 52.78378378378378,
+     "m2": 66464.97297297299
+    },
+    "short_fuel_trim_1|parado_frio": {
+     "n": 407,
+     "media": 0.021114864864864837,
+     "m2": 503.35858319256783
+    },
+    "long_fuel_trim_1|parado_frio": {
+     "n": 407,
+     "media": -0.06334459459459456,
+     "m2": 179.64131123310827
+    },
+    "fuel_pressure|parado_frio": {
+     "n": 399,
+     "media": 341.31578947368433,
+     "m2": 13700.210526315768
+    },
+    "intake_map|parado_frio": {
+     "n": 379,
+     "media": 37.06596306068599,
+     "m2": 7951.350923482845
+    },
+    "engine_rpm|parado_frio": {
+     "n": 399,
+     "media": 824.1459899749369,
+     "m2": 5196012.308583955
+    },
+    "vehicle_speed|urbano": {
+     "n": 8877,
+     "media": 30.428748451053277,
+     "m2": 2802334.18339529
+    },
+    "timing_advance|urbano": {
+     "n": 8877,
+     "media": 17.89776951672858,
+     "m2": 92315.47583643119
+    },
+    "intake_air_temp|urbano": {
+     "n": 8877,
+     "media": 30.194547707558907,
+     "m2": 19519.016109045882
+    },
+    "maf_rate|urbano": {
+     "n": 8877,
+     "media": 7.974931846344465,
+     "m2": 39017.68608376699
+    },
+    "throttle_position|urbano": {
+     "n": 8877,
+     "media": 40.4655344169887,
+     "m2": 1361457.0097193648
+    },
+    "run_time_since_start|urbano": {
+     "n": 8877,
+     "media": 446.7125154894686,
+     "m2": 600680974.3395265
+    },
+    "distance_with_mil|urbano": {
+     "n": 8877,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|urbano": {
+     "n": 5313,
+     "media": 71.80530183087689,
+     "m2": 75.8268638515309
+    },
+    "barometric_pressure|urbano": {
+     "n": 8877,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|urbano": {
+     "n": 8326,
+     "media": 395.52728801345177,
+     "m2": 20207780.50016333
+    },
+    "control_module_voltage|urbano": {
+     "n": 8877,
+     "media": 14.200281288723671,
+     "m2": 11.031868622057038
+    },
+    "absolute_load|urbano": {
+     "n": 8877,
+     "media": 48.35483635833511,
+     "m2": 868552.5755750245
+    },
+    "commanded_equiv_ratio|urbano": {
+     "n": 8877,
+     "media": 1.000174143057327,
+     "m2": 1.7696679806108229
+    },
+    "ambient_air_temp|urbano": {
+     "n": 8877,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|urbano": {
+     "n": 8877,
+     "media": 65.23791821561363,
+     "m2": 2754909.516728636
+    },
+    "fuel_rate|urbano": {
+     "n": 8877,
+     "media": 10.450929368029716,
+     "m2": 67017.84983271394
+    },
+    "consumo_lh|urbano": {
+     "n": 8877,
+     "media": 10.450929368029716,
+     "m2": 67017.84983271394
+    },
+    "consumo_kml|urbano": {
+     "n": 8877,
+     "media": 2.749435417448548,
+     "m2": 16610.43968708104
+    },
+    "engine_load|urbano": {
+     "n": 8866,
+     "media": 44.025689680338644,
+     "m2": 951007.6113119328
+    },
+    "coolant_temp|urbano": {
+     "n": 8866,
+     "media": 68.26054590570727,
+     "m2": 2754238.1389578227
+    },
+    "short_fuel_trim_1|urbano": {
+     "n": 8866,
+     "media": 0.0814205955334988,
+     "m2": 11368.22646072427
+    },
+    "long_fuel_trim_1|urbano": {
+     "n": 8866,
+     "media": 0.026170905707196032,
+     "m2": 4028.9617117226335
+    },
+    "fuel_pressure|urbano": {
+     "n": 8866,
+     "media": 378.25310173697284,
+     "m2": 2456216.039702238
+    },
+    "intake_map|urbano": {
+     "n": 8866,
+     "media": 55.96650124069518,
+     "m2": 628057.0508684836
+    },
+    "engine_rpm|urbano": {
+     "n": 8866,
+     "media": 1564.3058312655046,
+     "m2": 975292249.1135275
+    },
+    "vehicle_speed|parado_frio": {
+     "n": 396,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "timing_advance|parado_frio": {
+     "n": 396,
+     "media": 10.0,
+     "m2": 0.0
+    },
+    "intake_air_temp|parado_frio": {
+     "n": 396,
+     "media": 30.50000000000002,
+     "m2": 913.0000000000007
+    },
+    "maf_rate|parado_frio": {
+     "n": 396,
+     "media": 2.528055555555555,
+     "m2": 0.6750027777777774
+    },
+    "throttle_position|parado_frio": {
+     "n": 396,
+     "media": 9.24836601307189,
+     "m2": 116.30142252979653
+    },
+    "run_time_since_start|parado_frio": {
+     "n": 396,
+     "media": 202.24999999999997,
+     "m2": 3891786.2499999995
+    },
+    "distance_with_mil|parado_frio": {
+     "n": 396,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|parado_frio": {
+     "n": 396,
+     "media": 71.76470588235294,
+     "m2": 0.0
+    },
+    "barometric_pressure|parado_frio": {
+     "n": 396,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|parado_frio": {
+     "n": 396,
+     "media": 347.8416666666666,
+     "m2": 1910689.0825000019
+    },
+    "control_module_voltage|parado_frio": {
+     "n": 396,
+     "media": 14.192666666666659,
+     "m2": 0.5243480000000008
+    },
+    "absolute_load|parado_frio": {
+     "n": 396,
+     "media": 23.376906318082803,
+     "m2": 109.20586099363504
+    },
+    "commanded_equiv_ratio|parado_frio": {
+     "n": 396,
+     "media": 0.9961174858940971,
+     "m2": 0.07027338300314204
+    },
+    "ambient_air_temp|parado_frio": {
+     "n": 396,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|parado_frio": {
+     "n": 396,
+     "media": 50.52777777777778,
+     "m2": 56176.69444444442
+    },
+    "fuel_rate|parado_frio": {
+     "n": 396,
+     "media": 3.3138888888888904,
+     "m2": 1.0786111111111127
+    },
+    "consumo_lh|parado_frio": {
+     "n": 396,
+     "media": 3.3138888888888904,
+     "m2": 1.0786111111111127
+    },
+    "engine_load|parado_frio": {
+     "n": 368,
+     "media": 20.707587382779206,
+     "m2": 12000.294201226954
+    },
+    "vehicle_speed|parado_quente": {
+     "n": 627,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "timing_advance|parado_quente": {
+     "n": 627,
+     "media": 10.0,
+     "m2": 0.0
+    },
+    "intake_air_temp|parado_quente": {
+     "n": 627,
+     "media": 29.894736842105257,
+     "m2": 1181.0526315789486
+    },
+    "maf_rate|parado_quente": {
+     "n": 627,
+     "media": 2.5333333333333337,
+     "m2": 1.316333333333331
+    },
+    "throttle_position|parado_quente": {
+     "n": 627,
+     "media": 9.274165806673544,
+     "m2": 228.34402422819872
+    },
+    "run_time_since_start|parado_quente": {
+     "n": 627,
+     "media": 645.1228070175439,
+     "m2": 15404731.543859655
+    },
+    "distance_with_mil|parado_quente": {
+     "n": 627,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|parado_quente": {
+     "n": 627,
+     "media": 71.51702786377703,
+     "m2": 22.43671462392933
+    },
+    "barometric_pressure|parado_quente": {
+     "n": 627,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|parado_quente": {
+     "n": 627,
+     "media": 418.99298245614,
+     "m2": 1025.8291228070502
+    },
+    "control_module_voltage|parado_quente": {
+     "n": 627,
+     "media": 14.208035087719304,
+     "m2": 0.7206972280701729
+    },
+    "absolute_load|parado_quente": {
+     "n": 627,
+     "media": 23.45373237014106,
+     "m2": 150.34973053548927
+    },
+    "commanded_equiv_ratio|parado_quente": {
+     "n": 627,
+     "media": 0.9999994646038934,
+     "m2": 0.13040470965860196
+    },
+    "ambient_air_temp|parado_quente": {
+     "n": 627,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|parado_quente": {
+     "n": 627,
+     "media": 77.78947368421052,
+     "m2": 12776.210526315786
+    },
+    "fuel_rate|parado_quente": {
+     "n": 627,
+     "media": 3.3175438596491222,
+     "m2": 2.2820175438596526
+    },
+    "consumo_lh|parado_quente": {
+     "n": 627,
+     "media": 3.3175438596491222,
+     "m2": 2.2820175438596526
+    },
+    "coolant_temp|parado_quente": {
+     "n": 627,
+     "media": 80.82456140350871,
+     "m2": 12542.701754386
+    },
+    "short_fuel_trim_1|parado_quente": {
+     "n": 627,
+     "media": -0.137061403508772,
+     "m2": 793.8853481359641
+    },
+    "long_fuel_trim_1|parado_quente": {
+     "n": 627,
+     "media": 9.75781955236954e-18,
+     "m2": 295.41015625
+    },
+    "fuel_pressure|parado_quente": {
+     "n": 617,
+     "media": 340.8476499189627,
+     "m2": 12869.679092382494
+    },
+    "intake_map|parado_quente": {
+     "n": 574,
+     "media": 36.8693379790941,
+     "m2": 8999.200348432083
+    },
+    "engine_rpm|parado_quente": {
+     "n": 617,
+     "media": 818.8816855753643,
+     "m2": 5369121.113046999
+    }
+   }
+  },
+  "rodovia": {
+   "total_anomalias": 478,
+   "grupos": [
+    {
+     "pid_key": "fuel_level",
+     "contexto": "rodovia",
+     "tipo": "pontual",
+     "ocorrencias": 406,
+     "z_min": -7.915224913495251,
+     "z_max": 7.763913646267895
+    },
+    {
+     "pid_key": "catalyst_temp_b1s1",
+     "contexto": "rodovia",
+     "tipo": "pontual",
+     "ocorrencias": 72,
+     "z_min": -7.227754428613084,
+     "z_max": -3.014386351950795
+    }
+   ],
+   "baselines": {
+    "engine_load|parado_quente": {
+     "n": 11,
+     "media": 23.92156862745098,
+     "m2": 0.0
+    },
+    "coolant_temp|parado_frio": {
+     "n": 11,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "short_fuel_trim_1|parado_frio": {
+     "n": 11,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "long_fuel_trim_1|parado_frio": {
+     "n": 11,
+     "media": 0.78125,
+     "m2": 0.0
+    },
+    "fuel_pressure|parado_frio": {
+     "n": 11,
+     "media": 438.0,
+     "m2": 0.0
+    },
+    "intake_map|parado_frio": {
+     "n": 11,
+     "media": 40.0,
+     "m2": 0.0
+    },
+    "engine_rpm|parado_frio": {
+     "n": 11,
+     "media": 2745.0,
+     "m2": 0.0
+    },
+    "vehicle_speed|rodovia": {
+     "n": 9900,
+     "media": 100.643333333333,
+     "m2": 1113117.6100000038
+    },
+    "timing_advance|rodovia": {
+     "n": 9900,
+     "media": 30.52611111111104,
+     "m2": 37676.50027777811
+    },
+    "intake_air_temp|rodovia": {
+     "n": 9900,
+     "media": 30.187777777777768,
+     "m2": 21705.921111111053
+    },
+    "maf_rate|rodovia": {
+     "n": 9900,
+     "media": 14.365466666666672,
+     "m2": 58724.59894400002
+    },
+    "throttle_position|rodovia": {
+     "n": 9900,
+     "media": 40.39346405228765,
+     "m2": 1526397.3687043493
+    },
+    "run_time_since_start|rodovia": {
+     "n": 9900,
+     "media": 449.4999999999981,
+     "m2": 668249175.0000027
+    },
+    "distance_with_mil|rodovia": {
+     "n": 9900,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|rodovia": {
+     "n": 5440,
+     "media": 71.76831026528261,
+     "m2": 7.618676074813207
+    },
+    "barometric_pressure|rodovia": {
+     "n": 9900,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|rodovia": {
+     "n": 9296,
+     "media": 396.0938468158351,
+     "m2": 21649429.468038023
+    },
+    "control_module_voltage|rodovia": {
+     "n": 9900,
+     "media": 14.200467777777765,
+     "m2": 12.337226721111096
+    },
+    "absolute_load|rodovia": {
+     "n": 9900,
+     "media": 48.29760348583863,
+     "m2": 973779.1722841647
+    },
+    "commanded_equiv_ratio|rodovia": {
+     "n": 9900,
+     "media": 1.0000008138020837,
+     "m2": 1.976584539711468
+    },
+    "ambient_air_temp|rodovia": {
+     "n": 9900,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|rodovia": {
+     "n": 9900,
+     "media": 65.44444444444468,
+     "m2": 3007908.444444445
+    },
+    "fuel_rate|rodovia": {
+     "n": 9900,
+     "media": 18.82444444444436,
+     "m2": 100879.59444444394
+    },
+    "consumo_lh|rodovia": {
+     "n": 9900,
+     "media": 18.82444444444436,
+     "m2": 100879.59444444394
+    },
+    "consumo_kml|rodovia": {
+     "n": 9900,
+     "media": 5.478700960847647,
+     "m2": 9396.014508051714
+    },
+    "engine_load|rodovia": {
+     "n": 9889,
+     "media": 44.3647625902419,
+     "m2": 979905.4984841528
+    },
+    "coolant_temp|rodovia": {
+     "n": 9889,
+     "media": 68.47163515016683,
+     "m2": 3005728.293659624
+    },
+    "short_fuel_trim_1|rodovia": {
+     "n": 9889,
+     "media": 0.06517658509454938,
+     "m2": 12694.197708825726
+    },
+    "long_fuel_trim_1|rodovia": {
+     "n": 9889,
+     "media": 0.019987486095661786,
+     "m2": 4501.054231263902
+    },
+    "fuel_pressure|rodovia": {
+     "n": 9889,
+     "media": 441.63403781979935,
+     "m2": 938306.5828698557
+    },
+    "intake_map|rodovia": {
+     "n": 9889,
+     "media": 56.24694104560624,
+     "m2": 644744.969966632
+    },
+    "engine_rpm|rodovia": {
+     "n": 9889,
+     "media": 2832.68353726361,
+     "m2": 373283117.25486714
+    }
+   }
+  },
+  "superaquecimento": {
+   "total_anomalias": 1749,
+   "grupos": [
+    {
+     "pid_key": "coolant_temp",
+     "contexto": "parado_quente",
+     "tipo": "pontual",
+     "ocorrencias": 580,
+     "z_min": 3.079028557373929,
+     "z_max": 8.40853088463567
+    },
+    {
+     "pid_key": "engine_oil_temp",
+     "contexto": "parado_quente",
+     "tipo": "pontual",
+     "ocorrencias": 580,
+     "z_min": 3.079028557373929,
+     "z_max": 8.40853088463567
+    },
+    {
+     "pid_key": "fuel_level",
+     "contexto": "parado_quente",
+     "tipo": "pontual",
+     "ocorrencias": 356,
+     "z_min": -7.843137254901933,
+     "z_max": -7.843137254901933
+    },
+    {
+     "pid_key": "catalyst_temp_b1s1",
+     "contexto": "parado_quente",
+     "tipo": "pontual",
+     "ocorrencias": 231,
+     "z_min": -47.7186479090474,
+     "z_max": -3.0589568343403624
+    },
+    {
+     "pid_key": "coolant_temp",
+     "contexto": "parado_quente",
+     "tipo": "tendencia",
+     "ocorrencias": 1,
+     "z_min": 8.307066588984346,
+     "z_max": 8.307066588984346
+    },
+    {
+     "pid_key": "engine_oil_temp",
+     "contexto": "parado_quente",
+     "tipo": "tendencia",
+     "ocorrencias": 1,
+     "z_min": 8.307066588984325,
+     "z_max": 8.307066588984325
+    }
+   ],
+   "baselines": {
+    "engine_load|parado_quente": {
+     "n": 6555,
+     "media": 19.425135729348884,
+     "m2": 1755.806154471483
+    },
+    "coolant_temp|parado_frio": {
+     "n": 3345,
+     "media": 50.00239162929754,
+     "m2": 621639.9808669651
+    },
+    "short_fuel_trim_1|parado_frio": {
+     "n": 3345,
+     "media": 0.03223094170403594,
+     "m2": 4322.696976597529
+    },
+    "long_fuel_trim_1|parado_frio": {
+     "n": 3345,
+     "media": 0.00887518684603886,
+     "m2": 1519.5119085155109
+    },
+    "fuel_pressure|parado_frio": {
+     "n": 3345,
+     "media": 339.0,
+     "m2": 0.0
+    },
+    "intake_map|parado_frio": {
+     "n": 3345,
+     "media": 35.85590433482806,
+     "m2": 412.54588938714585
+    },
+    "engine_rpm|parado_frio": {
+     "n": 3345,
+     "media": 780.1900597907305,
+     "m2": 375990.3569880432
+    },
+    "vehicle_speed|parado_frio": {
+     "n": 3345,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "timing_advance|parado_frio": {
+     "n": 3345,
+     "media": 10.0,
+     "m2": 0.0
+    },
+    "intake_air_temp|parado_frio": {
+     "n": 3345,
+     "media": 30.500747384155446,
+     "m2": 6806.248131539633
+    },
+    "maf_rate|parado_frio": {
+     "n": 3345,
+     "media": 2.529440956651717,
+     "m2": 6.580854588938695
+    },
+    "throttle_position|parado_frio": {
+     "n": 3345,
+     "media": 9.241419736803525,
+     "m2": 1145.3819819788803
+    },
+    "run_time_since_start|parado_frio": {
+     "n": 3345,
+     "media": 165.25112107623355,
+     "m2": 36240959.05829591
+    },
+    "distance_with_mil|parado_frio": {
+     "n": 3345,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|parado_frio": {
+     "n": 3345,
+     "media": 71.82918608400024,
+     "m2": 70.67535827601534
+    },
+    "barometric_pressure|parado_frio": {
+     "n": 3345,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|parado_frio": {
+     "n": 3345,
+     "media": 308.9002690582959,
+     "m2": 37287668.20975792
+    },
+    "control_module_voltage|parado_frio": {
+     "n": 3345,
+     "media": 14.201193721973096,
+     "m2": 4.19732046816143
+    },
+    "absolute_load|parado_frio": {
+     "n": 3345,
+     "media": 23.41240950789882,
+     "m2": 843.4049914112634
+    },
+    "commanded_equiv_ratio|parado_frio": {
+     "n": 3345,
+     "media": 1.000546615897096,
+     "m2": 0.6611905617703462
+    },
+    "ambient_air_temp|parado_frio": {
+     "n": 3345,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|parado_frio": {
+     "n": 3345,
+     "media": 47.066666666666634,
+     "m2": 610404.133333333
+    },
+    "fuel_rate|parado_frio": {
+     "n": 3345,
+     "media": 3.3139312406576966,
+     "m2": 11.435804185351278
+    },
+    "consumo_lh|parado_frio": {
+     "n": 3345,
+     "media": 3.3139312406576966,
+     "m2": 11.435804185351278
+    },
+    "engine_load|parado_frio": {
+     "n": 3345,
+     "media": 19.425540021688793,
+     "m2": 910.1303454058469
+    },
+    "coolant_temp|parado_quente": {
+     "n": 4787,
+     "media": 80.82348025903471,
+     "m2": 132103.84081888568
+    },
+    "short_fuel_trim_1|parado_quente": {
+     "n": 6555,
+     "media": 0.08187929061784928,
+     "m2": 8366.088029176202
+    },
+    "long_fuel_trim_1|parado_quente": {
+     "n": 6555,
+     "media": 0.026935545385202153,
+     "m2": 2987.1875521429333
+    },
+    "fuel_pressure|parado_quente": {
+     "n": 6555,
+     "media": 339.0,
+     "m2": 0.0
+    },
+    "intake_map|parado_quente": {
+     "n": 6555,
+     "media": 35.84866514111354,
+     "m2": 841.8758199847465
+    },
+    "engine_rpm|parado_quente": {
+     "n": 6555,
+     "media": 780.0229977116719,
+     "m2": 739648.3455949639
+    },
+    "vehicle_speed|parado_quente": {
+     "n": 6555,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "timing_advance|parado_quente": {
+     "n": 6555,
+     "media": 10.0,
+     "m2": 0.0
+    },
+    "intake_air_temp|parado_quente": {
+     "n": 6555,
+     "media": 30.028070175438536,
+     "m2": 14404.83508771932
+    },
+    "maf_rate|parado_quente": {
+     "n": 6555,
+     "media": 2.52899313501144,
+     "m2": 12.990354691075527
+    },
+    "throttle_position|parado_quente": {
+     "n": 6555,
+     "media": 9.240723291604949,
+     "m2": 2253.5995572905017
+    },
+    "run_time_since_start|parado_quente": {
+     "n": 6548,
+     "media": 595.0181734880882,
+     "m2": 222488566.83735564
+    },
+    "distance_with_mil|parado_quente": {
+     "n": 6555,
+     "media": 0.0,
+     "m2": 0.0
+    },
+    "fuel_level|parado_quente": {
+     "n": 2595,
+     "media": 71.76470588235294,
+     "m2": 0.0
+    },
+    "barometric_pressure|parado_quente": {
+     "n": 6555,
+     "media": 90.0,
+     "m2": 0.0
+    },
+    "catalyst_temp_b1s1|parado_quente": {
+     "n": 5700,
+     "media": 419.002210526316,
+     "m2": 11040.232147368743
+    },
+    "control_module_voltage|parado_quente": {
+     "n": 6555,
+     "media": 14.200097330282212,
+     "m2": 8.137243903279966
+    },
+    "absolute_load|parado_quente": {
+     "n": 6555,
+     "media": 23.410777583344572,
+     "m2": 1665.991305931444
+    },
+    "commanded_equiv_ratio|parado_quente": {
+     "n": 6555,
+     "media": 0.9997222923668715,
+     "m2": 1.3138890038709763
+    },
+    "ambient_air_temp|parado_quente": {
+     "n": 6555,
+     "media": 22.0,
+     "m2": 0.0
+    },
+    "engine_oil_temp|parado_quente": {
+     "n": 4787,
+     "media": 77.82348025903471,
+     "m2": 132103.84081888568
+    },
+    "fuel_rate|parado_quente": {
+     "n": 6555,
+     "media": 3.31369946605645,
+     "m2": 22.489787948131152
+    },
+    "consumo_lh|parado_quente": {
+     "n": 6555,
+     "media": 3.31369946605645,
+     "m2": 22.489787948131152
+    }
+   }
+  }
+ }
+}

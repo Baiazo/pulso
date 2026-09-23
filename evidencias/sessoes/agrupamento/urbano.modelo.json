@@ -1,0 +1,186 @@
+{
+  "estrategia": "agrupamento",
+  "sessoes_para_treino": 3,
+  "sessao_ativacao": 3,
+  "ativacao": {
+    "sessoes_usadas": 3,
+    "ciclos_excluidos": 0,
+    "leituras_migradas": 67221,
+    "baselines_migradas": 50
+  },
+  "modelo": {
+    "versao": 1,
+    "features": [
+      {
+        "pid_key": "vehicle_speed",
+        "escala": 50.0,
+        "teto": null
+      },
+      {
+        "pid_key": "engine_rpm",
+        "escala": 1000.0,
+        "teto": null
+      },
+      {
+        "pid_key": "engine_load",
+        "escala": 25.0,
+        "teto": null
+      },
+      {
+        "pid_key": "run_time_since_start",
+        "escala": 300.0,
+        "teto": 899.0
+      }
+    ],
+    "centroides": [
+      [
+        0.5440089086859689,
+        1.4861319599109142,
+        1.6727018647102574,
+        2.2499999999999987
+      ],
+      [
+        0.5473614190687358,
+        1.4888070953436816,
+        1.673040302595548,
+        0.7500000000000002
+      ]
+    ],
+    "raios": [
+      1.4646017347956144,
+      1.4460281984389087
+    ],
+    "participacao": [
+      0.4988888888888889,
+      0.5011111111111111
+    ],
+    "silhueta": 0.37356527945167384,
+    "candidatos": [
+      {
+        "k": 2,
+        "silhueta": 0.37356527945167384,
+        "menor_participacao": 0.4988888888888889,
+        "viavel": true
+      },
+      {
+        "k": 3,
+        "silhueta": 0.24983037603628094,
+        "menor_participacao": 0.26666666666666666,
+        "viavel": true
+      },
+      {
+        "k": 4,
+        "silhueta": 0.28753099180928926,
+        "menor_participacao": 0.21555555555555556,
+        "viavel": true
+      },
+      {
+        "k": 5,
+        "silhueta": 0.2806031604963813,
+        "menor_participacao": 0.12777777777777777,
+        "viavel": true
+      },
+      {
+        "k": 6,
+        "silhueta": 0.3010665328369223,
+        "menor_participacao": 0.10111111111111111,
+        "viavel": true
+      }
+    ],
+    "pontos_treino": 2700
+  },
+  "centroides_fisicos": [
+    [
+      27.20044543429844,
+      1486.1319599109142,
+      41.817546617756435,
+      674.9999999999995
+    ],
+    [
+      27.368070953436792,
+      1488.8070953436816,
+      41.8260075648887,
+      225.00000000000006
+    ]
+  ],
+  "sessao_exportada": 11,
+  "por_sessao": [
+    {
+      "sessao": 1,
+      "perfil": "urbano",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 2,
+      "perfil": "urbano",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 3,
+      "perfil": "urbano",
+      "leituras_em_grupo": 0,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 4,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 5,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 6,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 7,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 8,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 9,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 10,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    },
+    {
+      "sessao": 11,
+      "perfil": "urbano",
+      "leituras_em_grupo": 20700,
+      "fallback_novidade": 0,
+      "fallback_sem_dados": 0
+    }
+  ]
+}
