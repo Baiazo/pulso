@@ -2,7 +2,6 @@ import 'package:csv/csv.dart';
 
 import '../entities/anomaly.dart';
 import '../entities/baseline.dart';
-import '../entities/enums.dart';
 import '../entities/reading.dart';
 import '../entities/session.dart';
 

@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/obd/pids/pid_catalog.dart';
+import '../../data/obd/pids/pid_decoder.dart' show findPidByKey;
 import '../../data/obd/pids/pid_definition.dart';
+import '../../domain/analysis/context_clustering.dart';
+import '../../domain/analysis/context_model_service.dart';
+import '../../domain/analysis/context_tracker.dart';
 import '../../domain/entities/baseline.dart' as domain;
 import '../../domain/entities/enums.dart';
 import '../../domain/entities/session.dart';
 import '../../domain/entities/vehicle.dart';
 import '../providers/app_providers.dart';
+import '../providers/context_strategy_providers.dart';
 import '../providers/live_data_providers.dart';
 import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../validation/validation_mode_screen.dart';
 import '../widgets/calibration_bar.dart';
+import '../widgets/context_label.dart';
 
 const _monthAbbrev = [
   'jan', 'fev', 'mar', 'abr', 'mai', 'jun',
@@ -99,12 +105,17 @@ class _VehicleData {
     required this.urbano,
     required this.rodovia,
     required this.paradoQuente,
+    required this.groups,
   });
 
   final List<Session> sessions;
   final domain.Baseline? urbano;
   final domain.Baseline? rodovia;
   final domain.Baseline? paradoQuente;
+
+  /// Com o agrupamento em operação, o modelo e a baseline de rotação de
+  /// cada grupo, na ordem dos índices; `null` quando é a regra que decide.
+  final ({ContextModel model, List<domain.Baseline?> baselines})? groups;
 }
 
 class _VehicleBody extends ConsumerWidget {
@@ -114,8 +125,14 @@ class _VehicleBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final modelInUse = ref.watch(contextModelInUseProvider(vehicle.id!));
+    if (modelInUse.isLoading && !modelInUse.hasValue) {
+      return const Center(
+        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+      );
+    }
     return FutureBuilder<_VehicleData>(
-      future: _loadVehicleData(ref, vehicle.id!),
+      future: _loadVehicleData(ref, vehicle.id!, modelInUse.value),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
           return const Center(
@@ -127,9 +144,23 @@ class _VehicleBody extends ConsumerWidget {
     );
   }
 
-  Future<_VehicleData> _loadVehicleData(WidgetRef ref, int vehicleId) async {
+  Future<_VehicleData> _loadVehicleData(
+    WidgetRef ref,
+    int vehicleId,
+    ContextModel? model,
+  ) async {
     final sessionRepo = ref.read(sessionRepositoryProvider);
     final baselineRepo = ref.read(baselineRepositoryProvider);
+    final groupBaselines = model == null
+        ? null
+        : await Future.wait([
+            for (var i = 0; i < model.k; i++)
+              baselineRepo.find(
+                vehicleId: vehicleId,
+                pidKey: 'engine_rpm',
+                contexto: OperatingContext.grupo(versao: model.versao, indice: i),
+              ),
+          ]);
     final results = await Future.wait([
       sessionRepo.forVehicle(vehicleId),
       baselineRepo.find(
@@ -143,7 +174,7 @@ class _VehicleBody extends ConsumerWidget {
         contexto: OperatingContext.rodovia,
       ),
       // "Parado" usa o contexto quente (mesma escolha de
-      // `parameter_detail_screen._baselineContextoFor`): é o que melhor
+      // `parameter_detail_screen._ruleTabs`): é o que melhor
       // representa "carro ligado parado" pro motorista.
       baselineRepo.find(
         vehicleId: vehicleId,
@@ -156,6 +187,7 @@ class _VehicleBody extends ConsumerWidget {
       urbano: results[1] as domain.Baseline?,
       rodovia: results[2] as domain.Baseline?,
       paradoQuente: results[3] as domain.Baseline?,
+      groups: model == null ? null : (model: model, baselines: groupBaselines!),
     );
   }
 }
@@ -200,11 +232,32 @@ class _VehicleContent extends StatelessWidget {
         const SizedBox(height: PulsoSpacing.s7),
         Text('PERFIL', style: PulsoTypography.titleSection),
         const SizedBox(height: PulsoSpacing.s4),
-        _UrbanoBar(baseline: data.urbano),
-        const SizedBox(height: PulsoSpacing.s5),
-        _RodoviaBar(baseline: data.rodovia),
-        const SizedBox(height: PulsoSpacing.s5),
-        _ParadoBar(baseline: data.paradoQuente, earliestSession: earliestSession),
+        // Com o agrupamento em operação, os perfis são os grupos: as
+        // baselines da regra só recebem as leituras que o modelo não
+        // reconhece, e o progresso delas deixaria de dizer quando o
+        // detector passa a avaliar.
+        if (data.groups case (:final model, :final baselines))
+          for (var i = 0; i < model.k; i++) ...[
+            if (i > 0) const SizedBox(height: PulsoSpacing.s5),
+            _GroupBar(model: model, indice: i, baseline: baselines[i]),
+          ]
+        else ...[
+          _UrbanoBar(baseline: data.urbano),
+          const SizedBox(height: PulsoSpacing.s5),
+          _RodoviaBar(baseline: data.rodovia),
+          const SizedBox(height: PulsoSpacing.s5),
+          _ParadoBar(baseline: data.paradoQuente, earliestSession: earliestSession),
+        ],
+        const SizedBox(height: PulsoSpacing.s7),
+        _ContextStrategySection(
+          vehicleId: vehicle.id!,
+          // Lista vazia é "ainda não se sabe" — veículo que nunca conectou,
+          // ou descoberta que falhou (`startFor` grava o que conseguiu) —,
+          // não "o veículo não informa nada".
+          supportedPidKeys: vehicle.pidsSuportados.isEmpty
+              ? null
+              : {for (final def in supportedPids) def.key},
+        ),
         const SizedBox(height: PulsoSpacing.s7),
         SizedBox(
           height: 52,
@@ -292,6 +345,8 @@ class _InfoDivider extends StatelessWidget {
   }
 }
 
+String _pidHex(PidDefinition def) => def.pid.toRadixString(16).toUpperCase().padLeft(2, '0');
+
 class _PidRow extends StatelessWidget {
   const _PidRow({required this.def});
 
@@ -299,7 +354,7 @@ class _PidRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hex = def.pid.toRadixString(16).toUpperCase().padLeft(2, '0');
+    final hex = _pidHex(def);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: PulsoSpacing.s3),
       decoration: const BoxDecoration(
@@ -375,6 +430,182 @@ class _ParadoBar extends StatelessWidget {
       label: 'Perfil parado',
       percent: stats.percent,
       caption: '$n AMOSTRAS$since'.toUpperCase(),
+    );
+  }
+}
+
+/// Barra de calibração de um grupo do agrupamento, com a mesma meta de 100
+/// amostras das barras da regra. O grupo não tem nome, então a legenda diz
+/// onde ele fica (`describeContextGroup`: velocidade, rotação e fase de
+/// aquecimento do centróide).
+class _GroupBar extends StatelessWidget {
+  const _GroupBar({required this.model, required this.indice, required this.baseline});
+
+  final ContextModel model;
+  final int indice;
+  final domain.Baseline? baseline;
+
+  @override
+  Widget build(BuildContext context) {
+    final stats = _calibrationStats(baseline);
+    final remaining = Duration(milliseconds: stats.remainingSamples * _samplingCycleInterval.inMilliseconds);
+    final progress = stats.remainingSamples > 0
+        ? 'FALTAM ${_formatRemaining(remaining)} NESTE REGIME'
+        : '${baseline?.n ?? 0} AMOSTRAS';
+    return CalibrationBar(
+      label: 'Perfil ${contextGroupLabel(indice).toLowerCase()}',
+      percent: stats.percent,
+      caption: '${describeContextGroup(model, indice)} · $progress'.toUpperCase(),
+    );
+  }
+}
+
+String _strategyTitle(ContextStrategy strategy) => switch (strategy) {
+      ContextStrategy.regra => 'Regra fixa',
+      ContextStrategy.agrupamento => 'Agrupamento',
+      ContextStrategy.agrupamentoComEct => 'Agrupamento com temperatura',
+    };
+
+String _strategyDescription(ContextStrategy strategy) => switch (strategy) {
+      ContextStrategy.regra => 'Parado, urbano ou rodovia por limites fixos de velocidade e '
+          'temperatura do motor.',
+      ContextStrategy.agrupamento => 'Grupos aprendidos com o uso deste veículo: velocidade, '
+          'rotação, carga e tempo desde a partida.',
+      ContextStrategy.agrupamentoComEct => 'O agrupamento acima, mais a temperatura do motor.',
+    };
+
+/// Escolha do classificador de contexto (§12.2 × agrupamento). Fica na
+/// tela do veículo porque o app não tem tela de configurações e porque é
+/// aqui que o efeito aparece: as barras de perfil acima trocam os
+/// contextos da regra pelos grupos quando o modelo entra em operação — e
+/// o modelo é por veículo.
+class _ContextStrategySection extends ConsumerWidget {
+  const _ContextStrategySection({required this.vehicleId, required this.supportedPidKeys});
+
+  final int vehicleId;
+
+  /// Chaves dos PIDs que o veículo informa (RF03), ou `null` enquanto não
+  /// se sabe.
+  final Set<String>? supportedPidKeys;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(contextStrategyProvider).value;
+    final stored = ref.watch(storedContextModelProvider(vehicleId)).value;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('CONTEXTO OPERACIONAL', style: PulsoTypography.titleSection),
+        const SizedBox(height: PulsoSpacing.s3),
+        for (final strategy in ContextStrategy.values) ...[
+          _StrategyOption(
+            strategy: strategy,
+            selected: strategy == selected,
+            onTap: () => ref.read(contextStrategyProvider.notifier).select(strategy),
+          ),
+          const SizedBox(height: PulsoSpacing.s2),
+        ],
+        const SizedBox(height: PulsoSpacing.s1),
+        Text(
+          'A regra fixa continua disponível para comparação. O agrupamento só '
+          'entra em operação depois de $sessoesParaTreino sessões encerradas '
+          'com ele escolhido — as gravadas na regra não servem de treino — e, '
+          'até lá, quem decide é a regra. A troca vale a partir da próxima sessão.',
+          style: PulsoTypography.body,
+        ),
+        if (selected != null && selected.clusterFeatures != null) ...[
+          const SizedBox(height: PulsoSpacing.s2),
+          Text(_trainingStatus(selected, stored), style: PulsoTypography.micro),
+        ],
+      ],
+    );
+  }
+
+  /// Estado do agrupamento escolhido para este veículo.
+  ///
+  /// A falta de variável vem antes do modelo salvo: sem ela, o rastreador
+  /// nunca monta o ponto do agrupamento e toda leitura cai na regra
+  /// (`MissingFeatureFallback`), com ou sem modelo — e o treino nem é
+  /// tentado (`ContextModelService.afterSession`).
+  ///
+  /// Sem modelo, o texto diz o que o treino exige, sem contagem: só conta
+  /// sessão que rendeu ponto de treino — em geral, a gravada com o
+  /// agrupamento escolhido —, e saber quais renderam exigiria percorrer as
+  /// leituras do histórico, o que a tela não faz. Também não promete o
+  /// treino para uma sessão específica: com sessões suficientes, ele ainda
+  /// pode não achar grupos viáveis e ficar para a sessão seguinte.
+  String _trainingStatus(ContextStrategy selected, ContextModel? stored) {
+    final pids = supportedPidKeys;
+    final ausentes = pids == null ? const <String>[] : selected.variaveisAusentes(pids);
+    if (ausentes.isNotEmpty) {
+      final faltam = [
+        for (final key in ausentes)
+          if (findPidByKey(key) case final def?)
+            'PID ${_pidHex(def)} (${def.label})'
+          else
+            key,
+      ];
+      return 'REGRA EM USO · INDISPONÍVEL NESTE VEÍCULO, SEM ${faltam.join(' E ')}'
+          .toUpperCase();
+    }
+    if (stored != null) return 'EM OPERAÇÃO · ${stored.k} GRUPOS';
+    return 'REGRA EM USO · O TREINO PRECISA DE $sessoesParaTreino SESSÕES '
+        'ENCERRADAS COM O AGRUPAMENTO ESCOLHIDO';
+  }
+}
+
+class _StrategyOption extends StatelessWidget {
+  const _StrategyOption({required this.strategy, required this.selected, required this.onTap});
+
+  final ContextStrategy strategy;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(PulsoSpacing.s3),
+          decoration: BoxDecoration(
+            color: selected ? PulsoColors.surfaceRaised : PulsoColors.surface,
+            borderRadius: BorderRadius.circular(PulsoRadius.button),
+            border: Border.all(color: selected ? PulsoColors.accent : PulsoColors.hairline),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _strategyTitle(strategy),
+                      style: PulsoTypography.label.copyWith(
+                        color: selected ? PulsoColors.ink : PulsoColors.ink2,
+                      ),
+                    ),
+                  ),
+                  // Variante declarada antes de qualquer resultado
+                  // (`clusterFeaturesComEct`): existe para medir o efeito
+                  // da variável térmica, não para substituir a principal.
+                  if (strategy == ContextStrategy.agrupamentoComEct)
+                    Text(
+                      'EXPERIMENTAL',
+                      style: PulsoTypography.micro.copyWith(color: PulsoColors.attentionInk),
+                    ),
+                ],
+              ),
+              const SizedBox(height: PulsoSpacing.s1),
+              Text(_strategyDescription(strategy), style: PulsoTypography.micro),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

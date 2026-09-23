@@ -36,12 +36,14 @@ String _timeLabel(DateTime ts) =>
     '${ts.hour.toString().padLeft(2, '0')}:${ts.minute.toString().padLeft(2, '0')}';
 
 /// Nome curto do contexto operacional (§12.2) pro selo do card — "parado"
-/// agrega frio/quente, o motorista não distingue os dois de relance.
+/// agrega frio/quente, o motorista não distingue os dois de relance. Um
+/// grupo do agrupamento por veículo não tem nome semântico: vira
+/// "GRUPO n", numerado a partir de 1.
 String _contextLabel(OperatingContext contexto) => switch (contexto) {
       OperatingContext.urbano => 'URBANO',
       OperatingContext.rodovia => 'RODOVIA',
-      OperatingContext.paradoFrio => 'PARADO',
-      OperatingContext.paradoQuente => 'PARADO',
+      OperatingContext.paradoFrio || OperatingContext.paradoQuente => 'PARADO',
+      _ => contexto.isGrupo ? 'GRUPO ${contexto.indiceGrupo! + 1}' : contexto.jsonValue,
     };
 
 /// "07 · ALERTAS E ANOMALIAS" do mockup (item 15, RF14/RF23): histórico de

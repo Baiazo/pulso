@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/analysis/context_classifier.dart';
 import '../../domain/entities/anomaly.dart';
 import '../../domain/entities/baseline.dart' as domain;
 import '../../domain/entities/enums.dart';
@@ -15,6 +14,7 @@ import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/arc_gauge.dart';
+import '../widgets/context_label.dart';
 import '../widgets/severity_colors.dart';
 import '../widgets/stat_tile.dart';
 
@@ -82,7 +82,14 @@ class LiveDashboardScreen extends ConsumerWidget {
 
     final speed = speedReading.value?.valor ?? 0;
     final coolant = coolantReading.value?.valor ?? 90;
-    final contexto = classifyContext(speedKmh: speed, coolantTempC: coolant);
+    // Contexto do rastreador da sessão, não reclassificado a partir das
+    // leituras: com o agrupamento, a baseline de referência é a do grupo
+    // em que o agendador está gravando agora — a mesma do Z-score. O
+    // rastreador não é reativo, mas esta tela reconstrói a cada leitura
+    // nova observada acima, e ele é atualizado antes de a leitura ser
+    // gravada. `current`, não `classify`: exibição não entra na contagem
+    // de decisões do rastreador, que é só de leituras gravadas.
+    final contexto = activeSession.scheduler.contextTracker.current(DateTime.now());
 
     final rpmBaseline = ref.watch(
       baselineProvider((vehicleId: vehicleId, pidKey: 'engine_rpm', contexto: contexto)),
@@ -249,7 +256,10 @@ class LiveDashboardScreen extends ConsumerWidget {
   String? _meanCaption(domain.Baseline? baseline, OperatingContext contexto) {
     final mean = _stableMean(baseline);
     if (mean == null) return 'Calibrando';
-    return 'MÉD ${contexto.name.toUpperCase()} ${mean.round()}';
+    final label = contexto.isGrupo
+        ? contextGroupLabel(contexto.indiceGrupo!)
+        : contexto.name.toUpperCase();
+    return 'MÉD $label ${mean.round()}';
   }
 
   AnomalySeverity? _currentSeverityFor(

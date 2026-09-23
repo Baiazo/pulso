@@ -20,13 +20,14 @@ part 'database.g.dart';
     Baselines,
     Anomalies,
     TrendWatches,
+    ContextModels,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -37,6 +38,10 @@ class AppDatabase extends _$AppDatabase {
             'CREATE INDEX idx_readings_session_pid_ts '
             'ON readings (session_id, pid_key, ts)',
           );
+        },
+        onUpgrade: (m, from, to) async {
+          // v2: modelo de agrupamento do contexto operacional.
+          if (from < 2) await m.createTable(contextModels);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

@@ -4663,6 +4663,514 @@ class TrendWatchesCompanion extends UpdateCompanion<TrendWatch> {
   }
 }
 
+class $ContextModelsTable extends ContextModels
+    with TableInfo<$ContextModelsTable, ContextModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ContextModelsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _syncedAtMeta = const VerificationMeta(
+    'syncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> syncedAt = GeneratedColumn<DateTime>(
+    'synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _vehicleIdMeta = const VerificationMeta(
+    'vehicleId',
+  );
+  @override
+  late final GeneratedColumn<int> vehicleId = GeneratedColumn<int>(
+    'vehicle_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES vehicles (id)',
+    ),
+  );
+  static const VerificationMeta _versaoMeta = const VerificationMeta('versao');
+  @override
+  late final GeneratedColumn<int> versao = GeneratedColumn<int>(
+    'versao',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _estrategiaMeta = const VerificationMeta(
+    'estrategia',
+  );
+  @override
+  late final GeneratedColumn<String> estrategia = GeneratedColumn<String>(
+    'estrategia',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _modeloJsonMeta = const VerificationMeta(
+    'modeloJson',
+  );
+  @override
+  late final GeneratedColumn<String> modeloJson = GeneratedColumn<String>(
+    'modelo_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _criadoEmMeta = const VerificationMeta(
+    'criadoEm',
+  );
+  @override
+  late final GeneratedColumn<DateTime> criadoEm = GeneratedColumn<DateTime>(
+    'criado_em',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    uuid,
+    syncedAt,
+    vehicleId,
+    versao,
+    estrategia,
+    modeloJson,
+    criadoEm,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'context_models';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ContextModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(
+        _uuidMeta,
+        uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_uuidMeta);
+    }
+    if (data.containsKey('synced_at')) {
+      context.handle(
+        _syncedAtMeta,
+        syncedAt.isAcceptableOrUnknown(data['synced_at']!, _syncedAtMeta),
+      );
+    }
+    if (data.containsKey('vehicle_id')) {
+      context.handle(
+        _vehicleIdMeta,
+        vehicleId.isAcceptableOrUnknown(data['vehicle_id']!, _vehicleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_vehicleIdMeta);
+    }
+    if (data.containsKey('versao')) {
+      context.handle(
+        _versaoMeta,
+        versao.isAcceptableOrUnknown(data['versao']!, _versaoMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versaoMeta);
+    }
+    if (data.containsKey('estrategia')) {
+      context.handle(
+        _estrategiaMeta,
+        estrategia.isAcceptableOrUnknown(data['estrategia']!, _estrategiaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_estrategiaMeta);
+    }
+    if (data.containsKey('modelo_json')) {
+      context.handle(
+        _modeloJsonMeta,
+        modeloJson.isAcceptableOrUnknown(data['modelo_json']!, _modeloJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_modeloJsonMeta);
+    }
+    if (data.containsKey('criado_em')) {
+      context.handle(
+        _criadoEmMeta,
+        criadoEm.isAcceptableOrUnknown(data['criado_em']!, _criadoEmMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_criadoEmMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ContextModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ContextModel(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      uuid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}uuid'],
+      )!,
+      syncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}synced_at'],
+      ),
+      vehicleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}vehicle_id'],
+      )!,
+      versao: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}versao'],
+      )!,
+      estrategia: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}estrategia'],
+      )!,
+      modeloJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}modelo_json'],
+      )!,
+      criadoEm: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}criado_em'],
+      )!,
+    );
+  }
+
+  @override
+  $ContextModelsTable createAlias(String alias) {
+    return $ContextModelsTable(attachedDatabase, alias);
+  }
+}
+
+class ContextModel extends DataClass implements Insertable<ContextModel> {
+  final int id;
+  final String uuid;
+  final DateTime? syncedAt;
+  final int vehicleId;
+  final int versao;
+
+  /// `ContextStrategy.jsonValue` que produziu o modelo.
+  final String estrategia;
+  final String modeloJson;
+  final DateTime criadoEm;
+  const ContextModel({
+    required this.id,
+    required this.uuid,
+    this.syncedAt,
+    required this.vehicleId,
+    required this.versao,
+    required this.estrategia,
+    required this.modeloJson,
+    required this.criadoEm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    if (!nullToAbsent || syncedAt != null) {
+      map['synced_at'] = Variable<DateTime>(syncedAt);
+    }
+    map['vehicle_id'] = Variable<int>(vehicleId);
+    map['versao'] = Variable<int>(versao);
+    map['estrategia'] = Variable<String>(estrategia);
+    map['modelo_json'] = Variable<String>(modeloJson);
+    map['criado_em'] = Variable<DateTime>(criadoEm);
+    return map;
+  }
+
+  ContextModelsCompanion toCompanion(bool nullToAbsent) {
+    return ContextModelsCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      syncedAt: syncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syncedAt),
+      vehicleId: Value(vehicleId),
+      versao: Value(versao),
+      estrategia: Value(estrategia),
+      modeloJson: Value(modeloJson),
+      criadoEm: Value(criadoEm),
+    );
+  }
+
+  factory ContextModel.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ContextModel(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      syncedAt: serializer.fromJson<DateTime?>(json['syncedAt']),
+      vehicleId: serializer.fromJson<int>(json['vehicleId']),
+      versao: serializer.fromJson<int>(json['versao']),
+      estrategia: serializer.fromJson<String>(json['estrategia']),
+      modeloJson: serializer.fromJson<String>(json['modeloJson']),
+      criadoEm: serializer.fromJson<DateTime>(json['criadoEm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'syncedAt': serializer.toJson<DateTime?>(syncedAt),
+      'vehicleId': serializer.toJson<int>(vehicleId),
+      'versao': serializer.toJson<int>(versao),
+      'estrategia': serializer.toJson<String>(estrategia),
+      'modeloJson': serializer.toJson<String>(modeloJson),
+      'criadoEm': serializer.toJson<DateTime>(criadoEm),
+    };
+  }
+
+  ContextModel copyWith({
+    int? id,
+    String? uuid,
+    Value<DateTime?> syncedAt = const Value.absent(),
+    int? vehicleId,
+    int? versao,
+    String? estrategia,
+    String? modeloJson,
+    DateTime? criadoEm,
+  }) => ContextModel(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    syncedAt: syncedAt.present ? syncedAt.value : this.syncedAt,
+    vehicleId: vehicleId ?? this.vehicleId,
+    versao: versao ?? this.versao,
+    estrategia: estrategia ?? this.estrategia,
+    modeloJson: modeloJson ?? this.modeloJson,
+    criadoEm: criadoEm ?? this.criadoEm,
+  );
+  ContextModel copyWithCompanion(ContextModelsCompanion data) {
+    return ContextModel(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      syncedAt: data.syncedAt.present ? data.syncedAt.value : this.syncedAt,
+      vehicleId: data.vehicleId.present ? data.vehicleId.value : this.vehicleId,
+      versao: data.versao.present ? data.versao.value : this.versao,
+      estrategia: data.estrategia.present
+          ? data.estrategia.value
+          : this.estrategia,
+      modeloJson: data.modeloJson.present
+          ? data.modeloJson.value
+          : this.modeloJson,
+      criadoEm: data.criadoEm.present ? data.criadoEm.value : this.criadoEm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContextModel(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('syncedAt: $syncedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('versao: $versao, ')
+          ..write('estrategia: $estrategia, ')
+          ..write('modeloJson: $modeloJson, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    uuid,
+    syncedAt,
+    vehicleId,
+    versao,
+    estrategia,
+    modeloJson,
+    criadoEm,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ContextModel &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.syncedAt == this.syncedAt &&
+          other.vehicleId == this.vehicleId &&
+          other.versao == this.versao &&
+          other.estrategia == this.estrategia &&
+          other.modeloJson == this.modeloJson &&
+          other.criadoEm == this.criadoEm);
+}
+
+class ContextModelsCompanion extends UpdateCompanion<ContextModel> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<DateTime?> syncedAt;
+  final Value<int> vehicleId;
+  final Value<int> versao;
+  final Value<String> estrategia;
+  final Value<String> modeloJson;
+  final Value<DateTime> criadoEm;
+  const ContextModelsCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.syncedAt = const Value.absent(),
+    this.vehicleId = const Value.absent(),
+    this.versao = const Value.absent(),
+    this.estrategia = const Value.absent(),
+    this.modeloJson = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  });
+  ContextModelsCompanion.insert({
+    this.id = const Value.absent(),
+    required String uuid,
+    this.syncedAt = const Value.absent(),
+    required int vehicleId,
+    required int versao,
+    required String estrategia,
+    required String modeloJson,
+    required DateTime criadoEm,
+  }) : uuid = Value(uuid),
+       vehicleId = Value(vehicleId),
+       versao = Value(versao),
+       estrategia = Value(estrategia),
+       modeloJson = Value(modeloJson),
+       criadoEm = Value(criadoEm);
+  static Insertable<ContextModel> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<DateTime>? syncedAt,
+    Expression<int>? vehicleId,
+    Expression<int>? versao,
+    Expression<String>? estrategia,
+    Expression<String>? modeloJson,
+    Expression<DateTime>? criadoEm,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (syncedAt != null) 'synced_at': syncedAt,
+      if (vehicleId != null) 'vehicle_id': vehicleId,
+      if (versao != null) 'versao': versao,
+      if (estrategia != null) 'estrategia': estrategia,
+      if (modeloJson != null) 'modelo_json': modeloJson,
+      if (criadoEm != null) 'criado_em': criadoEm,
+    });
+  }
+
+  ContextModelsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<DateTime?>? syncedAt,
+    Value<int>? vehicleId,
+    Value<int>? versao,
+    Value<String>? estrategia,
+    Value<String>? modeloJson,
+    Value<DateTime>? criadoEm,
+  }) {
+    return ContextModelsCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      syncedAt: syncedAt ?? this.syncedAt,
+      vehicleId: vehicleId ?? this.vehicleId,
+      versao: versao ?? this.versao,
+      estrategia: estrategia ?? this.estrategia,
+      modeloJson: modeloJson ?? this.modeloJson,
+      criadoEm: criadoEm ?? this.criadoEm,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (syncedAt.present) {
+      map['synced_at'] = Variable<DateTime>(syncedAt.value);
+    }
+    if (vehicleId.present) {
+      map['vehicle_id'] = Variable<int>(vehicleId.value);
+    }
+    if (versao.present) {
+      map['versao'] = Variable<int>(versao.value);
+    }
+    if (estrategia.present) {
+      map['estrategia'] = Variable<String>(estrategia.value);
+    }
+    if (modeloJson.present) {
+      map['modelo_json'] = Variable<String>(modeloJson.value);
+    }
+    if (criadoEm.present) {
+      map['criado_em'] = Variable<DateTime>(criadoEm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContextModelsCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('syncedAt: $syncedAt, ')
+          ..write('vehicleId: $vehicleId, ')
+          ..write('versao: $versao, ')
+          ..write('estrategia: $estrategia, ')
+          ..write('modeloJson: $modeloJson, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4674,6 +5182,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BaselinesTable baselines = $BaselinesTable(this);
   late final $AnomaliesTable anomalies = $AnomaliesTable(this);
   late final $TrendWatchesTable trendWatches = $TrendWatchesTable(this);
+  late final $ContextModelsTable contextModels = $ContextModelsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4687,6 +5196,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     baselines,
     anomalies,
     trendWatches,
+    contextModels,
   ];
 }
 
@@ -4769,6 +5279,24 @@ final class $$VehiclesTableReferences
     ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_trendWatchesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ContextModelsTable, List<ContextModel>>
+  _contextModelsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.contextModels,
+    aliasName: 'vehicles__id__context_models__vehicle_id',
+  );
+
+  $$ContextModelsTableProcessedTableManager get contextModelsRefs {
+    final manager = $$ContextModelsTableTableManager(
+      $_db,
+      $_db.contextModels,
+    ).filter((f) => f.vehicleId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_contextModelsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -4901,6 +5429,31 @@ class $$VehiclesTableFilterComposer
           }) => $$TrendWatchesTableFilterComposer(
             $db: $db,
             $table: $db.trendWatches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> contextModelsRefs(
+    Expression<bool> Function($$ContextModelsTableFilterComposer f) f,
+  ) {
+    final $$ContextModelsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.contextModels,
+      getReferencedColumn: (t) => t.vehicleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ContextModelsTableFilterComposer(
+            $db: $db,
+            $table: $db.contextModels,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5091,6 +5644,31 @@ class $$VehiclesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> contextModelsRefs<T extends Object>(
+    Expression<T> Function($$ContextModelsTableAnnotationComposer a) f,
+  ) {
+    final $$ContextModelsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.contextModels,
+      getReferencedColumn: (t) => t.vehicleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ContextModelsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.contextModels,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$VehiclesTableTableManager
@@ -5110,6 +5688,7 @@ class $$VehiclesTableTableManager
             bool sessionsRefs,
             bool baselinesRefs,
             bool trendWatchesRefs,
+            bool contextModelsRefs,
           })
         > {
   $$VehiclesTableTableManager(_$AppDatabase db, $VehiclesTable table)
@@ -5184,6 +5763,7 @@ class $$VehiclesTableTableManager
                 sessionsRefs = false,
                 baselinesRefs = false,
                 trendWatchesRefs = false,
+                contextModelsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -5191,6 +5771,7 @@ class $$VehiclesTableTableManager
                     if (sessionsRefs) db.sessions,
                     if (baselinesRefs) db.baselines,
                     if (trendWatchesRefs) db.trendWatches,
+                    if (contextModelsRefs) db.contextModels,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -5258,6 +5839,27 @@ class $$VehiclesTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (contextModelsRefs)
+                        await $_getPrefetchedData<
+                          Vehicle,
+                          $VehiclesTable,
+                          ContextModel
+                        >(
+                          currentTable: table,
+                          referencedTable: $$VehiclesTableReferences
+                              ._contextModelsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$VehiclesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).contextModelsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.vehicleId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -5282,6 +5884,7 @@ typedef $$VehiclesTableProcessedTableManager =
         bool sessionsRefs,
         bool baselinesRefs,
         bool trendWatchesRefs,
+        bool contextModelsRefs,
       })
     >;
 typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
@@ -8455,6 +9058,380 @@ typedef $$TrendWatchesTableProcessedTableManager =
       TrendWatch,
       PrefetchHooks Function({bool vehicleId})
     >;
+typedef $$ContextModelsTableCreateCompanionBuilder =
+    ContextModelsCompanion Function({
+      Value<int> id,
+      required String uuid,
+      Value<DateTime?> syncedAt,
+      required int vehicleId,
+      required int versao,
+      required String estrategia,
+      required String modeloJson,
+      required DateTime criadoEm,
+    });
+typedef $$ContextModelsTableUpdateCompanionBuilder =
+    ContextModelsCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<DateTime?> syncedAt,
+      Value<int> vehicleId,
+      Value<int> versao,
+      Value<String> estrategia,
+      Value<String> modeloJson,
+      Value<DateTime> criadoEm,
+    });
+
+final class $$ContextModelsTableReferences
+    extends BaseReferences<_$AppDatabase, $ContextModelsTable, ContextModel> {
+  $$ContextModelsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $VehiclesTable _vehicleIdTable(_$AppDatabase db) =>
+      db.vehicles.createAlias('context_models__vehicle_id__vehicles__id');
+
+  $$VehiclesTableProcessedTableManager get vehicleId {
+    final $_column = $_itemColumn<int>('vehicle_id')!;
+
+    final manager = $$VehiclesTableTableManager(
+      $_db,
+      $_db.vehicles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_vehicleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ContextModelsTableFilterComposer
+    extends Composer<_$AppDatabase, $ContextModelsTable> {
+  $$ContextModelsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get syncedAt => $composableBuilder(
+    column: $table.syncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get versao => $composableBuilder(
+    column: $table.versao,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get estrategia => $composableBuilder(
+    column: $table.estrategia,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get modeloJson => $composableBuilder(
+    column: $table.modeloJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$VehiclesTableFilterComposer get vehicleId {
+    final $$VehiclesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableFilterComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ContextModelsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ContextModelsTable> {
+  $$ContextModelsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get uuid => $composableBuilder(
+    column: $table.uuid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get syncedAt => $composableBuilder(
+    column: $table.syncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get versao => $composableBuilder(
+    column: $table.versao,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get estrategia => $composableBuilder(
+    column: $table.estrategia,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get modeloJson => $composableBuilder(
+    column: $table.modeloJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get criadoEm => $composableBuilder(
+    column: $table.criadoEm,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$VehiclesTableOrderingComposer get vehicleId {
+    final $$VehiclesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableOrderingComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ContextModelsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ContextModelsTable> {
+  $$ContextModelsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get syncedAt =>
+      $composableBuilder(column: $table.syncedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get versao =>
+      $composableBuilder(column: $table.versao, builder: (column) => column);
+
+  GeneratedColumn<String> get estrategia => $composableBuilder(
+    column: $table.estrategia,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get modeloJson => $composableBuilder(
+    column: $table.modeloJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get criadoEm =>
+      $composableBuilder(column: $table.criadoEm, builder: (column) => column);
+
+  $$VehiclesTableAnnotationComposer get vehicleId {
+    final $$VehiclesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.vehicleId,
+      referencedTable: $db.vehicles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$VehiclesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.vehicles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ContextModelsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ContextModelsTable,
+          ContextModel,
+          $$ContextModelsTableFilterComposer,
+          $$ContextModelsTableOrderingComposer,
+          $$ContextModelsTableAnnotationComposer,
+          $$ContextModelsTableCreateCompanionBuilder,
+          $$ContextModelsTableUpdateCompanionBuilder,
+          (ContextModel, $$ContextModelsTableReferences),
+          ContextModel,
+          PrefetchHooks Function({bool vehicleId})
+        > {
+  $$ContextModelsTableTableManager(_$AppDatabase db, $ContextModelsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ContextModelsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ContextModelsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ContextModelsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<DateTime?> syncedAt = const Value.absent(),
+                Value<int> vehicleId = const Value.absent(),
+                Value<int> versao = const Value.absent(),
+                Value<String> estrategia = const Value.absent(),
+                Value<String> modeloJson = const Value.absent(),
+                Value<DateTime> criadoEm = const Value.absent(),
+              }) => ContextModelsCompanion(
+                id: id,
+                uuid: uuid,
+                syncedAt: syncedAt,
+                vehicleId: vehicleId,
+                versao: versao,
+                estrategia: estrategia,
+                modeloJson: modeloJson,
+                criadoEm: criadoEm,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String uuid,
+                Value<DateTime?> syncedAt = const Value.absent(),
+                required int vehicleId,
+                required int versao,
+                required String estrategia,
+                required String modeloJson,
+                required DateTime criadoEm,
+              }) => ContextModelsCompanion.insert(
+                id: id,
+                uuid: uuid,
+                syncedAt: syncedAt,
+                vehicleId: vehicleId,
+                versao: versao,
+                estrategia: estrategia,
+                modeloJson: modeloJson,
+                criadoEm: criadoEm,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$ContextModelsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({vehicleId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (vehicleId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.vehicleId,
+                        referencedTable: $$ContextModelsTableReferences
+                            ._vehicleIdTable(db),
+                        referencedColumn: $$ContextModelsTableReferences
+                            ._vehicleIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ContextModelsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ContextModelsTable,
+      ContextModel,
+      $$ContextModelsTableFilterComposer,
+      $$ContextModelsTableOrderingComposer,
+      $$ContextModelsTableAnnotationComposer,
+      $$ContextModelsTableCreateCompanionBuilder,
+      $$ContextModelsTableUpdateCompanionBuilder,
+      (ContextModel, $$ContextModelsTableReferences),
+      ContextModel,
+      PrefetchHooks Function({bool vehicleId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8475,4 +9452,6 @@ class $AppDatabaseManager {
       $$AnomaliesTableTableManager(_db, _db.anomalies);
   $$TrendWatchesTableTableManager get trendWatches =>
       $$TrendWatchesTableTableManager(_db, _db.trendWatches);
+  $$ContextModelsTableTableManager get contextModels =>
+      $$ContextModelsTableTableManager(_db, _db.contextModels);
 }

@@ -6,9 +6,16 @@ import 'package:pulso/data/db/database.dart';
 import 'package:pulso/domain/entities/enums.dart';
 import 'package:pulso/presentation/providers/app_providers.dart';
 import 'package:pulso/presentation/vehicle/vehicle_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('VehicleScreen (item 15)', () {
+    // A tela lê a estratégia de contexto das preferências para decidir
+    // entre os perfis da regra e os grupos. Sem canal de plataforma, o
+    // `SharedPreferences` real nunca responde sob o relógio falso, e a
+    // tela ficaria no indicador de carregamento.
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
     testWidgets('sem veículo mostra o estado vazio', (tester) async {
       await tester.pumpWidget(
         ProviderScope(

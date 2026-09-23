@@ -104,3 +104,21 @@ class Anomalies extends Table with _AuditColumns {
   TextColumn get severidade => text()();
   TextColumn get tipo => text()();
 }
+
+/// Modelo de agrupamento do contexto operacional de um veículo
+/// (`domain/analysis/context_clustering.dart`). Extensão sobre o schema do
+/// §11: só existe quando a opção de contexto é o agrupamento.
+///
+/// O modelo inteiro vai serializado em [modeloJson] — centróides, escalas,
+/// raios, candidatos de k avaliados — porque é lido de uma vez e nunca
+/// consultado por campo. Uma linha por versão: retreinar cria versão nova
+/// (grupos `g<versão>_*`, baselines próprias) e nunca reescreve a anterior.
+class ContextModels extends Table with _AuditColumns {
+  IntColumn get vehicleId => integer().references(Vehicles, #id)();
+  IntColumn get versao => integer()();
+
+  /// `ContextStrategy.jsonValue` que produziu o modelo.
+  TextColumn get estrategia => text()();
+  TextColumn get modeloJson => text()();
+  DateTimeColumn get criadoEm => dateTime()();
+}

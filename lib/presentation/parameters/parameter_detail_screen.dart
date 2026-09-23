@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/obd/pids/pid_catalog.dart';
 import '../../data/obd/pids/pid_definition.dart';
+import '../../domain/analysis/context_clustering.dart';
 import '../../domain/entities/anomaly.dart';
 import '../../domain/entities/baseline.dart' as domain;
 import '../../domain/entities/enums.dart';
@@ -12,18 +13,34 @@ import '../theme/colors.dart';
 import '../theme/spacing.dart';
 import '../theme/typography.dart';
 import '../widgets/arc_gauge.dart';
+import '../widgets/context_label.dart';
 import '../widgets/severity_colors.dart';
 
-const _tabLabels = ['URBANO', 'RODOVIA', 'PARADO'];
+typedef _ContextTab = ({String label, OperatingContext contexto});
 
 /// "Parado" agrega os dois contextos frios/quentes do motor (§12.2) numa
 /// única aba — o mockup só reserva uma, e o quente é o que representa
 /// melhor o que o motorista entende por "carro ligado parado".
-OperatingContext _baselineContextoFor(int tabIndex) => switch (tabIndex) {
-      0 => OperatingContext.urbano,
-      1 => OperatingContext.rodovia,
-      _ => OperatingContext.paradoQuente,
-    };
+const List<_ContextTab> _ruleTabs = [
+  (label: 'URBANO', contexto: OperatingContext.urbano),
+  (label: 'RODOVIA', contexto: OperatingContext.rodovia),
+  (label: 'PARADO', contexto: OperatingContext.paradoQuente),
+];
+
+/// Com o agrupamento em operação, as abas são os grupos do modelo. As
+/// baselines da regra continuam no banco (o portão de novidade cai
+/// nelas), mas só recebem as leituras que o modelo não reconhece — mostrar
+/// as três abas da regra seria mostrar médias quase paradas, e não as que
+/// o detector está usando.
+List<_ContextTab> _tabsFor(ContextModel? model) => model == null
+    ? _ruleTabs
+    : [
+        for (var i = 0; i < model.k; i++)
+          (
+            label: contextGroupLabel(i),
+            contexto: OperatingContext.grupo(versao: model.versao, indice: i),
+          ),
+      ];
 
 /// "05 · DETALHE DO PARÂMETRO" do mockup: gauge, média/desvio/amostras,
 /// abas de contexto e série temporal de 30 min com faixa ±1σ.
@@ -49,7 +66,11 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final def = pidCatalog.firstWhere((p) => p.key == widget.pidKey);
-    final baselineContexto = _baselineContextoFor(_tabIndex);
+    final tabs = _tabsFor(ref.watch(contextModelInUseProvider(widget.vehicleId)).value);
+    // O número de abas muda se a sessão terminar com a tela aberta e o
+    // modelo em uso passar a ser outro (ou nenhum).
+    final tabIndex = _tabIndex < tabs.length ? _tabIndex : 0;
+    final baselineContexto = tabs[tabIndex].contexto;
 
     final latest = ref.watch(
       latestReadingProvider((sessionId: widget.sessionId, pidKey: widget.pidKey)),
@@ -86,7 +107,8 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
           ),
           const SizedBox(height: PulsoSpacing.s6),
           _ContextTabs(
-            selected: _tabIndex,
+            labels: [for (final t in tabs) t.label],
+            selected: tabIndex,
             onSelect: (i) => setState(() => _tabIndex = i),
           ),
           const SizedBox(height: PulsoSpacing.s6),
@@ -143,40 +165,57 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
 }
 
 class _ContextTabs extends StatelessWidget {
-  const _ContextTabs({required this.selected, required this.onSelect});
+  const _ContextTabs({required this.labels, required this.selected, required this.onSelect});
 
+  final List<String> labels;
   final int selected;
   final ValueChanged<int> onSelect;
 
+  /// Três por linha: com a regra são exatamente as três abas do mockup;
+  /// com o agrupamento (até `kMaxGrupos` grupos) quebra em mais linhas em
+  /// vez de espremer seis rótulos numa só.
+  static const _perRow = 3;
+
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        for (var i = 0; i < _tabLabels.length; i++)
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onSelect(i),
-              child: Container(
-                margin: EdgeInsets.only(right: i < _tabLabels.length - 1 ? PulsoSpacing.s2 : 0),
-                padding: const EdgeInsets.symmetric(vertical: PulsoSpacing.s2),
-                decoration: BoxDecoration(
-                  color: i == selected ? PulsoColors.surfaceRaised : PulsoColors.surface,
-                  borderRadius: BorderRadius.circular(PulsoRadius.button),
-                  border: Border.all(
-                    color: i == selected ? PulsoColors.accent : PulsoColors.hairline,
-                  ),
-                ),
-                child: Text(
-                  _tabLabels[i],
-                  textAlign: TextAlign.center,
-                  style: PulsoTypography.label.copyWith(
-                    color: i == selected ? PulsoColors.ink : PulsoColors.inkMeta,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // `floor`: a soma de três larguras fracionárias com os vãos pode
+        // passar da largura disponível por arredondamento e jogar a
+        // terceira aba para a linha de baixo.
+        final width =
+            ((constraints.maxWidth - PulsoSpacing.s2 * (_perRow - 1)) / _perRow).floorToDouble();
+        return Wrap(
+          spacing: PulsoSpacing.s2,
+          runSpacing: PulsoSpacing.s2,
+          children: [
+            for (var i = 0; i < labels.length; i++)
+              SizedBox(
+                width: width,
+                child: GestureDetector(
+                  onTap: () => onSelect(i),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: PulsoSpacing.s2),
+                    decoration: BoxDecoration(
+                      color: i == selected ? PulsoColors.surfaceRaised : PulsoColors.surface,
+                      borderRadius: BorderRadius.circular(PulsoRadius.button),
+                      border: Border.all(
+                        color: i == selected ? PulsoColors.accent : PulsoColors.hairline,
+                      ),
+                    ),
+                    child: Text(
+                      labels[i],
+                      textAlign: TextAlign.center,
+                      style: PulsoTypography.label.copyWith(
+                        color: i == selected ? PulsoColors.ink : PulsoColors.inkMeta,
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
-      ],
+          ],
+        );
+      },
     );
   }
 }

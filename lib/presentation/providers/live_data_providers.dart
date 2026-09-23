@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/analysis/anomaly_resolution.dart';
+import '../../domain/analysis/context_clustering.dart';
 import '../../domain/entities/anomaly.dart';
 import '../../domain/entities/baseline.dart';
 import '../../domain/entities/enums.dart';
@@ -9,6 +10,7 @@ import '../../domain/entities/session.dart';
 import '../../domain/entities/vehicle.dart';
 import 'active_session_controller.dart';
 import 'app_providers.dart';
+import 'context_strategy_providers.dart';
 
 /// O único veículo do app na Fase 1 — sem seletor de veículo (§19), mas
 /// as telas de histórico/veículo precisam de um `vehicleId` mesmo sem
@@ -90,4 +92,24 @@ final vehicleAlertGroupsProvider =
   }
 
   return groupAndClassifyAlerts(anomalies: anomalies, sessions: sessions);
+});
+
+/// Modelo de agrupamento que decide o contexto das leituras do veículo,
+/// ou `null` quando é a regra do §12.2 — é o que as telas que listam
+/// baselines por contexto usam para saber se mostram os contextos da
+/// regra ou os grupos.
+///
+/// Com sessão ativa, é o do rastreador da sessão: o que de fato está
+/// classificando as leituras em gravação, mesmo que o usuário já tenha
+/// trocado a estratégia (a troca só vale na próxima sessão). Sem sessão,
+/// é o treinado para a estratégia escolhida. Síncrono no primeiro caso de
+/// propósito: a tela de detalhe do parâmetro é aberta do painel, com
+/// sessão, e não deve piscar as abas da regra antes das dos grupos.
+final contextModelInUseProvider =
+    Provider.family<AsyncValue<ContextModel?>, int>((ref, vehicleId) {
+  final active = ref.watch(activeSessionProvider);
+  if (active != null && active.vehicleId == vehicleId) {
+    return AsyncData(active.scheduler.contextTracker.model);
+  }
+  return ref.watch(storedContextModelProvider(vehicleId));
 });

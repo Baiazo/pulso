@@ -179,6 +179,80 @@ class AnalysisEngine {
     );
   }
 
+  /// Reconstrói baselines a partir de leituras já gravadas, cada uma com
+  /// o contexto que ela TERIA recebido — é a migração para o agrupamento
+  /// (`ContextModelService`): quando o modelo entra em operação, o
+  /// histórico do veículo é reprocessado e cada `(pid, grupo)` já nasce com
+  /// tudo o que foi coletado até ali, em vez de recomeçar do zero.
+  ///
+  /// Aplica exatamente a mesma decisão de [processReading] sobre a
+  /// baseline — a leitura só entra no Welford se não exceder o limiar
+  /// contra o estado acumulado até ela (§12.5) —, então o resultado é o
+  /// mesmo de ter processado aquelas leituras com aquele contexto desde o
+  /// começo. Não registra anomalia nem mexe no debounce: é reconstrução de
+  /// estado, não reavaliação do passado.
+  ///
+  /// Cada `(pid, contexto)` de [entries] é reconstruído do zero e
+  /// SOBRESCREVE o que houver no banco: os contextos são de uma versão de
+  /// modelo nova, e o que existir com o mesmo nome só pode ter vindo de uma
+  /// migração interrompida — somar a isso contaria leituras duas vezes.
+  ///
+  /// [entries] na ordem em que as leituras foram processadas. Devolve o
+  /// número de baselines gravadas.
+  Future<int> rebuildBaselines({
+    required int vehicleId,
+    required List<(Reading, OperatingContext)> entries,
+  }) async {
+    final acc = <String, ({String pidKey, OperatingContext contexto, WelfordAccumulator w})>{};
+    final ultimaAtualizacao = <String, DateTime>{};
+    for (final (reading, contexto) in entries) {
+      final key = debounceKey(reading.pidKey, contexto);
+      final state = acc.putIfAbsent(
+        key,
+        () => (pidKey: reading.pidKey, contexto: contexto, w: WelfordAccumulator()),
+      );
+      final zResult = computeZScore(
+        value: reading.valor,
+        n: state.w.n,
+        mean: state.w.mean,
+        stdDev: state.w.stdDev,
+        pidKey: reading.pidKey,
+      );
+      if (!zResult.exceedsThreshold(thresholds.attention)) {
+        state.w.update(reading.valor);
+        ultimaAtualizacao[key] = reading.ts;
+      }
+    }
+
+    var written = 0;
+    for (final MapEntry(:key, value: state) in acc.entries) {
+      final ts = ultimaAtualizacao[key];
+      if (ts == null) continue; // nenhuma leitura entrou: não há baseline
+      await _baselineRepository.upsert(
+        vehicleId: vehicleId,
+        pidKey: state.pidKey,
+        contexto: state.contexto,
+        n: state.w.n,
+        media: state.w.mean,
+        m2: state.w.m2,
+        atualizadoEm: ts,
+      );
+      written++;
+    }
+    return written;
+  }
+
+  /// Apaga as baselines de [contextos], de qualquer parâmetro
+  /// — usado pela migração para limpar grupos que uma tentativa
+  /// interrompida deixou e que o modelo novo não tem.
+  Future<void> discardBaselines({
+    required int vehicleId,
+    required List<OperatingContext> contextos,
+  }) async {
+    if (contextos.isEmpty) return;
+    await _baselineRepository.deleteContexts(vehicleId: vehicleId, contextos: contextos);
+  }
+
   /// Fim de sessão (§12.5): compara a EWMA de cada `(pid_key, contexto)`
   /// observado na sessão contra a baseline, e registra uma anomalia do
   /// tipo `tendencia` quando o desvio se sustenta por

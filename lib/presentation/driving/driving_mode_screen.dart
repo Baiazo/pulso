@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/analysis/context_classifier.dart';
+import '../../domain/analysis/context_tracker.dart';
 import '../../domain/entities/anomaly.dart';
 import '../providers/active_session_controller.dart';
 import '../providers/live_data_providers.dart';
@@ -38,6 +38,7 @@ class DrivingModeScreen extends ConsumerWidget {
               : _DrivingModeBody(
                   sessionId: activeSession.sessionId,
                   vehicleId: activeSession.vehicleId,
+                  contextTracker: activeSession.scheduler.contextTracker,
                 ),
         ),
       ),
@@ -46,10 +47,19 @@ class DrivingModeScreen extends ConsumerWidget {
 }
 
 class _DrivingModeBody extends ConsumerWidget {
-  const _DrivingModeBody({required this.sessionId, required this.vehicleId});
+  const _DrivingModeBody({
+    required this.sessionId,
+    required this.vehicleId,
+    required this.contextTracker,
+  });
 
   final int sessionId;
   final int vehicleId;
+
+  /// Rastreador do agendador da sessão — mesma razão do painel ao vivo
+  /// (item 12): a média exibida é a do contexto (grupo, com agrupamento)
+  /// em que as leituras estão sendo gravadas e avaliadas agora.
+  final ContextTracker contextTracker;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -66,7 +76,9 @@ class _DrivingModeBody extends ConsumerWidget {
       latestReadingProvider((sessionId: sessionId, pidKey: 'consumo_kml')),
     ).value?.valor;
 
-    final contexto = classifyContext(speedKmh: speed ?? 0, coolantTempC: coolant ?? 90);
+    // Reconstrói a cada leitura nova observada acima; o rastreador já foi
+    // atualizado antes de a leitura ser gravada.
+    final contexto = contextTracker.current(DateTime.now());
     final coolantBaseline = ref.watch(
       baselineProvider((vehicleId: vehicleId, pidKey: 'coolant_temp', contexto: contexto)),
     ).value;

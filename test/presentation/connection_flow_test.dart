@@ -9,6 +9,7 @@ import 'package:pulso/presentation/connection/connection_flow_screen.dart';
 import 'package:pulso/presentation/connection/connection_state.dart';
 import 'package:pulso/presentation/providers/active_session_controller.dart';
 import 'package:pulso/presentation/providers/app_providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _app() => const ProviderScope(
       child: MaterialApp(home: ConnectionFlowScreen()),
@@ -39,6 +40,12 @@ Widget _appWithInMemoryDb() => ProviderScope(
 
 void main() {
   group('ConnectionFlowScreen (item 11)', () {
+    // `startFor` lê a estratégia de contexto das preferências antes de
+    // ligar o agendador. Sem canal de plataforma, o `SharedPreferences`
+    // real nunca responde sob o relógio falso do teste de widget — a
+    // sessão nunca começaria e o painel ficaria em "Descobrindo…".
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
     testWidgets('tela de abertura mostra os dois caminhos de entrada',
         (tester) async {
       await tester.pumpWidget(_app());

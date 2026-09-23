@@ -26,6 +26,13 @@ abstract class BaselineRepository {
 
   Future<List<domain.Baseline>> forVehicle(int vehicleId);
 
+  /// Apaga todas as baselines do veículo nos contextos dados, de qualquer
+  /// parâmetro.
+  Future<void> deleteContexts({
+    required int vehicleId,
+    required List<OperatingContext> contextos,
+  });
+
   /// Fonte do "MÉD 88°" no painel ao vivo (item 12) — reativo porque a
   /// baseline muda a cada leitura não-anômala.
   Stream<domain.Baseline?> watch({
@@ -117,6 +124,18 @@ class LocalBaselineRepository implements BaselineRepository {
           ..where((t) => t.id.equals(existing.id!)))
         .getSingle();
     return _toDomain(row);
+  }
+
+  @override
+  Future<void> deleteContexts({
+    required int vehicleId,
+    required List<OperatingContext> contextos,
+  }) async {
+    await (_db.delete(_db.baselines)
+          ..where((t) =>
+              t.vehicleId.equals(vehicleId) &
+              t.contexto.isIn([for (final c in contextos) c.jsonValue])))
+        .go();
   }
 
   @override

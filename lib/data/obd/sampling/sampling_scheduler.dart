@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import '../../../domain/analysis/context_classifier.dart';
+import '../../../domain/analysis/context_tracker.dart';
 import '../../../domain/entities/reading.dart';
 import '../../repositories/reading_repository.dart';
 import '../elm327/elm327_client.dart';
@@ -20,7 +20,9 @@ class SamplingScheduler {
     required List<PidDefinition> supportedCatalog,
     this.cycleInterval = const Duration(milliseconds: 200),
     this.onReading,
-  }) : _catalog = supportedCatalog;
+    ContextTracker? contextTracker,
+  })  : _catalog = supportedCatalog,
+        contextTracker = contextTracker ?? ContextTracker();
 
   final Elm327Client _client;
   final ReadingRepository _readingRepository;
@@ -36,10 +38,20 @@ class SamplingScheduler {
   int? _sessionId;
   int _cycle = 0;
 
-  double _lastKnownSpeedKmh = 0;
-  double _lastKnownCoolantTempC = 90;
+  /// Contexto operacional (§12.2) de cada leitura: regra fixa ou
+  /// agrupamento, conforme o rastreador que quem monta a sessão passar.
+  /// Guarda os últimos valores lidos das entradas do contexto.
+  final ContextTracker contextTracker;
 
   final Map<String, int> _sampleCounts = {};
+
+  /// Consultas feitas a cada entrada `sobDemanda` do contexto nesta sessão.
+  final Map<String, int> _tentativasSobDemanda = {};
+
+  /// Quantos ciclos seguidos uma entrada `sobDemanda` do contexto é pedida
+  /// enquanto não responder. Um PID suportado que falha sempre não pode
+  /// ocupar o barramento a sessão inteira.
+  static const int maxTentativasSobDemanda = 10;
   final Map<String, DateTime> _firstSampleAt = {};
 
   bool get isRunning => _sessionId != null;
@@ -65,6 +77,7 @@ class SamplingScheduler {
   void attachSession(int sessionId) {
     _sessionId = sessionId;
     _cycle = 0;
+    _tentativasSobDemanda.clear();
     _sampleCounts.clear();
     _firstSampleAt.clear();
   }
@@ -127,45 +140,69 @@ class SamplingScheduler {
     final duePids = _duePidsForCycle(_cycle);
     _cycle++;
 
-    // Duas etapas: primeiro as entradas do contexto (§12.2), depois o
-    // resto. As entradas só são gravadas depois que TODAS as do ciclo
-    // foram lidas — senão a própria leitura de velocidade do primeiro
-    // ciclo seria classificada com o arrefecimento inicial inventado.
-    final inputs = <(PidDefinition, double)>[];
-    for (final def in duePids.where((d) => isContextInput(d.key))) {
+    // Duas etapas: primeiro as entradas do contexto, na ordem de
+    // `ContextTracker.inputPids` (velocidade à frente), depois o resto. As
+    // entradas só são gravadas depois que TODAS as do ciclo foram lidas —
+    // senão a própria leitura de velocidade do primeiro ciclo seria
+    // classificada com o arrefecimento inicial inventado. Entrada
+    // `sobDemanda` (o tempo desde a partida, usado pelo agrupamento) é
+    // lida no começo da sessão — o "início de sessão" do §10 — e
+    // extrapolada pelo relógio dali em diante. Se a consulta falhar
+    // (NO DATA, timeout), é repetida nos ciclos seguintes até
+    // [maxTentativasSobDemanda]: sem ela a sessão inteira ficaria sem
+    // agrupamento.
+    final byKey = {for (final d in _catalog) d.key: d};
+    final inputDefs = <PidDefinition>[
+      for (final key in contextTracker.inputPids)
+        if (byKey[key] case final def?)
+          if (duePids.contains(def) || _pedirSobDemanda(def)) def,
+    ];
+
+    // Cada leitura é gravada com o instante em que foi LIDA, o mesmo que o
+    // rastreador observou: a migração reconstrói o contexto a partir do
+    // instante gravado, e um segundo virando entre ler e gravar faria o
+    // tempo desde a partida extrapolado diferir de 1 s entre os dois
+    // caminhos.
+    final inputs = <(PidDefinition, double, DateTime)>[];
+    for (final def in inputDefs) {
       final value = (await _client.readPid(def)).valueOrNull;
       if (value == null) continue; // NO DATA/timeout — não persiste, ciclo segue
-      _observe(def.key, value);
-      inputs.add((def, value));
+      final ts = DateTime.now();
+      contextTracker.observe(def.key, value, ts);
+      inputs.add((def, value, ts));
     }
-    for (final (def, value) in inputs) {
-      await _persist(sessionId, def, value);
+    for (final (def, value, ts) in inputs) {
+      await _persist(sessionId, def, value, ts);
     }
 
-    for (final def in duePids.where((d) => !isContextInput(d.key))) {
+    for (final def in duePids.where((d) => !inputDefs.contains(d))) {
       final value = (await _client.readPid(def)).valueOrNull;
       if (value == null) continue;
-      await _persist(sessionId, def, value);
+      await _persist(sessionId, def, value, DateTime.now());
     }
   }
 
-  void _observe(String pidKey, double value) {
-    if (pidKey == 'vehicle_speed') _lastKnownSpeedKmh = value;
-    if (pidKey == 'coolant_temp') _lastKnownCoolantTempC = value;
+  bool _pedirSobDemanda(PidDefinition def) {
+    if (def.priority != SamplingPriority.sobDemanda) return false;
+    if (contextTracker.hasObserved(def.key)) return false;
+    final tentativas = _tentativasSobDemanda[def.key] ?? 0;
+    if (tentativas >= maxTentativasSobDemanda) return false;
+    _tentativasSobDemanda[def.key] = tentativas + 1;
+    return true;
   }
 
-  Future<void> _persist(int sessionId, PidDefinition def, double value) async {
-    final contexto = classifyContext(
-      speedKmh: _lastKnownSpeedKmh,
-      coolantTempC: _lastKnownCoolantTempC,
-    );
-
+  Future<void> _persist(
+    int sessionId,
+    PidDefinition def,
+    double value,
+    DateTime ts,
+  ) async {
     final reading = await _readingRepository.record(
       sessionId: sessionId,
-      ts: DateTime.now(),
+      ts: ts,
       pidKey: def.key,
       valor: value,
-      contexto: contexto,
+      contexto: contextTracker.classify(ts),
     );
     await onReading?.call(reading);
 

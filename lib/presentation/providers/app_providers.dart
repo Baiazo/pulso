@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/db/database.dart';
 import '../../data/repositories/anomaly_repository.dart';
 import '../../data/repositories/baseline_repository.dart';
+import '../../data/repositories/context_model_repository.dart';
 import '../../data/repositories/dtc_repository.dart';
 import '../../data/repositories/raw_frame_repository.dart';
 import '../../data/repositories/reading_repository.dart';
@@ -49,4 +50,10 @@ final dtcRepositoryProvider = Provider<DtcRepository>(
 
 final rawFrameRepositoryProvider = Provider<RawFrameRepository>(
   (ref) => LocalRawFrameRepository(ref.watch(databaseProvider)),
+);
+
+/// Modelos de agrupamento de contexto treinados por veículo — ver
+/// `ContextModelService`.
+final contextModelRepositoryProvider = Provider<ContextModelRepository>(
+  (ref) => LocalContextModelRepository(ref.watch(databaseProvider)),
 );

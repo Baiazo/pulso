@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/obd/elm327/elm327_client.dart';
@@ -8,9 +9,11 @@ import '../../data/obd/pids/supported_pids.dart';
 import '../../data/obd/sampling/sampling_scheduler.dart';
 import '../../data/repositories/reading_repository.dart';
 import '../../domain/analysis/analysis_engine.dart';
+import '../../domain/analysis/context_model_service.dart';
 import '../../domain/entities/enums.dart';
 import '../foreground/foreground_service.dart';
 import 'app_providers.dart';
+import 'context_strategy_providers.dart';
 
 /// Uma sessão de coleta em andamento, com o agendador já rodando — é o
 /// que o painel ao vivo (item 12) observa pra saber o `sessionId` a
@@ -50,6 +53,21 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
   SamplingScheduler? _runningScheduler;
   AnalysisEngine? _runningEngine;
   Elm327Client? _runningClient;
+
+  /// Serviço do agrupamento de contexto da sessão em andamento, com a
+  /// estratégia fixada em `startFor` — é ele, e não a preferência atual,
+  /// que decide o treino no fim da sessão, porque foi ele que classificou
+  /// as leituras dela. Já carrega os repositórios: o treino roda depois
+  /// do `stop` sem voltar a passar pelo `ref`.
+  ContextModelService? _runningContextService;
+
+  /// Treino/migração disparado pelo último `stop`, em andamento ou já
+  /// concluído. Nunca completa com erro (ver [_trainContextModel]).
+  Future<void>? _contextTraining;
+
+  /// Para teste: espera o treino/migração disparado pelo último `stop`.
+  @visibleForTesting
+  Future<void> get contextTraining => _contextTraining ?? Future<void>.value();
 
   @override
   ActiveSession? build() {
@@ -102,10 +120,37 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
     );
     _runningEngine = engine;
 
+    // Contexto operacional (§12.2) das leituras desta sessão: regra fixa
+    // ou agrupamento, conforme a preferência lida AGORA e fixada até o
+    // fim da sessão. Sem modelo treinado para o veículo, o rastreador
+    // classifica pela regra (partida a frio), mas já com as variáveis do
+    // agrupamento — a ordem de leitura de cada ciclo, e portanto os
+    // pontos de treino, é a mesma antes e depois do treino.
+    final strategy = await ref.read(contextStrategyProvider.future);
+    final contextService = ContextModelService(
+      strategy: strategy,
+      models: ref.read(contextModelRepositoryProvider),
+      sessions: sessionRepo,
+      readings: readingRepo,
+      anomalies: ref.read(anomalyRepositoryProvider),
+      engine: engine,
+    );
+    // Um treino disparado pelo `stop` anterior pode ainda estar migrando
+    // baselines. Se este rastreador já pegasse o modelo novo, esta sessão
+    // atualizaria as baselines dos grupos enquanto a migração as
+    // reescreve — e a migração, que grava por último, apagaria o que a
+    // sessão acumulou. Só acontece quando uma sessão começa logo depois de
+    // outra terminar; quem chama `startFor` não espera por ele
+    // (`unawaited`), então a UI não trava.
+    await _contextTraining;
+    final contextTracker = await contextService.trackerFor(vehicle.id!);
+    _runningContextService = contextService;
+
     final scheduler = SamplingScheduler(
       client: client,
       readingRepository: readingRepo,
       supportedCatalog: supportedCatalog,
+      contextTracker: contextTracker,
       onReading: (reading) => engine.processReading(
         vehicleId: vehicle.id!,
         sessionId: session.id!,
@@ -202,7 +247,58 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
           distanciaKm: summary.distanciaKm,
           consumoMedioKml: summary.consumoMedioKml,
         );
+
+    // Treino do agrupamento só depois de a sessão estar encerrada no
+    // banco: `afterSession` só conta sessões com `encerradaEm`, e esta
+    // pode ser a que completa as `sessoesParaTreino`. Sem `await` de
+    // propósito, mesmo raciocínio do serviço em primeiro plano acima: ao
+    // treinar, o histórico inteiro do veículo é reprocessado para migrar
+    // as baselines, o que pode levar segundos — e o encerramento da
+    // sessão (e a tela que espera por ele) não depende disso.
+    //
+    // Os PIDs suportados vão junto: num veículo que não informa alguma
+    // variável do agrupamento (o tempo desde a partida, PID 1F, é o caso
+    // típico), nenhuma sessão rende ponto de treino, e `afterSession`
+    // desiste sem percorrer o histórico a cada fim de sessão.
+    final contextService = _runningContextService;
+    _runningContextService = null;
+    if (contextService != null) {
+      final training = _trainContextModel(
+        contextService,
+        current.vehicleId,
+        pidsSuportados: {for (final def in current.supportedCatalog) def.key},
+      );
+      _contextTraining = training;
+      unawaited(training);
+    }
     state = null;
+  }
+
+  /// Nunca lança: roda solto depois do `stop`, e um erro aqui — banco
+  /// fechado no meio, histórico com dado inesperado — viraria exceção não
+  /// tratada na zona do app. Falhar o treino só adia o agrupamento: sem
+  /// modelo salvo, a regra continua classificando e `afterSession` tenta
+  /// de novo no fim da próxima sessão.
+  Future<void> _trainContextModel(
+    ContextModelService service,
+    int vehicleId, {
+    required Set<String> pidsSuportados,
+  }) async {
+    try {
+      final activation = await service.afterSession(
+        vehicleId: vehicleId,
+        agora: DateTime.now(),
+        pidsSuportados: pidsSuportados,
+      );
+      // O repositório de modelos não é reativo: sem isso, as telas que
+      // listam baselines por contexto só veriam os grupos depois de
+      // reabrir o app.
+      if (activation?.model != null && ref.mounted) {
+        ref.invalidate(storedContextModelProvider(vehicleId));
+      }
+    } catch (error, stack) {
+      debugPrint('Treino do agrupamento de contexto falhou: $error\n$stack');
+    }
   }
 
   /// Distância por integração trapezoidal da velocidade ao longo do
