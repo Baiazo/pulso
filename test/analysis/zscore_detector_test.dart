@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pulso/data/obd/pids/pid_catalog.dart';
 import 'package:pulso/domain/analysis/zscore_detector.dart';
 import 'package:pulso/domain/entities/enums.dart';
 
@@ -63,6 +64,63 @@ void main() {
         pidKey: 'commanded_equiv_ratio',
       );
       expect(result.z, closeTo(0.02 / defaultStdDevFloor, 1e-9));
+    });
+  });
+
+  group('stdDevFloorFor — piso contra o passo de quantização (§12.4)', () {
+    test('piso sobe para o passo do PID quando o declarado é menor', () {
+      // fuel_level decodifica A·100/255 -> passo 0,392, contra o piso
+      // genérico de 0,05. Sem esta guarda um único degrau valia |z| = 7,84.
+      expect(quantizationStepFor('fuel_level'), closeTo(100 / 255, 1e-9));
+      expect(stdDevFloorFor('fuel_level'), closeTo(100 / 255, 1e-9));
+    });
+
+    test('um degrau de quantização vale |z| = 1, não mais', () {
+      final passo = quantizationStepFor('fuel_level');
+      final result = computeZScore(
+        value: 71.7647 - passo, // desceu exatamente um degrau
+        n: 2000,
+        mean: 71.7647,
+        stdDev: 0, // baseline travada num único valor quantizado
+        pidKey: 'fuel_level',
+      );
+      expect(result.evaluated, isTrue);
+      expect(result.z.abs(), closeTo(1.0, 1e-9));
+      expect(severityFor(result.z.abs()), isNull); // não é anomalia
+    });
+
+    test('piso explícito do §12.4 prevalece quando é maior que o passo', () {
+      // engine_rpm: passo 0,25, piso declarado 25. O piso só sobe.
+      expect(quantizationStepFor('engine_rpm'), closeTo(0.25, 1e-9));
+      expect(stdDevFloorFor('engine_rpm'), 25);
+      expect(stdDevFloorFor('engine_load'), 1.5);
+      expect(stdDevFloorFor('control_module_voltage'), 0.15);
+    });
+
+    test('coolant_temp sobe de 0,8 para 1,0 — o §12.4 declarou abaixo do passo',
+        () {
+      expect(stdDevFloors['coolant_temp'], 0.8);
+      expect(quantizationStepFor('coolant_temp'), 1.0);
+      expect(stdDevFloorFor('coolant_temp'), 1.0);
+    });
+
+    test('PID derivado (§12.7) não tem passo e usa o piso declarado', () {
+      // consumo_lh/consumo_kml são calculados, não lidos da ECU: não estão
+      // no catálogo e portanto não têm quantização própria.
+      expect(quantizationStepFor('consumo_lh'), 0);
+      expect(stdDevFloorFor('consumo_lh'), defaultStdDevFloor);
+      expect(stdDevFloorFor('pid_inexistente'), defaultStdDevFloor);
+    });
+
+    test('todo PID do catálogo declara passo positivo', () {
+      for (final def in pidCatalog) {
+        expect(
+          def.resolution,
+          greaterThan(0),
+          reason: '${def.key} sem resolution — o piso de σ ficaria sem guarda',
+        );
+        expect(stdDevFloorFor(def.key), greaterThanOrEqualTo(def.resolution));
+      }
     });
   });
 

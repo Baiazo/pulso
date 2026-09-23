@@ -1,5 +1,10 @@
 import 'dart:collection';
 
+// O piso de σ depende do passo de quantização declarado no catálogo de PIDs
+// (§8) — ver `stdDevFloorFor`. É o mesmo tipo de dependência que
+// `analysis_engine.dart` já tem sobre `data/repositories/`: código puro,
+// sem Flutter, então a regra 3 do §2.1 continua valendo.
+import '../../data/obd/pids/pid_decoder.dart' show findPidByKey;
 import '../entities/enums.dart';
 
 /// Amostras mínimas antes de avaliar (§12.4, guarda 1) — com poucas
@@ -23,7 +28,46 @@ const Map<String, double> stdDevFloors = {
 /// lista 7; sem isso, os demais parâmetros ficariam sem guarda nenhuma.
 const double defaultStdDevFloor = 0.05;
 
-double stdDevFloorFor(String pidKey) => stdDevFloors[pidKey] ?? defaultStdDevFloor;
+/// Piso efetivo de σ: o maior entre o piso declarado no §12.4 e o passo de
+/// quantização do próprio PID (`PidDefinition.resolution`).
+///
+/// Por que o passo entra aqui. O valor que chega do veículo não é contínuo:
+/// ele anda de `resolution` em `resolution`. Um parâmetro que fica muito
+/// tempo no mesmo degrau acumula baseline com σ próximo de zero — e, no
+/// limite, exatamente zero. Quando ele finalmente sobe um degrau, o
+/// Z-score divide essa mudança mínima por um piso menor que ela e produz
+/// um valor alto sem que nada tenha acontecido no veículo. Foi o que
+/// aconteceu com `fuel_level`, cujo passo é 100/255 ≈ 0,392 contra o piso
+/// genérico de 0,05: um único degrau dava |z| = 7,84, crítico e
+/// permanente. Não era defeito do detector — era o piso especificado
+/// abaixo da granularidade do dado.
+///
+/// Por que `resolution` e não `resolution/√12`. O ruído de quantização tem
+/// σ = q/√12 ≈ 0,289·q, que é o desvio da distribuição uniforme dentro de
+/// um degrau. Usar isso como piso faria um degrau inteiro valer
+/// |z| = √12 ≈ 3,46 — ainda acima do limiar de atenção. Com piso `q`, o
+/// mesmo degrau vale |z| = 1: a menor mudança observável deixa de ser, por
+/// construção, um evento estatisticamente extremo. É o comportamento que
+/// se quer, e o preço é perder sensibilidade a desvios menores que um
+/// degrau — que, por definição, não são observáveis neste PID.
+///
+/// Os sete pisos explícitos do §12.4 continuam valendo onde já são maiores
+/// que o passo: `engine_rpm` mantém 25 (o passo é 0,25), `engine_load`
+/// mantém 1,5 (passo 0,392). O piso só sobe, nunca desce.
+///
+/// PIDs derivados pelo motor de análise (`consumo_lh`, `consumo_kml`) não
+/// estão no catálogo e não têm passo de quantização próprio — caem no
+/// piso declarado, como antes.
+double stdDevFloorFor(String pidKey) {
+  final declarado = stdDevFloors[pidKey] ?? defaultStdDevFloor;
+  final passo = quantizationStepFor(pidKey);
+  return passo > declarado ? passo : declarado;
+}
+
+/// Passo de quantização do PID conforme o catálogo (§8), ou 0 para chaves
+/// que não são PIDs lidos do veículo (os parâmetros derivados do §12.7).
+double quantizationStepFor(String pidKey) =>
+    findPidByKey(pidKey)?.resolution ?? 0;
 
 /// Resultado de avaliar uma leitura contra a baseline. `evaluated = false`
 /// quando ainda não há amostras suficientes ("perfil em construção" na

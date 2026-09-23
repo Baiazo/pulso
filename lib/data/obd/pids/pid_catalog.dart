@@ -16,6 +16,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '%',
     byteCount: 1,
     decode: _engineLoad,
+    resolution: _resEngineLoad,
     min: 0,
     max: 100,
     priority: SamplingPriority.alta,
@@ -28,6 +29,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '°C',
     byteCount: 1,
     decode: _coolantTemp,
+    resolution: _resCoolantTemp,
     min: -40,
     max: 215,
     priority: SamplingPriority.media,
@@ -40,6 +42,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '%',
     byteCount: 1,
     decode: _fuelTrim,
+    resolution: _resFuelTrim,
     min: -100,
     max: 99.2,
     priority: SamplingPriority.baixa,
@@ -52,6 +55,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '%',
     byteCount: 1,
     decode: _fuelTrim,
+    resolution: _resFuelTrim,
     min: -100,
     max: 99.2,
     priority: SamplingPriority.baixa,
@@ -64,6 +68,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'kPa',
     byteCount: 1,
     decode: _fuelPressure,
+    resolution: _resFuelPressure,
     min: 0,
     max: 765,
     priority: SamplingPriority.baixa,
@@ -76,6 +81,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'kPa',
     byteCount: 1,
     decode: _singleByteIdentity,
+    resolution: _resSingleByteIdentity,
     min: 0,
     max: 255,
     priority: SamplingPriority.media,
@@ -88,6 +94,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'rpm',
     byteCount: 2,
     decode: _engineRpm,
+    resolution: _resEngineRpm,
     min: 0,
     max: 16383.75,
     priority: SamplingPriority.alta,
@@ -100,6 +107,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'km/h',
     byteCount: 1,
     decode: _singleByteIdentity,
+    resolution: _resSingleByteIdentity,
     min: 0,
     max: 255,
     priority: SamplingPriority.alta,
@@ -112,6 +120,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '°',
     byteCount: 1,
     decode: _timingAdvance,
+    resolution: _resTimingAdvance,
     min: -64,
     max: 63.5,
     priority: SamplingPriority.baixa,
@@ -124,6 +133,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '°C',
     byteCount: 1,
     decode: _coolantTemp,
+    resolution: _resCoolantTemp,
     min: -40,
     max: 215,
     priority: SamplingPriority.media,
@@ -136,6 +146,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'g/s',
     byteCount: 2,
     decode: _mafRate,
+    resolution: _resMafRate,
     min: 0,
     max: 655.35,
     priority: SamplingPriority.media,
@@ -148,6 +159,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '%',
     byteCount: 1,
     decode: _engineLoad,
+    resolution: _resEngineLoad,
     min: 0,
     max: 100,
     priority: SamplingPriority.alta,
@@ -160,6 +172,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 's',
     byteCount: 2,
     decode: _twoByteBigEndian,
+    resolution: _resTwoByteBigEndian,
     min: 0,
     max: 65535,
     priority: SamplingPriority.sobDemanda,
@@ -172,6 +185,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'km',
     byteCount: 2,
     decode: _twoByteBigEndian,
+    resolution: _resTwoByteBigEndian,
     min: 0,
     max: 65535,
     priority: SamplingPriority.sobDemanda,
@@ -184,6 +198,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '%',
     byteCount: 1,
     decode: _engineLoad,
+    resolution: _resEngineLoad,
     min: 0,
     max: 100,
     priority: SamplingPriority.baixa,
@@ -196,6 +211,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'kPa',
     byteCount: 1,
     decode: _singleByteIdentity,
+    resolution: _resSingleByteIdentity,
     min: 0,
     max: 255,
     priority: SamplingPriority.baixa,
@@ -208,6 +224,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '°C',
     byteCount: 2,
     decode: _catalystTemp,
+    resolution: _resCatalystTemp,
     min: -40,
     max: 6513.5,
     priority: SamplingPriority.baixa,
@@ -220,6 +237,7 @@ const List<PidDefinition> pidCatalog = [
     unit: 'V',
     byteCount: 2,
     decode: _controlModuleVoltage,
+    resolution: _resControlModuleVoltage,
     min: 0,
     max: 65.535,
     priority: SamplingPriority.baixa,
@@ -232,6 +250,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '%',
     byteCount: 2,
     decode: _absoluteLoad,
+    resolution: _resAbsoluteLoad,
     min: 0,
     max: 25700,
     priority: SamplingPriority.baixa,
@@ -244,6 +263,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '',
     byteCount: 2,
     decode: _commandedEquivRatio,
+    resolution: _resCommandedEquivRatio,
     min: 0,
     max: 2,
     priority: SamplingPriority.baixa,
@@ -256,6 +276,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '°C',
     byteCount: 1,
     decode: _coolantTemp,
+    resolution: _resCoolantTemp,
     min: -40,
     max: 215,
     priority: SamplingPriority.baixa,
@@ -268,6 +289,7 @@ const List<PidDefinition> pidCatalog = [
     unit: '°C',
     byteCount: 1,
     decode: _coolantTemp,
+    resolution: _resCoolantTemp,
     min: -40,
     max: 210,
     priority: SamplingPriority.baixa,
@@ -280,36 +302,83 @@ const List<PidDefinition> pidCatalog = [
     unit: 'L/h',
     byteCount: 2,
     decode: _fuelRate,
+    resolution: _resFuelRate,
     min: 0,
     max: 3276.75,
     priority: SamplingPriority.media,
   ),
 ];
 
+// Passo de quantização de cada fórmula do §8, declarado ao lado da função
+// de que deriva: é o coeficiente que multiplica o valor bruto. Alimenta
+// `PidDefinition.resolution` — ver a documentação lá.
+
 double _singleByteIdentity(List<int> b) => b[0].toDouble();
+
+/// `A` — o byte cru já é o valor.
+const double _resSingleByteIdentity = 1;
 
 double _engineLoad(List<int> b) => b[0] * 100 / 255;
 
+/// `A·100/255`.
+const double _resEngineLoad = 100 / 255;
+
 double _coolantTemp(List<int> b) => (b[0] - 40).toDouble();
+
+/// `A − 40` — deslocamento não muda o passo.
+const double _resCoolantTemp = 1;
 
 double _fuelTrim(List<int> b) => (b[0] - 128) * 100 / 128;
 
+/// `(A − 128)·100/128`.
+const double _resFuelTrim = 100 / 128;
+
 double _fuelPressure(List<int> b) => (b[0] * 3).toDouble();
+
+/// `A·3`.
+const double _resFuelPressure = 3;
 
 double _engineRpm(List<int> b) => (256 * b[0] + b[1]) / 4;
 
+/// `(256A + B)/4`.
+const double _resEngineRpm = 1 / 4;
+
 double _timingAdvance(List<int> b) => b[0] / 2 - 64;
+
+/// `A/2 − 64`.
+const double _resTimingAdvance = 1 / 2;
 
 double _mafRate(List<int> b) => (256 * b[0] + b[1]) / 100;
 
+/// `(256A + B)/100`.
+const double _resMafRate = 1 / 100;
+
 double _twoByteBigEndian(List<int> b) => (256 * b[0] + b[1]).toDouble();
+
+/// `256A + B` — contagem inteira.
+const double _resTwoByteBigEndian = 1;
 
 double _catalystTemp(List<int> b) => (256 * b[0] + b[1]) / 10 - 40;
 
+/// `(256A + B)/10 − 40`.
+const double _resCatalystTemp = 1 / 10;
+
 double _controlModuleVoltage(List<int> b) => (256 * b[0] + b[1]) / 1000;
+
+/// `(256A + B)/1000`.
+const double _resControlModuleVoltage = 1 / 1000;
 
 double _absoluteLoad(List<int> b) => (256 * b[0] + b[1]) * 100 / 255;
 
+/// `(256A + B)·100/255`.
+const double _resAbsoluteLoad = 100 / 255;
+
 double _commandedEquivRatio(List<int> b) => (256 * b[0] + b[1]) / 32768;
 
+/// `(256A + B)/32768`.
+const double _resCommandedEquivRatio = 1 / 32768;
+
 double _fuelRate(List<int> b) => (256 * b[0] + b[1]) / 20;
+
+/// `(256A + B)/20`.
+const double _resFuelRate = 1 / 20;
