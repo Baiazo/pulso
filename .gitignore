@@ -50,3 +50,6 @@ app.*.map.json
 
 # Claude Code local session/tooling state (not project source)
 .claude/
+
+# Texto do TCC e outros arquivos gerados fora do código (não publicar)
+/Claude outputs/
