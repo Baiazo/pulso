@@ -234,6 +234,10 @@ void main() {
       // Quem pediu recebe o timeout na hora; é a fila que espera o prompt.
       expect(sw.elapsedMilliseconds, lessThan(200));
 
+      // A rotação também demora (300 ms, dentro do timeout dela): se a
+      // fila não esperasse o prompt, o `010C` sairia já em ~100 ms e o
+      // `410D` atrasado (~250 ms) chegaria antes da resposta dele.
+      transport.forceLateResponseOnce(const Duration(milliseconds: 300));
       final rpm = await client.readPid(findPidByKey('engine_rpm')!);
       expect(rpm.valueOrNull, closeTo(780, 80));
     });
