@@ -74,8 +74,20 @@ ParsedFrame parseResponse(
 
   if (echoedCommand != null &&
       lines.isNotEmpty &&
-      lines.first.toUpperCase() == echoedCommand.toUpperCase()) {
+      lines.first.replaceAll(' ', '').toUpperCase() ==
+          echoedCommand.replaceAll(' ', '').toUpperCase()) {
     lines = lines.sublist(1);
+  }
+
+  // Linhas informativas que adaptadores reais intercalam antes do dado:
+  // `SEARCHING...` enquanto acham o protocolo (§7.4) e `BUS INIT: ...OK`
+  // nos protocolos K-Line. Sozinhas, continuam sendo SearchingFrame/erro
+  // (tratados abaixo); antes de uma resposta, são ruído.
+  if (lines.length > 1) {
+    final informative = lines.where(_isInformativeLine).toList();
+    if (informative.isNotEmpty && informative.length < lines.length) {
+      lines = lines.where((l) => !_isInformativeLine(l)).toList();
+    }
   }
 
   if (headersEnabled) {
@@ -107,6 +119,17 @@ ParsedFrame parseResponse(
     return _parseMultiFrame(raw, lines);
   }
 
+  // Mais de uma central respondendo à mesma consulta do Modo 01 (motor e
+  // câmbio, por exemplo, nos carros com CAN): com cabeçalho desligado
+  // chegam várias linhas, cada uma uma resposta completa `41 ...`.
+  // Concatená-las daria um quadro que nenhuma decodificação reconhece —
+  // fica a primeira. Só no Modo 01: a resposta de DTCs (Modo 03) de várias
+  // centrais continua inteira.
+  if (lines.length > 1 &&
+      lines.every((l) => _hexOnly.hasMatch(l) && l.replaceAll(' ', '').toUpperCase().startsWith('41'))) {
+    lines = [lines.first];
+  }
+
   final flatHex = lines.join('').replaceAll(' ', '');
   if (flatHex.isEmpty || flatHex.length.isOdd || !_hexOnly.hasMatch(flatHex)) {
     return ErrorFrame(ParseError(raw));
@@ -124,6 +147,12 @@ ParsedFrame _parseMultiFrame(String raw, List<String> lines) {
   }
   if (bytes.length < declaredLength) return ErrorFrame(ParseError(raw));
   return DataFrame(bytes.sublist(0, declaredLength));
+}
+
+bool _isInformativeLine(String line) {
+  final upper = line.toUpperCase();
+  if (upper == 'SEARCHING...') return true;
+  return upper.startsWith('BUS INIT') && !upper.contains('ERROR');
 }
 
 List<int> _hexToBytes(String hex) {

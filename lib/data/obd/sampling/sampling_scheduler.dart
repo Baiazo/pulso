@@ -165,6 +165,7 @@ class SamplingScheduler {
     // caminhos.
     final inputs = <(PidDefinition, double, DateTime)>[];
     for (final def in inputDefs) {
+      if (_sessionId != sessionId) return; // sessão encerrada no meio do ciclo
       final value = (await _client.readPid(def)).valueOrNull;
       if (value == null) continue; // NO DATA/timeout — não persiste, ciclo segue
       final ts = DateTime.now();
@@ -176,6 +177,7 @@ class SamplingScheduler {
     }
 
     for (final def in duePids.where((d) => !inputDefs.contains(d))) {
+      if (_sessionId != sessionId) return;
       final value = (await _client.readPid(def)).valueOrNull;
       if (value == null) continue;
       await _persist(sessionId, def, value, DateTime.now());
@@ -197,6 +199,13 @@ class SamplingScheduler {
     double value,
     DateTime ts,
   ) async {
+    // [stop] não espera o ciclo em andamento terminar — com o adaptador
+    // caído, cada consulta pendente só volta no timeout, e encerrar a
+    // sessão não pode depender disso. O que esse ciclo ainda ler depois
+    // do `stop` é descartado aqui: a sessão já foi fechada no banco, com
+    // resumo e tendência (§12.5) calculados, e uma leitura gravada depois
+    // ficaria fora deles.
+    if (_sessionId != sessionId) return;
     final reading = await _readingRepository.record(
       sessionId: sessionId,
       ts: ts,

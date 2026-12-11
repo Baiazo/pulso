@@ -29,13 +29,26 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
+/// Posição da aba "Viagens" em [_tabs].
+const _tripsTabIndex = 2;
+
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+  bool _sessionEnded = false;
 
   @override
   Widget build(BuildContext context) {
     final pages = [
-      LiveDashboardScreen(connection: widget.connection),
+      LiveDashboardScreen(
+        connection: widget.connection,
+        sessionEnded: _sessionEnded,
+        // A sessão recém-encerrada já está na lista de viagens (o
+        // repositório é reativo); leva o usuário direto para ela.
+        onSessionEnded: () => setState(() {
+          _sessionEnded = true;
+          _index = _tripsTabIndex;
+        }),
+      ),
       const AlertsScreen(),
       const TripsListScreen(),
       _FalhasTab(client: widget.connection.client),

@@ -30,13 +30,41 @@ const _coolantDisplayRange = (min: 40.0, max: 130.0);
 /// Tudo reativo — vem direto do banco (Drift `.watch()`), o mesmo dado
 /// que o agendador (item 8) está gravando neste instante.
 class LiveDashboardScreen extends ConsumerWidget {
-  const LiveDashboardScreen({super.key, required this.connection});
+  const LiveDashboardScreen({
+    super.key,
+    required this.connection,
+    this.sessionEnded = false,
+    this.onSessionEnded,
+  });
 
   final ConnectionEstablished connection;
+
+  /// A sessão desta conexão já foi encerrada pelo botão do painel — sem
+  /// isso, a tela sem sessão ativa diria "Descobrindo parâmetros…" para
+  /// sempre, como se a coleta ainda fosse começar.
+  final bool sessionEnded;
+
+  /// Chamado depois que a sessão foi encerrada no banco — a casca do app
+  /// usa para levar à lista de viagens, onde ela acabou de aparecer.
+  final VoidCallback? onSessionEnded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final activeSession = ref.watch(activeSessionProvider);
+
+    if (activeSession == null && sessionEnded) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(PulsoSpacing.s6),
+          child: Text(
+            'Sessão encerrada. A viagem está na aba Viagens, onde pode ser '
+            'exportada.',
+            style: PulsoTypography.body,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
 
     if (activeSession == null) {
       return const Center(
@@ -109,13 +137,23 @@ class LiveDashboardScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: PulsoSpacing.s2),
-          Align(
-            alignment: Alignment.centerRight,
-            child: IconButton(
-              onPressed: () => _openDrivingMode(context),
-              icon: const Icon(Icons.speed, color: PulsoColors.ink2),
-              tooltip: 'Modo direção',
-            ),
+          Row(
+            children: [
+              TextButton.icon(
+                onPressed: () => _confirmAndEndSession(context, ref),
+                icon: const Icon(Icons.stop_circle_outlined, color: PulsoColors.ink2),
+                label: Text(
+                  'ENCERRAR SESSÃO',
+                  style: PulsoTypography.label.copyWith(color: PulsoColors.ink2),
+                ),
+              ),
+              const Spacer(),
+              IconButton(
+                onPressed: () => _openDrivingMode(context),
+                icon: const Icon(Icons.speed, color: PulsoColors.ink2),
+                tooltip: 'Modo direção',
+              ),
+            ],
           ),
           if (activeAlert != null) ...[
             const SizedBox(height: PulsoSpacing.s2),
@@ -243,6 +281,49 @@ class LiveDashboardScreen extends ConsumerWidget {
   double? _stableMean(domain.Baseline? baseline) {
     if (baseline == null || baseline.n < 30) return null;
     return baseline.media;
+  }
+
+  /// RF17: encerrar é o que leva a sessão para a lista de viagens e libera
+  /// a exportação (RF20). Pede confirmação porque não tem volta — a
+  /// sessão encerrada não pode ser retomada, e a coleta desta conexão para
+  /// ali. Não depende do adaptador responder (ver
+  /// `ActiveSessionController.stop`).
+  Future<void> _confirmAndEndSession(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: PulsoColors.surface,
+        title: const Text('Encerrar a sessão?', style: PulsoTypography.titleScreen),
+        content: const Text(
+          'A coleta para e a viagem vai para a lista de viagens, de onde pode '
+          'ser exportada. Uma sessão encerrada não pode ser retomada.',
+          style: PulsoTypography.body,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Encerrar'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    try {
+      await ref.read(activeSessionProvider.notifier).stop();
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(content: Text('Não foi possível encerrar a sessão: $error')),
+        );
+      }
+      return;
+    }
+    onSessionEnded?.call();
   }
 
   Future<void> _openDrivingMode(BuildContext context) async {

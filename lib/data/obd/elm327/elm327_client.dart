@@ -20,7 +20,6 @@ class Elm327Client {
 
   Future<void> _tail = Future.value();
 
-  bool _echoEnabled = true;
   bool _headersEnabled = false;
 
   /// Retransmite comando e resposta bruta tal como chegaram no fio, sem
@@ -53,8 +52,15 @@ class Elm327Client {
     return completer.future;
   }
 
+  /// Reset (`ATZ`) e consultas de PIDs suportados (`0100`/`0120`/...):
+  /// adaptadores reais levam bem mais que 1 s no reset, e a primeira
+  /// consulta depois da troca de protocolo inicializa o barramento — com a
+  /// detecção automática (`ATSP0`), alguns segundos.
+  static const _slowTimeout = Duration(milliseconds: 5000);
+
   Duration _timeoutFor(String command) {
     final upper = command.toUpperCase();
+    if (upper == 'ATZ' || RegExp(r'^01[0246]0$').hasMatch(upper)) return _slowTimeout;
     final isDtcOrVin = upper.startsWith('03') ||
         upper.startsWith('07') ||
         upper.startsWith('0A') ||
@@ -95,7 +101,10 @@ class Elm327Client {
         final parsed = parseResponse(
           rawResponse,
           isAtCommand: isAt,
-          echoedCommand: _echoEnabled ? command : null,
+          // Sempre: há clone que ignora o ATE0 e continua ecoando. Uma
+          // linha de dado nunca é igual ao comando, então remover o eco
+          // quando ele não existe não tira nada.
+          echoedCommand: command,
           headersEnabled: _headersEnabled,
         );
         finish(Ok(parsed));
@@ -112,10 +121,6 @@ class Elm327Client {
 
   void _applyHandshakeState(String step) {
     switch (step) {
-      case AtCommands.echoOff:
-        _echoEnabled = false;
-      case AtCommands.echoOn:
-        _echoEnabled = true;
       case AtCommands.headersOn:
         _headersEnabled = true;
       case AtCommands.headersOff:
@@ -224,7 +229,13 @@ class Elm327Client {
     if (bytes.length < 2 || bytes[0] != expectedHeader || bytes[1] != def.pid) {
       return Err(ParseError(bytes.toString()));
     }
-    return decodePidValue(def, bytes.sublist(2));
+    // Há ECU que completa o quadro com bytes a mais (preenchimento); o
+    // valor são só os `byteCount` primeiros depois de modo e PID.
+    final data = bytes.sublist(2);
+    return decodePidValue(
+      def,
+      data.length > def.byteCount ? data.sublist(0, def.byteCount) : data,
+    );
   }
 
   /// Lê o freeze frame (Modo 02, §10: sob demanda) de um PID — o valor no

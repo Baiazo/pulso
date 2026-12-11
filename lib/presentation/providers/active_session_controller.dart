@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/obd/elm327/elm327_client.dart';
+import '../../data/obd/pids/pid_catalog.dart';
 import '../../data/obd/pids/pid_definition.dart';
 import '../../data/obd/pids/supported_pids.dart';
 import '../../data/obd/sampling/sampling_scheduler.dart';
@@ -65,6 +66,10 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
   /// concluído. Nunca completa com erro (ver [_trainContextModel]).
   Future<void>? _contextTraining;
 
+  /// Encerramento em andamento — um segundo `stop` (toque duplo no botão
+  /// do painel) espera este em vez de finalizar a sessão de novo.
+  Future<void>? _stopping;
+
   /// Para teste: espera o treino/migração disparado pelo último `stop`.
   @visibleForTesting
   Future<void> get contextTraining => _contextTraining ?? Future<void>.value();
@@ -102,7 +107,25 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
     final discovery = await discoverSupportedPids(client);
     final supportedPids = discovery.valueOrNull ?? const <int>{};
     await vehicleRepo.updateSupportedPids(vehicle.id!, supportedPids.toList());
-    final supportedCatalog = filterSupportedCatalog(supportedPids);
+    // Descoberta que falhou (resposta fora do formato esperado, timeout)
+    // não pode virar sessão sem nenhuma leitura: sem lista de suportados,
+    // consulta o catálogo inteiro — o que o veículo não tiver responde
+    // NO DATA e é pulado pelo agendador, como qualquer falha de leitura.
+    final supportedCatalog =
+        supportedPids.isEmpty ? pidCatalog : filterSupportedCatalog(supportedPids);
+
+    final engine = AnalysisEngine(
+      baselineRepository: ref.read(baselineRepositoryProvider),
+      anomalyRepository: ref.read(anomalyRepositoryProvider),
+      readingRepository: readingRepo,
+      trendWatchRepository: ref.read(trendWatchRepositoryProvider),
+    );
+
+    // Antes de abrir a sessão nova: nenhuma sessão de execuções anteriores
+    // pode continuar aberta, senão ela fica invisível na lista de viagens
+    // (que só mostra sessões encerradas) e os botões de exportar dela,
+    // inalcançáveis (RF17/RF20).
+    await _closeOrphanSessions(engine);
 
     final session = await sessionRepo.start(
       vehicleId: vehicle.id!,
@@ -110,13 +133,6 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
       protocolo: protocolDescription,
       adaptador: 'ELM327',
       origem: origem,
-    );
-
-    final engine = AnalysisEngine(
-      baselineRepository: ref.read(baselineRepositoryProvider),
-      anomalyRepository: ref.read(anomalyRepositoryProvider),
-      readingRepository: readingRepo,
-      trendWatchRepository: ref.read(trendWatchRepositoryProvider),
     );
     _runningEngine = engine;
 
@@ -215,7 +231,24 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
     );
   }
 
-  Future<void> stop() async {
+  /// Encerra a sessão em andamento: para o agendador, avalia a tendência
+  /// (§12.5), calcula o resumo da viagem e grava `encerradaEm` — a partir
+  /// daí ela aparece na lista de viagens (RF17) e pode ser exportada
+  /// (RF20).
+  ///
+  /// Não fala com o adaptador em nenhum momento: parar o agendador só
+  /// cancela o timer (o ciclo em andamento é abandonado, ver
+  /// `SamplingScheduler._persist`), e o resto é banco. Por isso encerra
+  /// igual com o adaptador caído no meio da viagem.
+  Future<void> stop() {
+    final inFlight = _stopping;
+    if (inFlight != null) return inFlight;
+    final stopping = _stop().whenComplete(() => _stopping = null);
+    _stopping = stopping;
+    return stopping;
+  }
+
+  Future<void> _stop() async {
     final current = state;
     if (current == null) return;
     current.scheduler.stop();
@@ -272,6 +305,41 @@ class ActiveSessionController extends Notifier<ActiveSession?> {
       unawaited(training);
     }
     state = null;
+  }
+
+  /// Fecha as sessões que ficaram abertas no banco por uma execução
+  /// anterior — o app morreu, foi encerrado pelo sistema, ou (antes do
+  /// botão do painel) simplesmente nunca houve como encerrar. A sessão
+  /// ativa vive na memória deste processo, então uma sessão aberta no
+  /// banco que não é a de [state] não tem mais agendador nem como ser
+  /// retomada: está órfã por construção, e não há decisão a pedir ao
+  /// usuário.
+  ///
+  /// Fecha do mesmo jeito que [stop] — tendência (§12.5) e resumo da
+  /// viagem — com uma diferença: `encerradaEm` é o instante da última
+  /// leitura gravada, não o de agora. Senão a viagem "duraria" até o app
+  /// ser aberto de novo, dias depois.
+  Future<void> _closeOrphanSessions(AnalysisEngine engine) async {
+    final sessionRepo = ref.read(sessionRepositoryProvider);
+    final readingRepo = ref.read(readingRepositoryProvider);
+    final activeId = state?.sessionId;
+    for (final vehicle in await ref.read(vehicleRepositoryProvider).all()) {
+      final orphans = (await sessionRepo.forVehicle(vehicle.id!))
+          .where((s) => s.emAndamento && s.id != activeId)
+          .toList()
+        ..sort((a, b) => a.id!.compareTo(b.id!));
+      for (final orphan in orphans) {
+        final readings = await readingRepo.forSession(orphan.id!);
+        await engine.finalizeSession(vehicleId: vehicle.id!, sessionId: orphan.id!);
+        final summary = await _computeTripSummary(readingRepo, orphan.id!);
+        await sessionRepo.end(
+          orphan.id!,
+          encerradaEm: readings.isEmpty ? orphan.iniciadaEm : readings.last.ts,
+          distanciaKm: summary.distanciaKm,
+          consumoMedioKml: summary.consumoMedioKml,
+        );
+      }
+    }
   }
 
   /// Nunca lança: roda solto depois do `stop`, e um erro aqui — banco
