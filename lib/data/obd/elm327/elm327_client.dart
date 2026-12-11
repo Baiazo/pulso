@@ -45,12 +45,18 @@ class Elm327Client {
   }) {
     final completer = Completer<Result<ParsedFrame, ObdError>>();
     final previous = _tail;
-    _tail = previous.then((_) async {
-      final result = await _sendOne(command, timeout ?? _timeoutFor(command));
-      completer.complete(result);
-    });
+    _tail = previous.then(
+      (_) => _sendOne(command, timeout ?? _timeoutFor(command), completer),
+    );
     return completer.future;
   }
+
+  /// Quanto a fila ainda espera pelo prompt `>` depois de um timeout, antes
+  /// de liberar o próximo comando. O adaptador continua processando o
+  /// comando que expirou: escrever outro antes do prompt interrompe o
+  /// ELM327 (`STOPPED`), e a resposta atrasada, se chegar, seria lida como
+  /// a do comando seguinte — um valor errado sem erro nenhum (§7.2).
+  static const _drainTimeout = Duration(milliseconds: 500);
 
   /// Reset (`ATZ`) e consultas de PIDs suportados (`0100`/`0120`/...):
   /// adaptadores reais levam bem mais que 1 s no reset, e a primeira
@@ -68,20 +74,32 @@ class Elm327Client {
     return isDtcOrVin ? _dtcTimeout : _defaultTimeout;
   }
 
-  Future<Result<ParsedFrame, ObdError>> _sendOne(
+  /// Um elo da fila: escreve `command`, completa `result` com a resposta
+  /// (ou o timeout) e só termina quando o adaptador voltou ao prompt — ou
+  /// quando [_drainTimeout] passou sem ele, adaptador mudo ou caído.
+  /// Quem chama recebe o timeout na hora; é a fila que espera.
+  Future<void> _sendOne(
     String command,
     Duration timeout,
-  ) async {
+    Completer<Result<ParsedFrame, ObdError>> result,
+  ) {
     final buffer = StringBuffer();
-    final completer = Completer<Result<ParsedFrame, ObdError>>();
+    final idle = Completer<void>();
     late final StreamSubscription<String> sub;
     Timer? timer;
+    Timer? drainTimer;
 
-    void finish(Result<ParsedFrame, ObdError> result) {
-      if (completer.isCompleted) return;
+    void release() {
+      if (idle.isCompleted) return;
       timer?.cancel();
+      drainTimer?.cancel();
       unawaited(sub.cancel());
-      completer.complete(result);
+      idle.complete();
+    }
+
+    void finish(Result<ParsedFrame, ObdError> value) {
+      if (!result.isCompleted) result.complete(value);
+      release();
     }
 
     sub = _transport.incoming.listen((chunk) {
@@ -92,6 +110,13 @@ class Elm327Client {
         // já interpretado, só o que o adaptador de fato respondeu.
         final rawResponse = buffer.toString();
         onRawFrame?.call(command, rawResponse);
+
+        // Resposta que chegou depois do timeout: só libera a fila. Quem
+        // chamou já recebeu o TimeoutError e talvez já tenha seguido.
+        if (result.isCompleted) {
+          release();
+          return;
+        }
 
         // Modo 04 (apagar DTCs) é o único modo de serviço cuja resposta é
         // texto puro ("OK"), não um frame de dado — tratado como comando
@@ -111,12 +136,18 @@ class Elm327Client {
       }
     });
 
-    timer = Timer(timeout, () => finish(Err(TimeoutError(command))));
+    timer = Timer(timeout, () {
+      if (!result.isCompleted) result.complete(Err(TimeoutError(command)));
+      drainTimer = Timer(_drainTimeout, release);
+    });
 
-    final writeResult = await _transport.write(command);
-    writeResult.when(ok: (_) {}, err: (e) => finish(Err(e)));
+    unawaited(
+      _transport.write(command).then(
+            (writeResult) => writeResult.when(ok: (_) {}, err: (e) => finish(Err(e))),
+          ),
+    );
 
-    return completer.future;
+    return idle.future;
   }
 
   void _applyHandshakeState(String step) {

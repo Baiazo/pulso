@@ -23,12 +23,17 @@ Future<Result<Set<int>, ObdError>> discoverSupportedPids(
     final ParsedFrame frame;
     switch (result) {
       case Err(:final error):
+        // Um bloco seguinte que falha (NO DATA, timeout) não apaga os que
+        // já vieram: o bit de continuação prometia mais, mas o que foi
+        // lido continua valendo.
+        if (supported.isNotEmpty) return Ok(supported);
         return Err(error);
       case Ok(:final value):
         frame = value;
     }
 
     if (frame is! DataFrame || frame.bytes.length < 6) {
+      if (supported.isNotEmpty) return Ok(supported);
       return Err(ParseError(cmd));
     }
 

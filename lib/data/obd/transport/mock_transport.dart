@@ -20,6 +20,8 @@ class MockTransport implements ObdTransport {
     Random? random,
     this.minLatencyMs = 30,
     this.maxLatencyMs = 80,
+    this.secondEcuResponds = false,
+    this.secondEcuFirst = false,
   })  : vehicle = MockVehicle(profile: profile),
         _now = clock ?? DateTime.now,
         _random = random ?? Random() {
@@ -47,11 +49,22 @@ class MockTransport implements ObdTransport {
   final int minLatencyMs;
   final int maxLatencyMs;
 
+  /// Simula a central do câmbio (`7E9`) respondendo junto com a do motor
+  /// às consultas de rotação, velocidade e acelerador do Modo 01, como no
+  /// V40 2019 de referência. Desligado por padrão: só os testes que
+  /// exercitam duas respostas pedem.
+  final bool secondEcuResponds;
+
+  /// A central do câmbio responde antes da do motor — a ordem das linhas
+  /// não é garantida num carro real.
+  final bool secondEcuFirst;
+
   DateTime? _engineStartedAt;
   bool _connected = false;
   bool? _milOverride;
   bool _forceNoDataOnce = false;
   bool _forceTimeoutOnce = false;
+  Duration? _lateResponseDelay;
 
   bool _echoEnabled = true;
   bool _linefeedsEnabled = true;
@@ -79,6 +92,12 @@ class MockTransport implements ObdTransport {
   /// comunicação, para testar RNF04 (detecção de perda de conexão em até
   /// 3 s).
   void forceTimeoutOnce() => _forceTimeoutOnce = true;
+
+  /// Faz a resposta do próximo comando chegar só depois de `delay` — além
+  /// do timeout de quem chama, como uma ECU lenta. É o caso que exige do
+  /// client esperar o prompt antes de escrever o comando seguinte: senão
+  /// a resposta atrasada é lida como se fosse a do próximo.
+  void forceLateResponseOnce(Duration delay) => _lateResponseDelay = delay;
 
   /// Simula queda abrupta da conexão Bluetooth.
   void simulateDisconnect() {
@@ -137,8 +156,10 @@ class MockTransport implements ObdTransport {
 
     final span = maxLatencyMs - minLatencyMs;
     final latencyMs = minLatencyMs + (span <= 0 ? 0 : _random.nextInt(span + 1));
+    final latency = _lateResponseDelay ?? Duration(milliseconds: latencyMs);
+    _lateResponseDelay = null;
     unawaited(
-      Future.delayed(Duration(milliseconds: latencyMs), () {
+      Future.delayed(latency, () {
         if (!_connected || _controller.isClosed) return;
         final body = _dispatch(cmd);
         _controller.add(_formatFrame(echo: echo, body: body));
@@ -215,7 +236,7 @@ class MockTransport implements ObdTransport {
       case 0x02:
         return _dispatchMode02(cmd);
       case 0x03:
-        return _dispatchDtcList(0x43, _stored);
+        return _withTcmDtcs(0x43, _dispatchDtcList(0x43, _stored));
       case 0x04:
         _stored.clear();
         _pending.clear();
@@ -223,20 +244,68 @@ class MockTransport implements ObdTransport {
         _milOverride = false;
         return 'OK';
       case 0x07:
-        return _dispatchDtcList(0x47, _pending);
+        return _withTcmDtcs(0x47, _dispatchDtcList(0x47, _pending));
       case 0x09:
         return _dispatchMode09(cmd);
       case 0x0A:
-        return _dispatchDtcList(0x4A, _permanent);
+        return _withTcmDtcs(0x4A, _dispatchDtcList(0x4A, _permanent));
     }
     return 'NO DATA';
   }
+
+  /// Com [secondEcuResponds], a central do câmbio também responde aos
+  /// modos de DTC — sem nenhum (`43 00`), como no V40 sem falha de câmbio.
+  String _withTcmDtcs(int responseMode, String ecm) {
+    if (!secondEcuResponds) return ecm;
+    final nl = _linefeedsEnabled ? '\r\n' : '\r';
+    final tcm = _hexLine([responseMode, 0x00], header: _tcmHeader);
+    return secondEcuFirst ? '$tcm$nl$ecm' : '$ecm$nl$tcm';
+  }
+
+  /// PIDs do Modo 01 que a central do câmbio também responde quando
+  /// [secondEcuResponds] está ligado.
+  static const _secondEcuPids = {0x0C, 0x0D, 0x11};
 
   String _dispatchMode01(String cmd) {
     if (cmd.length < 4) return '?';
     final pidHex = cmd.substring(2, 4);
     final pid = int.parse(pidHex, radix: 16);
 
+    final primary = _mode01Single(pid);
+    if (!secondEcuResponds || primary == 'NO DATA') return primary;
+    final tcm = _tcmLine(pid);
+    if (tcm == null) return primary;
+    final nl = _linefeedsEnabled ? '\r\n' : '\r';
+    return secondEcuFirst ? '$tcm$nl$primary' : '$primary$nl$tcm';
+  }
+
+  /// Resposta da central do câmbio (7E9), ou `null` quando ela não responde
+  /// a esse PID: só a rotação, a velocidade, o acelerador e o mapa de
+  /// suportados do primeiro bloco, que lista só esses três.
+  String? _tcmLine(int pid) {
+    if (pid == 0x00) {
+      var bitmap = 0;
+      for (final supported in _secondEcuPids) {
+        bitmap |= 1 << (32 - supported);
+      }
+      return _hexLine([
+        0x41,
+        0x00,
+        (bitmap >> 24) & 0xFF,
+        (bitmap >> 16) & 0xFF,
+        (bitmap >> 8) & 0xFF,
+        bitmap & 0xFF,
+      ], header: _tcmHeader);
+    }
+    if (!_secondEcuPids.contains(pid)) return null;
+    final def = findPidByCode(mode: 0x01, pid: pid)!;
+    return _hexLine(
+      [0x41, pid, ..._encodePidValue(def.key, _valueForKey(def.key, _t))],
+      header: _tcmHeader,
+    );
+  }
+
+  String _mode01Single(int pid) {
     if (pid == 0x00 || pid == 0x20 || pid == 0x40 || pid == 0x60) {
       return _bitmapResponse(pid);
     }
@@ -327,16 +396,46 @@ class MockTransport implements ObdTransport {
     return _hexLine([0x41, basePid, ...bytes]);
   }
 
-  /// Prefixo de cabeçalho CAN da ECU (0x7E8 — ID de resposta padrão para
-  /// uma requisição em 0x7E0), só aparece com ATH1 ligado (modo de
-  /// validação, RF22/§14).
-  String get _headerPrefix => _headersEnabled ? '7E8 ' : '';
+  /// IDs de resposta CAN 11 bits: motor (0x7E8, resposta padrão a uma
+  /// requisição em 0x7E0) e câmbio (0x7E9). Só aparecem com ATH1 ligado
+  /// (modo de validação, RF22/§14).
+  static const _ecmHeader = '7E8';
+  static const _tcmHeader = '7E9';
 
-  String _hexLine(List<int> bytes) {
+  String _hexLine(List<int> bytes, {String header = _ecmHeader}) {
+    if (_headersEnabled) return _canFrames(header, bytes);
     if (bytes.length <= 7) {
-      return '$_headerPrefix${bytes.map(_hex2).join(_spacesEnabled ? ' ' : '')}';
+      return bytes.map(_hex2).join(_spacesEnabled ? ' ' : '');
     }
     return _multiFrame(bytes);
+  }
+
+  /// Formato real do ELM327 com ATH1: cada linha é um quadro CAN inteiro —
+  /// cabeçalho, byte PCI do ISO-TP e os 8 bytes do quadro, completados com
+  /// `00`. Com ATS0 o adaptador cola o cabeçalho no PCI
+  /// (`7E804410C1AF8000000`), e o multi-frame vem como primeiro quadro
+  /// (`10 LL`) e consecutivos (`21`, `22`...), sem a numeração `0:`/`1:`
+  /// que o ELM327 só usa com ATH0.
+  String _canFrames(String header, List<int> bytes) {
+    final nl = _linefeedsEnabled ? '\r\n' : '\r';
+    final sep = _spacesEnabled ? ' ' : '';
+    String frame(List<int> data) {
+      final padded = [...data, for (var i = data.length; i < 8; i++) 0x00];
+      return '$header$sep${padded.map(_hex2).join(sep)}';
+    }
+
+    if (bytes.length <= 7) return frame([bytes.length, ...bytes]);
+    final frames = [
+      frame([0x10 | ((bytes.length >> 8) & 0x0F), bytes.length & 0xFF, ...bytes.take(6)]),
+    ];
+    var idx = 6;
+    var sequence = 1;
+    while (idx < bytes.length) {
+      frames.add(frame([0x20 | (sequence & 0x0F), ...bytes.skip(idx).take(7)]));
+      idx += 7;
+      sequence++;
+    }
+    return frames.join(nl);
   }
 
   String _multiFrame(List<int> bytes) {
@@ -349,7 +448,7 @@ class MockTransport implements ObdTransport {
     while (idx < bytes.length) {
       final chunkSize = frameNum == 0 ? 6 : 7;
       final chunk = bytes.skip(idx).take(chunkSize).toList();
-      lines.add('$_headerPrefix$frameNum:${chunk.map(_hex2).join()}');
+      lines.add('$frameNum:${chunk.map(_hex2).join()}');
       idx += chunk.length;
       frameNum++;
     }

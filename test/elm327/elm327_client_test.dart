@@ -212,4 +212,44 @@ void main() {
       expect(capturedRawResponse!.toUpperCase(), contains('7E8'));
     });
   });
+
+  group('fila depois de um timeout (§7.2)', () {
+    test('resposta atrasada não é lida como a do comando seguinte', () async {
+      final transport = MockTransport(minLatencyMs: 1, maxLatencyMs: 3);
+      await transport.connect();
+      final client = Elm327Client(transport);
+      await client.handshake();
+
+      // A velocidade responde depois do timeout de quem pediu. Sem esperar
+      // o prompt, esse `410D..` atrasado completaria a leitura de rotação
+      // seguinte — que falharia por PID trocado, ou pior, com outro PID de
+      // mesmo tamanho, daria valor errado sem erro.
+      transport.forceLateResponseOnce(const Duration(milliseconds: 250));
+      final sw = Stopwatch()..start();
+      final late = await client.sendCommand(
+        '010D',
+        timeout: const Duration(milliseconds: 100),
+      );
+      expect(late.when(ok: (_) => null, err: (e) => e), isA<TimeoutError>());
+      // Quem pediu recebe o timeout na hora; é a fila que espera o prompt.
+      expect(sw.elapsedMilliseconds, lessThan(200));
+
+      final rpm = await client.readPid(findPidByKey('engine_rpm')!);
+      expect(rpm.valueOrNull, closeTo(780, 80));
+    });
+
+    test('adaptador mudo libera a fila depois da espera pelo prompt', () async {
+      final transport = MockTransport(minLatencyMs: 1, maxLatencyMs: 3);
+      await transport.connect();
+      final client = Elm327Client(transport);
+      await client.handshake();
+
+      transport.forceTimeoutOnce();
+      final first = client.sendCommand('010C', timeout: const Duration(milliseconds: 50));
+      final second = client.readPid(findPidByKey('engine_rpm')!);
+
+      expect((await first).isErr, isTrue);
+      expect((await second).valueOrNull, closeTo(780, 80));
+    });
+  });
 }

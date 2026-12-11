@@ -54,7 +54,18 @@ void main() {
       await _cleanHandshake(t);
       await _send(t, 'ATH1');
       final resp = await _send(t, '010C');
-      expect(resp, startsWith('7E8 410C'));
+      // Formato do adaptador real com ATS0: cabeçalho colado no byte PCI
+      // (04 = quatro bytes de dado) e o quadro completado até 8 bytes.
+      expect(resp, matches(RegExp(r'^7E804410C[0-9A-F]{4}000000')));
+    });
+
+    test('ATH1 com ATS1 separa cabeçalho, PCI e bytes por espaço', () async {
+      final t = MockTransport();
+      await _cleanHandshake(t);
+      await _send(t, 'ATS1');
+      await _send(t, 'ATH1');
+      final resp = await _send(t, '010C');
+      expect(resp, matches(RegExp(r'^7E8 04 41 0C [0-9A-F]{2} [0-9A-F]{2} 00 00 00')));
     });
 
     test('ATDP confirma o protocolo negociado', () async {
@@ -63,6 +74,38 @@ void main() {
       await _send(t, 'ATZ');
       final resp = await _send(t, 'ATDP');
       expect(resp, contains('CAN'));
+    });
+  });
+
+  group('duas centrais (motor e câmbio)', () {
+    test('com a central do câmbio ligada, chegam duas respostas', () async {
+      final t = MockTransport(secondEcuResponds: true);
+      await _cleanHandshake(t);
+      await _send(t, 'ATH1');
+      final resp = await _send(t, '010C');
+      expect(resp, contains('7E8'));
+      expect(resp, contains('7E9'));
+    });
+
+    test('PID que o câmbio não tem só a central do motor responde', () async {
+      final t = MockTransport(secondEcuResponds: true);
+      await _cleanHandshake(t);
+      await _send(t, 'ATH1');
+      final resp = await _send(t, '0105');
+      expect(resp, contains('7E8'));
+      expect(resp, isNot(contains('7E9')));
+    });
+  });
+
+  group('respostas atrasadas', () {
+    test('forceLateResponseOnce entrega a resposta só depois do atraso', () async {
+      final t = MockTransport(minLatencyMs: 1, maxLatencyMs: 2);
+      await _cleanHandshake(t);
+      t.forceLateResponseOnce(const Duration(milliseconds: 250));
+      final sw = Stopwatch()..start();
+      final resp = await _send(t, '010C');
+      expect(resp, startsWith('410C'));
+      expect(sw.elapsedMilliseconds, greaterThanOrEqualTo(240));
     });
   });
 
