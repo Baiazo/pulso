@@ -25,7 +25,8 @@ class ConnectionFlowScreen extends ConsumerWidget {
       backgroundColor: PulsoColors.bg,
       body: switch (state) {
         ConnectionIdle() => OpeningView(onStartScan: controller.startScan),
-        ConnectionScanning(:final devices) => DeviceScanView(devices: devices),
+        ConnectionScanning(:final devices, :final finished) =>
+          DeviceScanView(devices: devices, finished: finished),
         ConnectionHandshaking() =>
           HandshakeView(state: state, onCancel: controller.reset),
         ConnectionEstablished() => AppShell(connection: state),

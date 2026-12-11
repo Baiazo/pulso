@@ -37,9 +37,24 @@ final connectionControllerProvider =
 
 class ConnectionController extends Notifier<ObdConnectionState> {
   @override
-  ObdConnectionState build() => const ConnectionIdle();
+  ObdConnectionState build() {
+    ref.onDispose(() => unawaited(_scan?.cancel()));
+    return const ConnectionIdle();
+  }
+
+  /// Varredura em andamento. Uma nova ("PROCURAR DE NOVO", ou voltar e
+  /// conectar de novo) cancela a anterior antes: duas descobertas ao mesmo
+  /// tempo no plugin deixam a nova sem nenhum aparelho e o indicador
+  /// girando para sempre.
+  StreamSubscription<List<DiscoveredDevice>>? _scan;
+
+  /// Conexão em andamento. Cancelar o handshake (ou começar outra
+  /// conexão) muda o número, e o `_connect` antigo para de publicar
+  /// estado e fecha o próprio transporte.
+  int _attempt = 0;
 
   Future<void> startScan() async {
+    await _cancelScan();
     // Permissão negada ou rádio desligado não pode virar "nenhum
     // adaptador encontrado" silencioso (§14) — a varredura clássica
     // devolve lista vazia sem erro nos dois casos, e isso parece bug de
@@ -52,10 +67,27 @@ class ConnectionController extends Notifier<ObdConnectionState> {
 
     state = const ConnectionScanning([]);
     final scanner = ref.read(deviceScannerProvider);
-    await for (final devices in scanner.scan()) {
-      if (state is! ConnectionScanning) return; // usuário cancelou/saiu
-      state = ConnectionScanning(devices);
+    var latest = const <DiscoveredDevice>[];
+    void finish() {
+      _scan = null;
+      if (state is ConnectionScanning) state = ConnectionScanning(latest, finished: true);
     }
+
+    _scan = scanner.scan().listen(
+      (devices) {
+        latest = devices;
+        if (state is ConnectionScanning) state = ConnectionScanning(devices);
+      },
+      onDone: finish,
+      onError: (Object _) => finish(),
+      cancelOnError: true,
+    );
+  }
+
+  Future<void> _cancelScan() async {
+    final scan = _scan;
+    _scan = null;
+    await scan?.cancel();
   }
 
   /// "Ver em modo demonstração" — conecta direto ao simulador, sem
@@ -72,11 +104,18 @@ class ConnectionController extends Notifier<ObdConnectionState> {
   }
 
   Future<void> _connect(ObdTransport transport) async {
+    await _cancelScan();
+    final attempt = ++_attempt;
     final log = <HandshakeLogLine>[];
     state = const ConnectionHandshaking(log: [], stepLabel: 'Conectando ao adaptador');
 
     final connectResult = await transport.connect();
+    if (attempt != _attempt) {
+      await transport.dispose();
+      return;
+    }
     if (connectResult.isErr) {
+      await transport.dispose();
       state = const ConnectionFailed(ConnectionErrorKind.lostConnection);
       return;
     }
@@ -86,6 +125,7 @@ class ConnectionController extends Notifier<ObdConnectionState> {
 
     final handshakeResult = await client.handshake(
       onStep: (command, response) {
+        if (attempt != _attempt) return; // cancelado: a tela já é outra
         log.add(HandshakeLogLine(command: command, response: _describe(response)));
         state = ConnectionHandshaking(
           log: List.of(log),
@@ -93,6 +133,10 @@ class ConnectionController extends Notifier<ObdConnectionState> {
         );
       },
     );
+    if (attempt != _attempt) {
+      await transport.dispose();
+      return;
+    }
 
     switch (handshakeResult) {
       case Ok(value: final protocolDescription):
@@ -114,6 +158,9 @@ class ConnectionController extends Notifier<ObdConnectionState> {
               ),
         );
       case Err():
+        // Sem isso o socket RFCOMM continua aberto, e a próxima tentativa
+        // com o mesmo adaptador pode nem conectar.
+        await transport.dispose();
         state = const ConnectionFailed(ConnectionErrorKind.protocolNotRecognized);
     }
   }
@@ -135,5 +182,9 @@ class ConnectionController extends Notifier<ObdConnectionState> {
     return 'Negociando protocolo';
   }
 
-  void reset() => state = const ConnectionIdle();
+  void reset() {
+    _attempt++;
+    unawaited(_cancelScan());
+    state = const ConnectionIdle();
+  }
 }

@@ -117,6 +117,11 @@ void main() {
 
       expect(find.text('OBDII'), findsOneWidget);
       expect(find.text('V-LINK'), findsOneWidget);
+      // O que não parece adaptador OBD fica escondido até o usuário pedir.
+      expect(find.text('HC-05'), findsNothing);
+
+      await tester.tap(find.textContaining('Mostrar outros 1 dispositivos'));
+      await tester.pump();
       expect(find.text('HC-05'), findsOneWidget);
     });
 

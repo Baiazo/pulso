@@ -22,8 +22,11 @@ class ConnectionIdle extends ObdConnectionState {
 }
 
 class ConnectionScanning extends ObdConnectionState {
-  const ConnectionScanning(this.devices);
+  const ConnectionScanning(this.devices, {this.finished = false});
   final List<DiscoveredDevice> devices;
+
+  /// A descoberta do Bluetooth terminou: a lista não vai mais crescer.
+  final bool finished;
 }
 
 /// Uma linha do log de handshake — mesmo formato do terminal do mockup

@@ -51,7 +51,7 @@ class _AppShellState extends State<AppShell> {
       ),
       const AlertsScreen(),
       const TripsListScreen(),
-      _FalhasTab(client: widget.connection.client),
+      _FalhasTab(client: widget.connection.client, sessionEnded: _sessionEnded),
       const VehicleScreen(),
     ];
 
@@ -134,13 +134,26 @@ class _BottomNav extends StatelessWidget {
 /// pra persistir os `DtcEvent` lidos — mesma espera de PID suportado que
 /// o painel ao vivo (item 12) já faz antes de existir sessão.
 class _FalhasTab extends ConsumerWidget {
-  const _FalhasTab({required this.client});
+  const _FalhasTab({required this.client, required this.sessionEnded});
 
   final Elm327Client client;
+  final bool sessionEnded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final activeSession = ref.watch(activeSessionProvider);
+    if (activeSession == null && sessionEnded) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(PulsoSpacing.s6),
+          child: Text(
+            'Sessão encerrada. Para ler os códigos de falha, conecte de novo.',
+            style: PulsoTypography.body,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
     if (activeSession == null) {
       return const Center(
         child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),

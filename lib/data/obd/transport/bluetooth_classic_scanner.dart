@@ -2,7 +2,24 @@ import 'package:flutter_bluetooth_serial_plus/flutter_bluetooth_serial_plus.dart
 
 import 'device_scanner.dart';
 
-const _obdNameHints = ['OBD', 'ELM', 'VLINK', 'V-LINK'];
+/// Pedaços de nome dos adaptadores OBD-II Bluetooth comuns: os genéricos
+/// (`OBDII`, `OBD2`, `ELM327`) e as marcas que não põem "OBD" no nome
+/// (`IOS-Vlink`/`Android-Vlink` do Vgate iCar, `KONNWEI`, `Viecar`...).
+const _obdNameHints = [
+  'OBD',
+  'ELM',
+  'VLINK',
+  'V-LINK',
+  'VGATE',
+  'ICAR',
+  'KONNWEI',
+  'VIECAR',
+  'VEEPEAK',
+  'CARISTA',
+  'LELINK',
+  'BAFX',
+  'FIXD',
+];
 
 /// Varredura real (item 9, RF01) — pareados primeiro (aparecem na hora,
 /// sem esperar descoberta), depois descoberta ao vivo pra pegar
@@ -17,9 +34,11 @@ class BluetoothClassicDeviceScanner implements DeviceScanner {
 
     try {
       await for (final result in FlutterBluetoothSerial.instance.startDiscovery()) {
-        final device = result.device;
-        final withoutThis = devices.where((d) => d.id != device.address);
-        devices = [...withoutThis, _toDiscovered(device)];
+        // Atualiza no lugar: o Android reporta o mesmo aparelho várias
+        // vezes, e mandar para o fim fazia a lista pular sob o dedo.
+        final found = _toDiscovered(result.device);
+        final i = devices.indexWhere((d) => d.id == found.id);
+        devices = i >= 0 ? ([...devices]..[i] = found) : [...devices, found];
         yield devices;
       }
     } finally {
@@ -35,13 +54,16 @@ class BluetoothClassicDeviceScanner implements DeviceScanner {
   Future<void> stopScan() => FlutterBluetoothSerial.instance.cancelDiscovery();
 
   DiscoveredDevice _toDiscovered(BluetoothDevice device) {
-    final name = device.name ?? device.address;
+    final advertised = device.name?.trim() ?? '';
+    // Sem nome, a varredura só tem o endereço MAC: não dá para saber o
+    // que é, então não parece OBD.
+    final name = advertised.isEmpty ? device.address : advertised;
     return DiscoveredDevice(
       id: device.address,
       name: name,
       address: device.address,
       paired: device.isBonded,
-      looksLikeObd: _looksLikeObd(name),
+      looksLikeObd: advertised.isNotEmpty && _looksLikeObd(advertised),
     );
   }
 
