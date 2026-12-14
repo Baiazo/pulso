@@ -13,9 +13,9 @@ String dtcTipoLabel(DtcEventType tipo) => switch (tipo) {
 /// Cor do selo de status — só o ativo acende o MIL de verdade (nota dos
 /// tokens de cor: "critical: DTC ativo ou parâmetro muito fora da faixa").
 Color dtcTipoColor(DtcEventType tipo) => switch (tipo) {
-      DtcEventType.ativo => PulsoColors.criticalInk,
-      DtcEventType.pendente => PulsoColors.attentionInk,
-      DtcEventType.permanente => PulsoColors.ink2,
+      DtcEventType.ativo => MovvaColors.criticalInk,
+      DtcEventType.pendente => MovvaColors.attentionInk,
+      DtcEventType.permanente => MovvaColors.ink2,
     };
 
 /// Palavra por extenso do sistema (§9) — "P0133" sozinho não diz nada a um

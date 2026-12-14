@@ -20,20 +20,20 @@ class DtcChip extends StatelessWidget {
     final color = dtcTipoColor(tipo);
     return Row(
       children: [
-        Text(code, style: PulsoTypography.monoCode),
-        const SizedBox(width: PulsoSpacing.s3),
+        Text(code, style: MovvaTypography.monoCode),
+        const SizedBox(width: MovvaSpacing.s3),
         Expanded(
-          child: Text(dtcSystemLabel(system), style: PulsoTypography.micro),
+          child: Text(dtcSystemLabel(system), style: MovvaTypography.micro),
         ),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s2, vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s2, vertical: 3),
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(PulsoRadius.chip),
+            borderRadius: BorderRadius.circular(MovvaRadius.chip),
           ),
           child: Text(
             dtcTipoLabel(tipo),
-            style: PulsoTypography.micro.copyWith(color: color),
+            style: MovvaTypography.micro.copyWith(color: color),
           ),
         ),
       ],

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/obd/dtc/dtc_decoder.dart';
-import 'package:pulso/data/obd/transport/mock/mock_vehicle.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/obd/dtc/dtc_decoder.dart';
+import 'package:movva/data/obd/transport/mock/mock_vehicle.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
 
 /// Envia um comando e aguarda o primeiro pedaço de resposta do stream.
 Future<String> _send(MockTransport t, String cmd) async {

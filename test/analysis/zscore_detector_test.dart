@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/obd/pids/pid_catalog.dart';
-import 'package:pulso/domain/analysis/zscore_detector.dart';
-import 'package:pulso/domain/entities/enums.dart';
+import 'package:movva/data/obd/pids/pid_catalog.dart';
+import 'package:movva/domain/analysis/zscore_detector.dart';
+import 'package:movva/domain/entities/enums.dart';
 
 void main() {
   group('computeZScore — guarda 1: amostras mínimas (§12.4)', () {

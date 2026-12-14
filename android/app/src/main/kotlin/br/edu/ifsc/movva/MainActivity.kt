@@ -1,4 +1,4 @@
-package br.edu.ifsc.pulso
+package br.edu.ifsc.movva
 
 import io.flutter.embedding.android.FlutterActivity
 

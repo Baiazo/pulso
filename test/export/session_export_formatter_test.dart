@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/entities/anomaly.dart';
-import 'package:pulso/domain/entities/baseline.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/domain/entities/reading.dart';
-import 'package:pulso/domain/entities/session.dart';
-import 'package:pulso/domain/export/session_export_formatter.dart';
+import 'package:movva/domain/entities/anomaly.dart';
+import 'package:movva/domain/entities/baseline.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/domain/entities/reading.dart';
+import 'package:movva/domain/entities/session.dart';
+import 'package:movva/domain/export/session_export_formatter.dart';
 
 // Mini réplica do lookup de unidade que `trip_export.dart` monta a partir do
 // catálogo de PIDs + PIDs derivados pelo motor de análise (§12.7) — não dá

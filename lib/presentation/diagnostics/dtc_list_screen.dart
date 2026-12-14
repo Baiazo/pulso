@@ -145,28 +145,28 @@ class _DtcListScreenState extends ConsumerState<DtcListScreen> {
   Widget build(BuildContext context) {
     final result = _result;
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       body: SafeArea(
         child: _loading && result == null
             ? const Center(
-                child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+                child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
               )
             : ListView(
-                padding: const EdgeInsets.all(PulsoSpacing.s4),
+                padding: const EdgeInsets.all(MovvaSpacing.s4),
                 children: [
-                  Text('Códigos de falha', style: PulsoTypography.titleScreen),
-                  const SizedBox(height: PulsoSpacing.s1),
+                  Text('Códigos de falha', style: MovvaTypography.titleScreen),
+                  const SizedBox(height: MovvaSpacing.s1),
                   Text(
                     result == null
                         ? 'Sem leitura ainda'
                         : 'Lidos da central agora · ${_totalCount(result)} códigos guardados',
-                    style: PulsoTypography.micro,
+                    style: MovvaTypography.micro,
                   ),
                   if (_error != null) ...[
-                    const SizedBox(height: PulsoSpacing.s4),
-                    Text(_error!, style: PulsoTypography.body.copyWith(color: PulsoColors.criticalInk)),
+                    const SizedBox(height: MovvaSpacing.s4),
+                    Text(_error!, style: MovvaTypography.body.copyWith(color: MovvaColors.criticalInk)),
                   ],
-                  const SizedBox(height: PulsoSpacing.s6),
+                  const SizedBox(height: MovvaSpacing.s6),
                   if (result != null && result.isEmpty) const _EmptyDtcs(),
                   if (result != null && !result.isEmpty) ...[
                     _DtcSection(
@@ -188,7 +188,7 @@ class _DtcListScreenState extends ConsumerState<DtcListScreen> {
                       onTap: _openDetail,
                     ),
                   ],
-                  const SizedBox(height: PulsoSpacing.s5),
+                  const SizedBox(height: MovvaSpacing.s5),
                   SizedBox(
                     height: 52,
                     child: OutlinedButton(
@@ -197,17 +197,17 @@ class _DtcListScreenState extends ConsumerState<DtcListScreen> {
                     ),
                   ),
                   if (result != null && (result.ativos.isNotEmpty || result.pendentes.isNotEmpty)) ...[
-                    const SizedBox(height: PulsoSpacing.s3),
+                    const SizedBox(height: MovvaSpacing.s3),
                     SizedBox(
                       height: 52,
                       child: OutlinedButton(
                         onPressed: _loading ? null : _clear,
-                        style: OutlinedButton.styleFrom(foregroundColor: PulsoColors.criticalInk),
+                        style: OutlinedButton.styleFrom(foregroundColor: MovvaColors.criticalInk),
                         child: const Text('Apagar códigos'),
                       ),
                     ),
                   ],
-                  const SizedBox(height: PulsoSpacing.s6),
+                  const SizedBox(height: MovvaSpacing.s6),
                 ],
               ),
       ),
@@ -235,29 +235,29 @@ class _DtcSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (codes.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s6),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('$title · ${codes.length}', style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          Text('$title · ${codes.length}', style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           for (final code in codes)
             Padding(
-              padding: const EdgeInsets.only(bottom: PulsoSpacing.s4),
+              padding: const EdgeInsets.only(bottom: MovvaSpacing.s4),
               child: InkWell(
                 onTap: () => onTap(code, tipo),
                 child: Container(
-                  padding: const EdgeInsets.all(PulsoSpacing.s4),
+                  padding: const EdgeInsets.all(MovvaSpacing.s4),
                   decoration: BoxDecoration(
-                    color: PulsoColors.surface,
-                    borderRadius: BorderRadius.circular(PulsoRadius.card),
+                    color: MovvaColors.surface,
+                    borderRadius: BorderRadius.circular(MovvaRadius.card),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       DtcChip(code: code.code, system: code.system, tipo: tipo),
-                      const SizedBox(height: PulsoSpacing.s2),
-                      Text(describeDtc(code), style: PulsoTypography.body),
+                      const SizedBox(height: MovvaSpacing.s2),
+                      Text(describeDtc(code), style: MovvaTypography.body),
                     ],
                   ),
                 ),
@@ -275,17 +275,17 @@ class _EmptyDtcs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: PulsoSpacing.s8),
+      padding: const EdgeInsets.symmetric(vertical: MovvaSpacing.s8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Nenhuma falha guardada', style: PulsoTypography.titleScreen),
-          const SizedBox(height: PulsoSpacing.s3),
+          Text('Nenhuma falha guardada', style: MovvaTypography.titleScreen),
+          const SizedBox(height: MovvaSpacing.s3),
           Text(
             'A central não tem código ativo, pendente nem permanente. A luz '
             'da injeção está apagada e nada ficou registrado desde a última '
             'leitura.',
-            style: PulsoTypography.body,
+            style: MovvaTypography.body,
           ),
         ],
       ),

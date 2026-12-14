@@ -17,11 +17,11 @@ class ConnectionChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 32,
-      padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s3),
+      padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s3),
       decoration: BoxDecoration(
-        color: PulsoColors.surface,
-        borderRadius: BorderRadius.circular(PulsoRadius.pill),
-        border: Border.all(color: PulsoColors.hairline),
+        color: MovvaColors.surface,
+        borderRadius: BorderRadius.circular(MovvaRadius.pill),
+        border: Border.all(color: MovvaColors.hairline),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -31,17 +31,17 @@ class ConnectionChip extends StatelessWidget {
             height: 6,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: connected ? PulsoColors.normalInk : PulsoColors.inkSoft,
+              color: connected ? MovvaColors.normalInk : MovvaColors.inkSoft,
             ),
           ),
-          const SizedBox(width: PulsoSpacing.s2),
+          const SizedBox(width: MovvaSpacing.s2),
           Text(
             connected ? 'Conectado' : 'Desconectado',
-            style: PulsoTypography.micro.copyWith(color: PulsoColors.ink),
+            style: MovvaTypography.micro.copyWith(color: MovvaColors.ink),
           ),
           if (connected && protocol != null) ...[
-            const SizedBox(width: PulsoSpacing.s2),
-            Text(protocol!, style: PulsoTypography.micro),
+            const SizedBox(width: MovvaSpacing.s2),
+            Text(protocol!, style: MovvaTypography.micro),
           ],
         ],
       ),

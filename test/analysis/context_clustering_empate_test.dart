@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/context_clustering.dart';
+import 'package:movva/domain/analysis/context_clustering.dart';
 
 const List<ClusterFeature> _xy = [ClusterFeature('x', 1), ClusterFeature('y', 1)];
 

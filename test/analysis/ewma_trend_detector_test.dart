@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/ewma_trend_detector.dart';
+import 'package:movva/domain/analysis/ewma_trend_detector.dart';
 
 void main() {
   group('EwmaAccumulator (§12.5)', () {

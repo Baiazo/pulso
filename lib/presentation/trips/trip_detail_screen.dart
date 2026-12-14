@@ -26,18 +26,18 @@ class TripDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       appBar: AppBar(
-        backgroundColor: PulsoColors.bg,
+        backgroundColor: MovvaColors.bg,
         elevation: 0,
-        title: Text(_headerTitle(session), style: PulsoTypography.titleScreen),
+        title: Text(_headerTitle(session), style: MovvaTypography.titleScreen),
       ),
       body: FutureBuilder<_TripData>(
         future: _loadTripData(ref, session.id!),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
             return const Center(
-              child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+              child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
             );
           }
           return _TripDetailBody(session: session, data: snapshot.data!);
@@ -91,7 +91,7 @@ class _TripDetailBody extends StatelessWidget {
     final markerX = _markerElapsedSeconds(data.anomalies, t0);
 
     return ListView(
-      padding: const EdgeInsets.all(PulsoSpacing.s4),
+      padding: const EdgeInsets.all(MovvaSpacing.s4),
       children: [
         Row(
           children: [
@@ -101,48 +101,48 @@ class _TripDetailBody extends StatelessWidget {
                   ? '${session.consumoMedioKml!.toStringAsFixed(1)} km/l'
                   : '—',
             ),
-            const SizedBox(width: PulsoSpacing.s6),
+            const SizedBox(width: MovvaSpacing.s6),
             _StatChip(
               label: 'VEL. MÉDIA',
               value: '${_avgSpeed(data.speed).toStringAsFixed(0)} km/h',
             ),
-            const SizedBox(width: PulsoSpacing.s6),
+            const SizedBox(width: MovvaSpacing.s6),
             _StatChip(label: 'PARADO', value: '$stoppedMinutes min'),
           ],
         ),
-        const SizedBox(height: PulsoSpacing.s7),
-        Text('VELOCIDADE', style: PulsoTypography.titleSection),
-        const SizedBox(height: PulsoSpacing.s3),
+        const SizedBox(height: MovvaSpacing.s7),
+        Text('VELOCIDADE', style: MovvaTypography.titleSection),
+        const SizedBox(height: MovvaSpacing.s3),
         SizedBox(
           height: 160,
           child: _TimeSeriesChart(
             readings: data.speed,
             t0: t0,
             markerX: markerX,
-            color: PulsoColors.series[0],
+            color: MovvaColors.series[0],
           ),
         ),
-        const SizedBox(height: PulsoSpacing.s6),
-        Text('ROTAÇÃO', style: PulsoTypography.titleSection),
-        const SizedBox(height: PulsoSpacing.s3),
+        const SizedBox(height: MovvaSpacing.s6),
+        Text('ROTAÇÃO', style: MovvaTypography.titleSection),
+        const SizedBox(height: MovvaSpacing.s3),
         SizedBox(
           height: 160,
           child: _TimeSeriesChart(
             readings: data.rpm,
             t0: t0,
             markerX: markerX,
-            color: PulsoColors.series[1],
+            color: MovvaColors.series[1],
           ),
         ),
         if (data.anomalies.isNotEmpty) ...[
-          const SizedBox(height: PulsoSpacing.s7),
-          Text('MOMENTOS DE DESVIO', style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s7),
+          Text('MOMENTOS DE DESVIO', style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           for (final anomaly in data.anomalies) _AnomalyTile(anomaly: anomaly),
         ],
-        const SizedBox(height: PulsoSpacing.s7),
+        const SizedBox(height: MovvaSpacing.s7),
         _ExportButtons(session: session),
-        const SizedBox(height: PulsoSpacing.s6),
+        const SizedBox(height: MovvaSpacing.s6),
       ],
     );
   }
@@ -204,12 +204,12 @@ class _ExportButtonsState extends ConsumerState<_ExportButtons> {
                 ? const SizedBox(
                     width: 16,
                     height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.ink2),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.ink2),
                   )
                 : const Text('Exportar CSV'),
           ),
         ),
-        const SizedBox(width: PulsoSpacing.s3),
+        const SizedBox(width: MovvaSpacing.s3),
         Expanded(
           child: OutlinedButton(
             onPressed: _exporting ? null : () => _run(() => exportSessionJson(ref, widget.session)),
@@ -217,7 +217,7 @@ class _ExportButtonsState extends ConsumerState<_ExportButtons> {
                 ? const SizedBox(
                     width: 16,
                     height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.ink2),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.ink2),
                   )
                 : const Text('Exportar JSON'),
           ),
@@ -247,7 +247,7 @@ class _TimeSeriesChart extends StatelessWidget {
   Widget build(BuildContext context) {
     if (readings.isEmpty) {
       return Center(
-        child: Text('Sem dados', style: PulsoTypography.micro),
+        child: Text('Sem dados', style: MovvaTypography.micro),
       );
     }
 
@@ -279,7 +279,7 @@ class _TimeSeriesChart extends StatelessWidget {
               interval: maxX > 0 ? maxX / 4 : 1,
               getTitlesWidget: (value, meta) => Text(
                 '${(value / 60).round()} min',
-                style: PulsoTypography.micro,
+                style: MovvaTypography.micro,
               ),
             ),
           ),
@@ -290,7 +290,7 @@ class _TimeSeriesChart extends StatelessWidget {
             if (markerX != null)
               VerticalLine(
                 x: markerX!,
-                color: PulsoColors.attentionInk,
+                color: MovvaColors.attentionInk,
                 strokeWidth: 1,
                 dashArray: const [4, 4],
               ),
@@ -319,12 +319,12 @@ class _AnomalyTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
       child: Container(
-        padding: const EdgeInsets.all(PulsoSpacing.s3),
+        padding: const EdgeInsets.all(MovvaSpacing.s3),
         decoration: BoxDecoration(
-          color: PulsoColors.surface,
-          borderRadius: BorderRadius.circular(PulsoRadius.card),
+          color: MovvaColors.surface,
+          borderRadius: BorderRadius.circular(MovvaRadius.card),
         ),
         child: Row(
           children: [
@@ -334,20 +334,20 @@ class _AnomalyTile extends StatelessWidget {
                 children: [
                   Text(
                     '${_timeFmt.format(anomaly.ts)} · ${anomaly.pidKey}',
-                    style: PulsoTypography.label.copyWith(color: PulsoColors.ink),
+                    style: MovvaTypography.label.copyWith(color: MovvaColors.ink),
                   ),
-                  const SizedBox(height: PulsoSpacing.s1),
+                  const SizedBox(height: MovvaSpacing.s1),
                   Text(
                     '${anomaly.valor.toStringAsFixed(1)} (esperado '
                     '${anomaly.mediaEsperada.toStringAsFixed(1)} ±${anomaly.desvioPadrao.toStringAsFixed(1)})',
-                    style: PulsoTypography.micro,
+                    style: MovvaTypography.micro,
                   ),
                 ],
               ),
             ),
             Text(
               anomaly.tipo == AnomalyType.tendencia ? 'TENDÊNCIA' : 'PONTUAL',
-              style: PulsoTypography.micro,
+              style: MovvaTypography.micro,
             ),
           ],
         ),
@@ -367,8 +367,8 @@ class _StatChip extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.micro),
-        Text(value, style: PulsoTypography.valueMd),
+        Text(label, style: MovvaTypography.micro),
+        Text(value, style: MovvaTypography.valueMd),
       ],
     );
   }

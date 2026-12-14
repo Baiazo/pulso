@@ -1,14 +1,14 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/db/database.dart';
-import 'package:pulso/data/repositories/anomaly_repository.dart';
-import 'package:pulso/data/repositories/baseline_repository.dart';
-import 'package:pulso/data/repositories/dtc_repository.dart';
-import 'package:pulso/data/repositories/raw_frame_repository.dart';
-import 'package:pulso/data/repositories/reading_repository.dart';
-import 'package:pulso/data/repositories/session_repository.dart';
-import 'package:pulso/data/repositories/vehicle_repository.dart';
-import 'package:pulso/domain/entities/enums.dart';
+import 'package:movva/data/db/database.dart';
+import 'package:movva/data/repositories/anomaly_repository.dart';
+import 'package:movva/data/repositories/baseline_repository.dart';
+import 'package:movva/data/repositories/dtc_repository.dart';
+import 'package:movva/data/repositories/raw_frame_repository.dart';
+import 'package:movva/data/repositories/reading_repository.dart';
+import 'package:movva/data/repositories/session_repository.dart';
+import 'package:movva/data/repositories/vehicle_repository.dart';
+import 'package:movva/domain/entities/enums.dart';
 
 void main() {
   late AppDatabase db;

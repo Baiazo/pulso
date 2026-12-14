@@ -22,14 +22,14 @@ import 'dart:math' as math;
 
 import 'package:csv/csv.dart';
 
-import 'package:pulso/data/obd/pids/pid_catalog.dart';
-import 'package:pulso/domain/analysis/zscore_detector.dart'
+import 'package:movva/data/obd/pids/pid_catalog.dart';
+import 'package:movva/domain/analysis/zscore_detector.dart'
     show stdDevFloorFor, stdDevFloors, minSamplesForEvaluation,
         defaultStdDevFloor;
-import 'package:pulso/domain/entities/anomaly.dart';
-import 'package:pulso/domain/entities/baseline.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/domain/entities/session.dart';
+import 'package:movva/domain/entities/anomaly.dart';
+import 'package:movva/domain/entities/baseline.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/domain/entities/session.dart';
 
 const String dirSessoes = 'evidencias/sessoes';
 const String saida = 'evidencias/deteccao.md';

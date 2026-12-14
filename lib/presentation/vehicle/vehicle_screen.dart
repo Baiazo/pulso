@@ -77,9 +77,9 @@ class VehicleScreen extends ConsumerWidget {
     // normal no topo da lista (mesmo padrão de trips_list_screen.dart).
     return vehicleAsync.when(
       loading: () => const Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+        child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
       ),
-      error: (error, stack) => Center(child: Text('$error', style: PulsoTypography.body)),
+      error: (error, stack) => Center(child: Text('$error', style: MovvaTypography.body)),
       data: (vehicle) {
         if (vehicle == null) return const _EmptyVehicle();
         return _VehicleBody(vehicle: vehicle);
@@ -94,7 +94,7 @@ class _EmptyVehicle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Center(
-      child: Text('Nenhum veículo configurado ainda.', style: PulsoTypography.titleScreen),
+      child: Text('Nenhum veículo configurado ainda.', style: MovvaTypography.titleScreen),
     );
   }
 }
@@ -128,7 +128,7 @@ class _VehicleBody extends ConsumerWidget {
     final modelInUse = ref.watch(contextModelInUseProvider(vehicle.id!));
     if (modelInUse.isLoading && !modelInUse.hasValue) {
       return const Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+        child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
       );
     }
     return FutureBuilder<_VehicleData>(
@@ -136,7 +136,7 @@ class _VehicleBody extends ConsumerWidget {
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
           return const Center(
-            child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+            child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
           );
         }
         return _VehicleContent(vehicle: vehicle, data: snapshot.data!);
@@ -212,43 +212,43 @@ class _VehicleContent extends StatelessWidget {
     ];
 
     return ListView(
-      padding: const EdgeInsets.all(PulsoSpacing.s4),
+      padding: const EdgeInsets.all(MovvaSpacing.s4),
       children: [
-        const Text('Veículo', style: PulsoTypography.titleScreen),
-        const SizedBox(height: PulsoSpacing.s5),
+        const Text('Veículo', style: MovvaTypography.titleScreen),
+        const SizedBox(height: MovvaSpacing.s5),
         _InfoCard(
           vehicle: vehicle,
           protocolo: mostRecentSession?.protocolo,
         ),
-        const SizedBox(height: PulsoSpacing.s6),
-        Text('PARÂMETROS EXPOSTOS', style: PulsoTypography.titleSection),
-        const SizedBox(height: PulsoSpacing.s1),
+        const SizedBox(height: MovvaSpacing.s6),
+        Text('PARÂMETROS EXPOSTOS', style: MovvaTypography.titleSection),
+        const SizedBox(height: MovvaSpacing.s1),
         Text(
           '${supportedPids.length} de ${pidCatalog.length}',
-          style: PulsoTypography.micro,
+          style: MovvaTypography.micro,
         ),
-        const SizedBox(height: PulsoSpacing.s3),
+        const SizedBox(height: MovvaSpacing.s3),
         for (final def in supportedPids) _PidRow(def: def),
-        const SizedBox(height: PulsoSpacing.s7),
-        Text('PERFIL', style: PulsoTypography.titleSection),
-        const SizedBox(height: PulsoSpacing.s4),
+        const SizedBox(height: MovvaSpacing.s7),
+        Text('PERFIL', style: MovvaTypography.titleSection),
+        const SizedBox(height: MovvaSpacing.s4),
         // Com o agrupamento em operação, os perfis são os grupos: as
         // baselines da regra só recebem as leituras que o modelo não
         // reconhece, e o progresso delas deixaria de dizer quando o
         // detector passa a avaliar.
         if (data.groups case (:final model, :final baselines))
           for (var i = 0; i < model.k; i++) ...[
-            if (i > 0) const SizedBox(height: PulsoSpacing.s5),
+            if (i > 0) const SizedBox(height: MovvaSpacing.s5),
             _GroupBar(model: model, indice: i, baseline: baselines[i]),
           ]
         else ...[
           _UrbanoBar(baseline: data.urbano),
-          const SizedBox(height: PulsoSpacing.s5),
+          const SizedBox(height: MovvaSpacing.s5),
           _RodoviaBar(baseline: data.rodovia),
-          const SizedBox(height: PulsoSpacing.s5),
+          const SizedBox(height: MovvaSpacing.s5),
           _ParadoBar(baseline: data.paradoQuente, earliestSession: earliestSession),
         ],
-        const SizedBox(height: PulsoSpacing.s7),
+        const SizedBox(height: MovvaSpacing.s7),
         _ContextStrategySection(
           vehicleId: vehicle.id!,
           // Lista vazia é "ainda não se sabe" — veículo que nunca conectou,
@@ -258,7 +258,7 @@ class _VehicleContent extends StatelessWidget {
               ? null
               : {for (final def in supportedPids) def.key},
         ),
-        const SizedBox(height: PulsoSpacing.s7),
+        const SizedBox(height: MovvaSpacing.s7),
         SizedBox(
           height: 52,
           child: OutlinedButton(
@@ -268,7 +268,7 @@ class _VehicleContent extends StatelessWidget {
             child: const Text('Modo de validação'),
           ),
         ),
-        const SizedBox(height: PulsoSpacing.s6),
+        const SizedBox(height: MovvaSpacing.s6),
       ],
     );
   }
@@ -283,17 +283,17 @@ class _InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(PulsoSpacing.s4),
+      padding: const EdgeInsets.all(MovvaSpacing.s4),
       decoration: BoxDecoration(
-        color: PulsoColors.surface,
-        borderRadius: BorderRadius.circular(PulsoRadius.card),
-        border: Border.all(color: PulsoColors.hairline),
+        color: MovvaColors.surface,
+        borderRadius: BorderRadius.circular(MovvaRadius.card),
+        border: Border.all(color: MovvaColors.hairline),
       ),
       child: Column(
         children: [
           _InfoRow(label: 'Modelo', value: Text(vehicle.modelo, style: _valueStyle)),
           const _InfoDivider(),
-          _InfoRow(label: 'VIN', value: Text(vehicle.vin, style: PulsoTypography.monoCode)),
+          _InfoRow(label: 'VIN', value: Text(vehicle.vin, style: MovvaTypography.monoCode)),
           const _InfoDivider(),
           _InfoRow(
             label: 'Combustível em uso',
@@ -302,7 +302,7 @@ class _InfoCard extends StatelessWidget {
           const _InfoDivider(),
           _InfoRow(
             label: 'Protocolo',
-            value: Text(protocolo ?? '—', style: PulsoTypography.monoCode),
+            value: Text(protocolo ?? '—', style: MovvaTypography.monoCode),
           ),
         ],
       ),
@@ -310,7 +310,7 @@ class _InfoCard extends StatelessWidget {
   }
 
   static final _valueStyle =
-      PulsoTypography.body.copyWith(color: PulsoColors.ink, fontWeight: FontWeight.w600);
+      MovvaTypography.body.copyWith(color: MovvaColors.ink, fontWeight: FontWeight.w600);
 }
 
 class _InfoRow extends StatelessWidget {
@@ -326,7 +326,7 @@ class _InfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
       children: [
-        Text(label, style: PulsoTypography.label),
+        Text(label, style: MovvaTypography.label),
         value,
       ],
     );
@@ -339,8 +339,8 @@ class _InfoDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Padding(
-      padding: EdgeInsets.symmetric(vertical: PulsoSpacing.s3),
-      child: SizedBox(height: 1, child: ColoredBox(color: PulsoColors.hairline)),
+      padding: EdgeInsets.symmetric(vertical: MovvaSpacing.s3),
+      child: SizedBox(height: 1, child: ColoredBox(color: MovvaColors.hairline)),
     );
   }
 }
@@ -356,15 +356,15 @@ class _PidRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final hex = _pidHex(def);
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: PulsoSpacing.s3),
+      padding: const EdgeInsets.symmetric(vertical: MovvaSpacing.s3),
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: PulsoColors.hairline)),
+        border: Border(top: BorderSide(color: MovvaColors.hairline)),
       ),
       child: Row(
         children: [
-          SizedBox(width: 40, child: Text(hex, style: PulsoTypography.monoCode)),
-          const SizedBox(width: PulsoSpacing.s3),
-          Expanded(child: Text(def.label, style: PulsoTypography.body)),
+          SizedBox(width: 40, child: Text(hex, style: MovvaTypography.monoCode)),
+          const SizedBox(width: MovvaSpacing.s3),
+          Expanded(child: Text(def.label, style: MovvaTypography.body)),
         ],
       ),
     );
@@ -496,27 +496,27 @@ class _ContextStrategySection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('CONTEXTO OPERACIONAL', style: PulsoTypography.titleSection),
-        const SizedBox(height: PulsoSpacing.s3),
+        Text('CONTEXTO OPERACIONAL', style: MovvaTypography.titleSection),
+        const SizedBox(height: MovvaSpacing.s3),
         for (final strategy in ContextStrategy.values) ...[
           _StrategyOption(
             strategy: strategy,
             selected: strategy == selected,
             onTap: () => ref.read(contextStrategyProvider.notifier).select(strategy),
           ),
-          const SizedBox(height: PulsoSpacing.s2),
+          const SizedBox(height: MovvaSpacing.s2),
         ],
-        const SizedBox(height: PulsoSpacing.s1),
+        const SizedBox(height: MovvaSpacing.s1),
         Text(
           'A regra fixa continua disponível para comparação. O agrupamento só '
           'entra em operação depois de $sessoesParaTreino sessões encerradas '
           'com ele escolhido — as gravadas na regra não servem de treino — e, '
           'até lá, quem decide é a regra. A troca vale a partir da próxima sessão.',
-          style: PulsoTypography.body,
+          style: MovvaTypography.body,
         ),
         if (selected != null && selected.clusterFeatures != null) ...[
-          const SizedBox(height: PulsoSpacing.s2),
-          Text(_trainingStatus(selected, stored), style: PulsoTypography.micro),
+          const SizedBox(height: MovvaSpacing.s2),
+          Text(_trainingStatus(selected, stored), style: MovvaTypography.micro),
         ],
       ],
     );
@@ -571,11 +571,11 @@ class _StrategyOption extends StatelessWidget {
         onTap: onTap,
         child: Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(PulsoSpacing.s3),
+          padding: const EdgeInsets.all(MovvaSpacing.s3),
           decoration: BoxDecoration(
-            color: selected ? PulsoColors.surfaceRaised : PulsoColors.surface,
-            borderRadius: BorderRadius.circular(PulsoRadius.button),
-            border: Border.all(color: selected ? PulsoColors.accent : PulsoColors.hairline),
+            color: selected ? MovvaColors.surfaceRaised : MovvaColors.surface,
+            borderRadius: BorderRadius.circular(MovvaRadius.button),
+            border: Border.all(color: selected ? MovvaColors.accent : MovvaColors.hairline),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -585,8 +585,8 @@ class _StrategyOption extends StatelessWidget {
                   Expanded(
                     child: Text(
                       _strategyTitle(strategy),
-                      style: PulsoTypography.label.copyWith(
-                        color: selected ? PulsoColors.ink : PulsoColors.ink2,
+                      style: MovvaTypography.label.copyWith(
+                        color: selected ? MovvaColors.ink : MovvaColors.ink2,
                       ),
                     ),
                   ),
@@ -596,12 +596,12 @@ class _StrategyOption extends StatelessWidget {
                   if (strategy == ContextStrategy.agrupamentoComEct)
                     Text(
                       'EXPERIMENTAL',
-                      style: PulsoTypography.micro.copyWith(color: PulsoColors.attentionInk),
+                      style: MovvaTypography.micro.copyWith(color: MovvaColors.attentionInk),
                     ),
                 ],
               ),
-              const SizedBox(height: PulsoSpacing.s1),
-              Text(_strategyDescription(strategy), style: PulsoTypography.micro),
+              const SizedBox(height: MovvaSpacing.s1),
+              Text(_strategyDescription(strategy), style: MovvaTypography.micro),
             ],
           ),
         ),

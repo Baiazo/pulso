@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/welford.dart';
+import 'package:movva/domain/analysis/welford.dart';
 
 void main() {
   group('WelfordAccumulator — contra valores conhecidos (§15)', () {

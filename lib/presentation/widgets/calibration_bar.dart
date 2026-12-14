@@ -7,7 +7,7 @@ import '../theme/typography.dart';
 /// "Barra de calibração" do mockup (seção 02, biblioteca de componentes) —
 /// puramente apresentacional: quem chama já resolve o `n` da baseline em
 /// percentual e formata a legenda (inclusive o caixa-alta, que o `micro`
-/// não aplica sozinho — ver doc de `PulsoTypography`).
+/// não aplica sozinho — ver doc de `MovvaTypography`).
 class CalibrationBar extends StatelessWidget {
   const CalibrationBar({
     super.key,
@@ -32,28 +32,28 @@ class CalibrationBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.label),
-        const SizedBox(height: PulsoSpacing.s2),
+        Text(label, style: MovvaTypography.label),
+        const SizedBox(height: MovvaSpacing.s2),
         Row(
           children: [
-            Text(done ? 'Confiável' : '$clamped%', style: PulsoTypography.valueMd),
+            Text(done ? 'Confiável' : '$clamped%', style: MovvaTypography.valueMd),
           ],
         ),
-        const SizedBox(height: PulsoSpacing.s2),
+        const SizedBox(height: MovvaSpacing.s2),
         ClipRRect(
-          borderRadius: BorderRadius.circular(PulsoRadius.chip),
+          borderRadius: BorderRadius.circular(MovvaRadius.chip),
           child: Container(
             height: 6,
-            color: PulsoColors.hairline,
+            color: MovvaColors.hairline,
             alignment: Alignment.centerLeft,
             child: FractionallySizedBox(
               widthFactor: clamped / 100,
-              child: Container(color: PulsoColors.accent),
+              child: Container(color: MovvaColors.accent),
             ),
           ),
         ),
-        const SizedBox(height: PulsoSpacing.s2),
-        Text(caption, style: PulsoTypography.micro),
+        const SizedBox(height: MovvaSpacing.s2),
+        Text(caption, style: MovvaTypography.micro),
       ],
     );
   }

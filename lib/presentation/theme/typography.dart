@@ -14,8 +14,8 @@ const _tabularNums = [FontFeature.tabularFigures()];
 /// `letterSpacing` no mockup vem em `em`; aqui já convertido pra px
 /// (`em × fontSize`), que é como `TextStyle.letterSpacing` espera.
 /// `height` é multiplicador de fontSize, não px — também já convertido.
-class PulsoTypography {
-  const PulsoTypography._();
+class MovvaTypography {
+  const MovvaTypography._();
 
   static const displayDrive = TextStyle(
     fontFamily: _sansFamily,
@@ -23,7 +23,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 0.95,
     letterSpacing: -2.88,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
     fontFeatures: _tabularNums,
   );
 
@@ -33,7 +33,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 1.0,
     letterSpacing: -2.16,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
     fontFeatures: _tabularNums,
   );
 
@@ -43,7 +43,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 1.0,
     letterSpacing: -1.8,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
     fontFeatures: _tabularNums,
   );
 
@@ -53,7 +53,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 1.0,
     letterSpacing: -0.8,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
     fontFeatures: _tabularNums,
   );
 
@@ -63,7 +63,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 32 / 28,
     letterSpacing: -0.28,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
     fontFeatures: _tabularNums,
   );
 
@@ -73,7 +73,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 26 / 20,
     letterSpacing: -0.2,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
   );
 
   /// UPPERCASE aplicado pelo widget (`.toUpperCase()`), não pelo estilo.
@@ -83,7 +83,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w600,
     height: 16 / 13,
     letterSpacing: 1.3,
-    color: PulsoColors.ink2,
+    color: MovvaColors.ink2,
   );
 
   static const body = TextStyle(
@@ -92,7 +92,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w400,
     height: 22 / 15,
     letterSpacing: 0,
-    color: PulsoColors.ink2,
+    color: MovvaColors.ink2,
   );
 
   static const label = TextStyle(
@@ -101,7 +101,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w500,
     height: 18 / 13,
     letterSpacing: 0.13,
-    color: PulsoColors.ink2,
+    color: MovvaColors.ink2,
   );
 
   /// UPPERCASE aplicado pelo widget.
@@ -111,7 +111,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w500,
     height: 14 / 11,
     letterSpacing: 0.66,
-    color: PulsoColors.inkMeta,
+    color: MovvaColors.inkMeta,
   );
 
   static const monoCode = TextStyle(
@@ -120,7 +120,7 @@ class PulsoTypography {
     fontWeight: FontWeight.w500,
     height: 20 / 15,
     letterSpacing: 0.3,
-    color: PulsoColors.ink,
+    color: MovvaColors.ink,
     fontFeatures: _tabularNums,
   );
 }

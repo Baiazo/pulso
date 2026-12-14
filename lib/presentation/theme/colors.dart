@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 
-/// Paleta do sistema visual (docs/design/pulso-telas-referencia.html,
+/// Paleta do sistema visual (docs/design/movva-telas-referencia.html,
 /// seção "PRONTO PARA O TEMA FLUTTER"). Tema escuro único — o mockup não
 /// especifica um claro, e o instrumento automotivo de referência (§ nota
 /// 01 do mockup: "o arco normal é neutro, não verde") é pensado pra uso
 /// noturno tanto quanto diurno.
-class PulsoColors {
-  const PulsoColors._();
+class MovvaColors {
+  const MovvaColors._();
 
   // Superfícies — degrau de claridade carrega a hierarquia, não sombra
   // (nota "ELEVAÇÃO — LUZ, NÃO SOMBRA" do mockup).

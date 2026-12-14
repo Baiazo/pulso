@@ -22,7 +22,7 @@ class ConnectionFlowScreen extends ConsumerWidget {
     final controller = ref.read(connectionControllerProvider.notifier);
 
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       body: switch (state) {
         ConnectionIdle() => OpeningView(onStartScan: controller.startScan),
         ConnectionScanning(:final devices, :final finished) =>

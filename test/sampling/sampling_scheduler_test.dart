@@ -1,26 +1,26 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/core/errors.dart';
-import 'package:pulso/core/result.dart';
-import 'package:pulso/data/db/database.dart' show AppDatabase;
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/pids/pid_definition.dart';
-import 'package:pulso/data/obd/pids/supported_pids.dart';
-import 'package:pulso/data/obd/sampling/sampling_scheduler.dart';
-import 'package:pulso/data/obd/transport/mock/mock_vehicle.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
-import 'package:pulso/data/repositories/anomaly_repository.dart';
-import 'package:pulso/data/repositories/baseline_repository.dart';
-import 'package:pulso/data/repositories/reading_repository.dart';
-import 'package:pulso/data/repositories/session_repository.dart';
-import 'package:pulso/data/repositories/trend_watch_repository.dart';
-import 'package:pulso/data/repositories/vehicle_repository.dart';
-import 'package:pulso/domain/analysis/analysis_engine.dart';
-import 'package:pulso/domain/analysis/context_clustering.dart';
-import 'package:pulso/domain/analysis/context_model_service.dart';
-import 'package:pulso/domain/analysis/context_tracker.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/domain/entities/reading.dart';
+import 'package:movva/core/errors.dart';
+import 'package:movva/core/result.dart';
+import 'package:movva/data/db/database.dart' show AppDatabase;
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/pids/pid_definition.dart';
+import 'package:movva/data/obd/pids/supported_pids.dart';
+import 'package:movva/data/obd/sampling/sampling_scheduler.dart';
+import 'package:movva/data/obd/transport/mock/mock_vehicle.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/repositories/anomaly_repository.dart';
+import 'package:movva/data/repositories/baseline_repository.dart';
+import 'package:movva/data/repositories/reading_repository.dart';
+import 'package:movva/data/repositories/session_repository.dart';
+import 'package:movva/data/repositories/trend_watch_repository.dart';
+import 'package:movva/data/repositories/vehicle_repository.dart';
+import 'package:movva/domain/analysis/analysis_engine.dart';
+import 'package:movva/domain/analysis/context_clustering.dart';
+import 'package:movva/domain/analysis/context_model_service.dart';
+import 'package:movva/domain/analysis/context_tracker.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/domain/entities/reading.dart';
 
 // ---------------------------------------------------------------------------
 // Agendador com o agrupamento de contexto, contra o simulador

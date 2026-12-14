@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/context_clustering.dart';
-import 'package:pulso/presentation/widgets/context_label.dart';
+import 'package:movva/domain/analysis/context_clustering.dart';
+import 'package:movva/presentation/widgets/context_label.dart';
 
 /// Modelo montado à mão com [centroids] em unidade normalizada, na ordem
 /// de [features] (por padrão `clusterFeaturesDemanda`: velocidade/50,

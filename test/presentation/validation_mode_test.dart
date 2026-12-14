@@ -4,20 +4,20 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/db/database.dart';
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/pids/pid_decoder.dart';
-import 'package:pulso/data/obd/sampling/sampling_scheduler.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
-import 'package:pulso/data/repositories/reading_repository.dart';
-import 'package:pulso/data/repositories/session_repository.dart';
-import 'package:pulso/data/repositories/vehicle_repository.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/presentation/connection/connection_controller.dart';
-import 'package:pulso/presentation/connection/connection_state.dart';
-import 'package:pulso/presentation/providers/active_session_controller.dart';
-import 'package:pulso/presentation/providers/app_providers.dart';
-import 'package:pulso/presentation/validation/validation_mode_screen.dart';
+import 'package:movva/data/db/database.dart';
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/pids/pid_decoder.dart';
+import 'package:movva/data/obd/sampling/sampling_scheduler.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/repositories/reading_repository.dart';
+import 'package:movva/data/repositories/session_repository.dart';
+import 'package:movva/data/repositories/vehicle_repository.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/presentation/connection/connection_controller.dart';
+import 'package:movva/presentation/connection/connection_state.dart';
+import 'package:movva/presentation/providers/active_session_controller.dart';
+import 'package:movva/presentation/providers/app_providers.dart';
+import 'package:movva/presentation/validation/validation_mode_screen.dart';
 
 /// Fixa `connectionControllerProvider` num `ConnectionEstablished` já
 /// pronto — mesmo padrão de `_FailedController` em connection_flow_test.dart

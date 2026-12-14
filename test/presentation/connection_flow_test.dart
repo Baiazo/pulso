@@ -2,13 +2,13 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/db/database.dart';
-import 'package:pulso/data/obd/transport/device_scanner.dart';
-import 'package:pulso/presentation/connection/connection_controller.dart';
-import 'package:pulso/presentation/connection/connection_flow_screen.dart';
-import 'package:pulso/presentation/connection/connection_state.dart';
-import 'package:pulso/presentation/providers/active_session_controller.dart';
-import 'package:pulso/presentation/providers/app_providers.dart';
+import 'package:movva/data/db/database.dart';
+import 'package:movva/data/obd/transport/device_scanner.dart';
+import 'package:movva/presentation/connection/connection_controller.dart';
+import 'package:movva/presentation/connection/connection_flow_screen.dart';
+import 'package:movva/presentation/connection/connection_state.dart';
+import 'package:movva/presentation/providers/active_session_controller.dart';
+import 'package:movva/presentation/providers/app_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _app() => const ProviderScope(
@@ -51,7 +51,7 @@ void main() {
       await tester.pumpWidget(_app());
       await tester.pump();
 
-      expect(find.text('PULSO'), findsOneWidget);
+      expect(find.text('MOVVA'), findsOneWidget);
       expect(find.text('CONECTAR UM ADAPTADOR'), findsOneWidget);
       expect(find.text('VER EM MODO DEMONSTRAÇÃO'), findsOneWidget);
     });
@@ -143,7 +143,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.arrow_back));
       await tester.pump();
 
-      expect(find.text('PULSO'), findsOneWidget);
+      expect(find.text('MOVVA'), findsOneWidget);
       expect(find.text('CONECTAR UM ADAPTADOR'), findsOneWidget);
     });
 

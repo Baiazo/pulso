@@ -1,5 +1,5 @@
-import 'package:pulso/domain/analysis/context_clustering.dart';
-import 'package:pulso/domain/analysis/context_tracker.dart';
+import 'package:movva/domain/analysis/context_clustering.dart';
+import 'package:movva/domain/analysis/context_tracker.dart';
 
 /// Modelo de agrupamento com dois grupos bem separados, montado à mão
 /// (sem treino) para os testes de tela. Centróides em unidade

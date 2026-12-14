@@ -59,17 +59,17 @@ class AlertsScreen extends ConsumerWidget {
 
     return vehicleIdAsync.when(
       loading: () => const Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+        child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
       ),
-      error: (error, stack) => Center(child: Text('$error', style: PulsoTypography.body)),
+      error: (error, stack) => Center(child: Text('$error', style: MovvaTypography.body)),
       data: (vehicleId) {
         if (vehicleId == null) return const _EmptyAlerts();
         final groupsAsync = ref.watch(vehicleAlertGroupsProvider(vehicleId));
         return groupsAsync.when(
           loading: () => const Center(
-            child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+            child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
           ),
-          error: (error, stack) => Center(child: Text('$error', style: PulsoTypography.body)),
+          error: (error, stack) => Center(child: Text('$error', style: MovvaTypography.body)),
           data: (groups) {
             final cutoff = DateTime.now().subtract(const Duration(days: _windowDays));
             final recent = groups.where((g) => g.latest.ts.isAfter(cutoff)).toList();
@@ -106,30 +106,30 @@ class _AlertsList extends StatelessWidget {
     }
 
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s4),
+      padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s4),
       children: [
-        const SizedBox(height: PulsoSpacing.s4),
-        const Text('Alertas', style: PulsoTypography.titleScreen),
-        const SizedBox(height: PulsoSpacing.s1),
+        const SizedBox(height: MovvaSpacing.s4),
+        const Text('Alertas', style: MovvaTypography.titleScreen),
+        const SizedBox(height: MovvaSpacing.s1),
         Text(
           '${open.length} abertos · ${resolved.length} resolvidos '
           'nos últimos $_windowDays dias',
-          style: PulsoTypography.micro,
+          style: MovvaTypography.micro,
         ),
-        const SizedBox(height: PulsoSpacing.s5),
+        const SizedBox(height: MovvaSpacing.s5),
         for (final day in dayOrder) ...[
-          Text(_formatDayHeader(day), style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          Text(_formatDayHeader(day), style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           for (final group in byDay[day]!) _OpenAlertCard(group: group),
-          const SizedBox(height: PulsoSpacing.s2),
+          const SizedBox(height: MovvaSpacing.s2),
         ],
         if (resolved.isNotEmpty) ...[
-          const SizedBox(height: PulsoSpacing.s3),
-          Text('RESOLVIDOS', style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s3),
+          Text('RESOLVIDOS', style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           for (final group in resolved) _ResolvedAlertRow(group: group),
         ],
-        const SizedBox(height: PulsoSpacing.s6),
+        const SizedBox(height: MovvaSpacing.s6),
       ],
     );
   }
@@ -143,16 +143,16 @@ class _OpenAlertCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final anomaly = group.latest;
-    final color = severityColor(anomaly.severidade) ?? PulsoColors.ink;
+    final color = severityColor(anomaly.severidade) ?? MovvaColors.ink;
     final label = findPidByKey(anomaly.pidKey)?.label ?? anomaly.pidKey;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
       child: Container(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         decoration: BoxDecoration(
-          color: PulsoColors.surface,
-          borderRadius: BorderRadius.circular(PulsoRadius.card),
+          color: MovvaColors.surface,
+          borderRadius: BorderRadius.circular(MovvaRadius.card),
           border: Border.all(color: color.withValues(alpha: 0.4)),
         ),
         child: Column(
@@ -161,11 +161,11 @@ class _OpenAlertCard extends StatelessWidget {
             Text(
               '${severityLabel(anomaly.severidade).toUpperCase()} · '
               '${_timeLabel(anomaly.ts)} · ${_contextLabel(anomaly.contexto)}',
-              style: PulsoTypography.micro.copyWith(color: color),
+              style: MovvaTypography.micro.copyWith(color: color),
             ),
-            const SizedBox(height: PulsoSpacing.s2),
-            Text(label, style: PulsoTypography.body.copyWith(color: PulsoColors.ink)),
-            const SizedBox(height: PulsoSpacing.s3),
+            const SizedBox(height: MovvaSpacing.s2),
+            Text(label, style: MovvaTypography.body.copyWith(color: MovvaColors.ink)),
+            const SizedBox(height: MovvaSpacing.s3),
             // RF23: o Z-score só aparece aqui, num terço secundário — nunca
             // no título. Os números observado/esperado já são a explicação
             // em linguagem leiga, não uma frase diagnóstica inventada.
@@ -210,8 +210,8 @@ class _StatColumn extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.micro),
-        Text(value, style: PulsoTypography.label.copyWith(color: PulsoColors.ink)),
+        Text(label, style: MovvaTypography.micro),
+        Text(value, style: MovvaTypography.label.copyWith(color: MovvaColors.ink)),
       ],
     );
   }
@@ -227,22 +227,22 @@ class _ResolvedAlertRow extends StatelessWidget {
     final label = findPidByKey(group.pidKey)?.label ?? group.pidKey;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
       child: Container(
-        padding: const EdgeInsets.all(PulsoSpacing.s3),
+        padding: const EdgeInsets.all(MovvaSpacing.s3),
         decoration: BoxDecoration(
-          color: PulsoColors.surface,
-          borderRadius: BorderRadius.circular(PulsoRadius.card),
-          border: Border.all(color: PulsoColors.hairline),
+          color: MovvaColors.surface,
+          borderRadius: BorderRadius.circular(MovvaRadius.card),
+          border: Border.all(color: MovvaColors.hairline),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: PulsoTypography.body.copyWith(color: PulsoColors.ink)),
-            const SizedBox(height: PulsoSpacing.s1),
+            Text(label, style: MovvaTypography.body.copyWith(color: MovvaColors.ink)),
+            const SizedBox(height: MovvaSpacing.s1),
             Text(
               'RESOLVIDO · ${group.sessionsSinceCount} VIAGENS SEM REPETIR',
-              style: PulsoTypography.micro.copyWith(color: PulsoColors.normalInk),
+              style: MovvaTypography.micro.copyWith(color: MovvaColors.normalInk),
             ),
           ],
         ),
@@ -258,16 +258,16 @@ class _EmptyAlerts extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(PulsoSpacing.s6),
+        padding: const EdgeInsets.all(MovvaSpacing.s6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Nenhum alerta registrado ainda.', style: PulsoTypography.titleScreen),
-            const SizedBox(height: PulsoSpacing.s3),
+            const Text('Nenhum alerta registrado ainda.', style: MovvaTypography.titleScreen),
+            const SizedBox(height: MovvaSpacing.s3),
             Text(
               'Alertas aparecem aqui quando uma leitura fugir do padrão '
               'aprendido pra este carro em cada contexto de uso.',
-              style: PulsoTypography.body,
+              style: MovvaTypography.body,
               textAlign: TextAlign.center,
             ),
           ],

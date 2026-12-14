@@ -51,7 +51,7 @@ class ArcGauge extends StatelessWidget {
         painter: _ArcGaugePainter(
           fraction: _fractionOf(value),
           meanFraction: mean == null ? null : _fractionOf(mean!),
-          color: severityColor(severity) ?? PulsoColors.ink,
+          color: severityColor(severity) ?? MovvaColors.ink,
           strokeWidth: strokeWidth,
         ),
         child: child == null ? null : Center(child: child),
@@ -85,7 +85,7 @@ class _ArcGaugePainter extends CustomPainter {
     final rect = Rect.fromCircle(center: center, radius: radius);
 
     final trackPaint = Paint()
-      ..color = PulsoColors.hairline
+      ..color = MovvaColors.hairline
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -113,7 +113,7 @@ class _ArcGaugePainter extends CustomPainter {
       final inner = radius - strokeWidth * 1.3;
       final outer = radius + strokeWidth * 0.5;
       final markPaint = Paint()
-        ..color = PulsoColors.accent
+        ..color = MovvaColors.accent
         ..strokeWidth = 2
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(center + direction * inner, center + direction * outer, markPaint);

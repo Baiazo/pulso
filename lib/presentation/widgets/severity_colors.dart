@@ -8,9 +8,9 @@ import '../theme/colors.dart';
 /// nem número.
 Color? severityColor(AnomalySeverity? severity) => switch (severity) {
       null => null,
-      AnomalySeverity.atencao => PulsoColors.attentionInk,
-      AnomalySeverity.serio => PulsoColors.seriousInk,
-      AnomalySeverity.critico => PulsoColors.criticalInk,
+      AnomalySeverity.atencao => MovvaColors.attentionInk,
+      AnomalySeverity.serio => MovvaColors.seriousInk,
+      AnomalySeverity.critico => MovvaColors.criticalInk,
     };
 
 String severityLabel(AnomalySeverity? severity) => switch (severity) {

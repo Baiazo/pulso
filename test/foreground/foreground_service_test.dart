@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/presentation/foreground/foreground_service.dart';
+import 'package:movva/presentation/foreground/foreground_service.dart';
 
 /// Sem canal de plataforma real em teste (nem em desktop/web, onde o
 /// plugin não é suportado) — este é o cenário que quebrou item 17 na

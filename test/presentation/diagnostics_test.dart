@@ -2,15 +2,15 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/db/database.dart';
-import 'package:pulso/data/obd/dtc/dtc_decoder.dart';
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/presentation/diagnostics/clear_dtcs_confirmation_screen.dart';
-import 'package:pulso/presentation/diagnostics/dtc_detail_screen.dart';
-import 'package:pulso/presentation/diagnostics/dtc_list_screen.dart';
-import 'package:pulso/presentation/providers/app_providers.dart';
+import 'package:movva/data/db/database.dart';
+import 'package:movva/data/obd/dtc/dtc_decoder.dart';
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/presentation/diagnostics/clear_dtcs_confirmation_screen.dart';
+import 'package:movva/presentation/diagnostics/dtc_detail_screen.dart';
+import 'package:movva/presentation/diagnostics/dtc_list_screen.dart';
+import 'package:movva/presentation/providers/app_providers.dart';
 
 void main() {
   group('DtcListScreen (item 14, §9/§10)', () {

@@ -18,14 +18,14 @@ Future<void> showDrivingModeDisclaimerIfNeeded(BuildContext context) async {
     context: context,
     barrierDismissible: false,
     builder: (dialogContext) => AlertDialog(
-      backgroundColor: PulsoColors.surface,
-      title: const Text('Antes de dirigir', style: PulsoTypography.titleScreen),
+      backgroundColor: MovvaColors.surface,
+      title: const Text('Antes de dirigir', style: MovvaTypography.titleScreen),
       content: const Text(
         'O modo direção mostra só quatro números grandes, sem toque — pra '
         'você não precisar interagir com o celular enquanto dirige. Mesmo '
         'assim, o lugar mais seguro pro aparelho é fixo num suporte, fora '
         'do seu campo de atenção da via.',
-        style: PulsoTypography.body,
+        style: MovvaTypography.body,
       ),
       actions: [
         TextButton(

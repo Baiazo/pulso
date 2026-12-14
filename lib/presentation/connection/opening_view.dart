@@ -24,35 +24,35 @@ class OpeningView extends ConsumerWidget {
         children: [
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s4),
+              padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s4),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: PulsoSpacing.s7),
+                  const SizedBox(height: MovvaSpacing.s7),
                   Row(
                     children: [
                       Container(
                         width: 3,
                         height: 28,
-                        color: PulsoColors.accent,
-                        margin: const EdgeInsets.only(right: PulsoSpacing.s2),
+                        color: MovvaColors.accent,
+                        margin: const EdgeInsets.only(right: MovvaSpacing.s2),
                       ),
-                      const Text('PULSO', style: PulsoTypography.titleScreen),
+                      const Text('MOVVA', style: MovvaTypography.titleScreen),
                     ],
                   ),
-                  const SizedBox(height: PulsoSpacing.s6),
+                  const SizedBox(height: MovvaSpacing.s6),
                   Text(
                     'O carro avisa antes de falhar.\nSó não avisa em português.',
-                    style: PulsoTypography.displayHero.copyWith(fontSize: 28, height: 1.15),
+                    style: MovvaTypography.displayHero.copyWith(fontSize: 28, height: 1.15),
                   ),
-                  const SizedBox(height: PulsoSpacing.s4),
+                  const SizedBox(height: MovvaSpacing.s4),
                   Text(
-                    'O Pulso lê a central eletrônica pelo adaptador OBD-II, aprende '
+                    'O Movva lê a central eletrônica pelo adaptador OBD-II, aprende '
                     'como o seu carro se comporta quando está bem, e fala quando '
                     'algo sai desse padrão.',
-                    style: PulsoTypography.body,
+                    style: MovvaTypography.body,
                   ),
-                  const SizedBox(height: PulsoSpacing.s7),
+                  const SizedBox(height: MovvaSpacing.s7),
                   const _OnboardingStep(
                     number: '01',
                     title: 'Vê o motor funcionando',
@@ -68,17 +68,17 @@ class OpeningView extends ConsumerWidget {
                     title: 'Explica os códigos de falha',
                     body: 'Sem jargão de oficina, com o que costuma causar cada um.',
                   ),
-                  const SizedBox(height: PulsoSpacing.s3),
+                  const SizedBox(height: MovvaSpacing.s3),
                 ],
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
-              PulsoSpacing.s4,
-              PulsoSpacing.s2,
-              PulsoSpacing.s4,
-              PulsoSpacing.s4,
+              MovvaSpacing.s4,
+              MovvaSpacing.s2,
+              MovvaSpacing.s4,
+              MovvaSpacing.s4,
             ),
             child: Column(
               children: [
@@ -86,16 +86,16 @@ class OpeningView extends ConsumerWidget {
                   onPressed: onStartScan,
                   child: const Text('CONECTAR UM ADAPTADOR'),
                 ),
-                const SizedBox(height: PulsoSpacing.s3),
+                const SizedBox(height: MovvaSpacing.s3),
                 OutlinedButton(
                   onPressed: () =>
                       ref.read(connectionControllerProvider.notifier).connectDemoMode(),
                   child: const Text('VER EM MODO DEMONSTRAÇÃO'),
                 ),
-                const SizedBox(height: PulsoSpacing.s4),
+                const SizedBox(height: MovvaSpacing.s4),
                 Text(
                   'COMPATÍVEL COM ADAPTADORES ELM327 BLUETOOTH',
-                  style: PulsoTypography.micro,
+                  style: MovvaTypography.micro,
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -117,21 +117,21 @@ class _OnboardingStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s5),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             width: 32,
-            child: Text(number, style: PulsoTypography.label.copyWith(color: PulsoColors.accent)),
+            child: Text(number, style: MovvaTypography.label.copyWith(color: MovvaColors.accent)),
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: PulsoTypography.label.copyWith(color: PulsoColors.ink)),
-                const SizedBox(height: PulsoSpacing.s1),
-                Text(body, style: PulsoTypography.body),
+                Text(title, style: MovvaTypography.label.copyWith(color: MovvaColors.ink)),
+                const SizedBox(height: MovvaSpacing.s1),
+                Text(body, style: MovvaTypography.body),
               ],
             ),
           ),

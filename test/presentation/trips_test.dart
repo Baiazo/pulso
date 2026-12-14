@@ -2,11 +2,11 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/db/database.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/presentation/providers/app_providers.dart';
-import 'package:pulso/presentation/trips/trip_detail_screen.dart';
-import 'package:pulso/presentation/trips/trips_list_screen.dart';
+import 'package:movva/data/db/database.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/presentation/providers/app_providers.dart';
+import 'package:movva/presentation/trips/trip_detail_screen.dart';
+import 'package:movva/presentation/trips/trips_list_screen.dart';
 
 /// Banco em memória — mesmo motivo do teste de conexão (item 11): evita
 /// bater no `path_provider` real, sem implementação de plataforma aqui.

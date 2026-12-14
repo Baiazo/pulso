@@ -24,7 +24,7 @@
 // correspondente — o relatório nunca falha por falta de braço, porque os
 // braços de agrupamento são gerados depois da regra.
 //
-// Por que este script NÃO importa `package:pulso`, ao contrário de
+// Por que este script NÃO importa `package:movva`, ao contrário de
 // `gerar_relatorio_deteccao.dart`: ele compara execuções feitas em
 // momentos diferentes (a regra antes da correção é um arquivo preservado),
 // e o que se compara é o artefato exportado (RF20), não a versão de `lib/`

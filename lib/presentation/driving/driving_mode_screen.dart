@@ -29,11 +29,11 @@ class DrivingModeScreen extends ConsumerWidget {
     return GestureDetector(
       onDoubleTap: () => Navigator.of(context).pop(),
       child: Scaffold(
-        backgroundColor: PulsoColors.bg,
+        backgroundColor: MovvaColors.bg,
         body: SafeArea(
           child: activeSession == null
               ? const Center(
-                  child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
                 )
               : _DrivingModeBody(
                   sessionId: activeSession.sessionId,
@@ -90,12 +90,12 @@ class _DrivingModeBody extends ConsumerWidget {
     final activeAlert = anomalies.isEmpty ? null : anomalies.first;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s6, vertical: PulsoSpacing.s5),
+      padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s6, vertical: MovvaSpacing.s5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _StatusLine(alert: activeAlert),
-          const SizedBox(height: PulsoSpacing.s7),
+          const SizedBox(height: MovvaSpacing.s7),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,13 +125,13 @@ class _DrivingModeBody extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           _RotationBar(rpm: rpm ?? 0),
-          const SizedBox(height: PulsoSpacing.s5),
+          const SizedBox(height: MovvaSpacing.s5),
           Center(
             child: Text(
               'TELA TRAVADA · TOQUE DUAS VEZES PARA SAIR',
-              style: PulsoTypography.micro,
+              style: MovvaTypography.micro,
             ),
           ),
         ],
@@ -161,12 +161,12 @@ class _StatusLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (alert == null) {
-      return Text('Tudo dentro do normal', style: PulsoTypography.body);
+      return Text('Tudo dentro do normal', style: MovvaTypography.body);
     }
-    final color = severityColor(alert!.severidade) ?? PulsoColors.ink;
+    final color = severityColor(alert!.severidade) ?? MovvaColors.ink;
     return Text(
       severityLabel(alert!.severidade),
-      style: PulsoTypography.body.copyWith(color: color, fontWeight: FontWeight.w600),
+      style: MovvaTypography.body.copyWith(color: color, fontWeight: FontWeight.w600),
     );
   }
 }
@@ -191,20 +191,20 @@ class _DriveNumber extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.micro),
+        Text(label, style: MovvaTypography.micro),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
             Text(
               value != null ? value!.toStringAsFixed(decimals) : '—',
-              style: PulsoTypography.displayDrive,
+              style: MovvaTypography.displayDrive,
             ),
-            const SizedBox(width: PulsoSpacing.s2),
-            Text(unit, style: PulsoTypography.label),
+            const SizedBox(width: MovvaSpacing.s2),
+            Text(unit, style: MovvaTypography.label),
           ],
         ),
-        if (caption != null) Text(caption!, style: PulsoTypography.micro),
+        if (caption != null) Text(caption!, style: MovvaTypography.micro),
       ],
     );
   }
@@ -221,14 +221,14 @@ class _RotationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final fraction = (rpm / _rpmMax).clamp(0.0, 1.0);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(PulsoRadius.chip),
+      borderRadius: BorderRadius.circular(MovvaRadius.chip),
       child: Container(
         height: 14,
-        color: PulsoColors.hairline,
+        color: MovvaColors.hairline,
         alignment: Alignment.centerLeft,
         child: FractionallySizedBox(
           widthFactor: fraction,
-          child: Container(color: PulsoColors.accent),
+          child: Container(color: MovvaColors.accent),
         ),
       ),
     );

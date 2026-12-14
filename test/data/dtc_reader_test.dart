@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/obd/dtc/dtc_decoder.dart';
-import 'package:pulso/data/obd/dtc/dtc_reader.dart';
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/obd/dtc/dtc_decoder.dart';
+import 'package:movva/data/obd/dtc/dtc_reader.dart';
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
 
 void main() {
   group('readAllDtcs (item 14, §9)', () {

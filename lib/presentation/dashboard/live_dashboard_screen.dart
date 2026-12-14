@@ -55,11 +55,11 @@ class LiveDashboardScreen extends ConsumerWidget {
     if (activeSession == null && sessionEnded) {
       return const Center(
         child: Padding(
-          padding: EdgeInsets.all(PulsoSpacing.s6),
+          padding: EdgeInsets.all(MovvaSpacing.s6),
           child: Text(
             'Sessão encerrada. A viagem está na aba Viagens, onde pode ser '
             'exportada.',
-            style: PulsoTypography.body,
+            style: MovvaTypography.body,
             textAlign: TextAlign.center,
           ),
         ),
@@ -74,10 +74,10 @@ class LiveDashboardScreen extends ConsumerWidget {
             SizedBox(
               width: 20,
               height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+              child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
             ),
-            SizedBox(height: PulsoSpacing.s3),
-            Text('Descobrindo parâmetros suportados…', style: PulsoTypography.body),
+            SizedBox(height: MovvaSpacing.s3),
+            Text('Descobrindo parâmetros suportados…', style: MovvaTypography.body),
           ],
         ),
       );
@@ -132,34 +132,34 @@ class LiveDashboardScreen extends ConsumerWidget {
     final activeAlert = anomalies.isEmpty ? null : anomalies.first;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s4),
+      padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: PulsoSpacing.s2),
+          const SizedBox(height: MovvaSpacing.s2),
           Row(
             children: [
               TextButton.icon(
                 onPressed: () => _confirmAndEndSession(context, ref),
-                icon: const Icon(Icons.stop_circle_outlined, color: PulsoColors.ink2),
+                icon: const Icon(Icons.stop_circle_outlined, color: MovvaColors.ink2),
                 label: Text(
                   'ENCERRAR SESSÃO',
-                  style: PulsoTypography.label.copyWith(color: PulsoColors.ink2),
+                  style: MovvaTypography.label.copyWith(color: MovvaColors.ink2),
                 ),
               ),
               const Spacer(),
               IconButton(
                 onPressed: () => _openDrivingMode(context),
-                icon: const Icon(Icons.speed, color: PulsoColors.ink2),
+                icon: const Icon(Icons.speed, color: MovvaColors.ink2),
                 tooltip: 'Modo direção',
               ),
             ],
           ),
           if (activeAlert != null) ...[
-            const SizedBox(height: PulsoSpacing.s2),
+            const SizedBox(height: MovvaSpacing.s2),
             _AlertBanner(anomaly: activeAlert),
           ],
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           Center(
             child: GestureDetector(
               onTap: () => _openParameterDetail(context, vehicleId, sessionId, 'engine_rpm'),
@@ -178,7 +178,7 @@ class LiveDashboardScreen extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: PulsoSpacing.s7),
+          const SizedBox(height: MovvaSpacing.s7),
           Row(
             children: [
               Expanded(
@@ -223,15 +223,15 @@ class LiveDashboardScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s7),
-          Text('SECUNDÁRIOS', style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s7),
+          Text('SECUNDÁRIOS', style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           GridView.count(
             crossAxisCount: 2,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: PulsoSpacing.s3,
-            crossAxisSpacing: PulsoSpacing.s3,
+            mainAxisSpacing: MovvaSpacing.s3,
+            crossAxisSpacing: MovvaSpacing.s3,
             childAspectRatio: 1.6,
             children: [
               GestureDetector(
@@ -268,7 +268,7 @@ class LiveDashboardScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
         ],
       ),
     );
@@ -292,12 +292,12 @@ class LiveDashboardScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: PulsoColors.surface,
-        title: const Text('Encerrar a sessão?', style: PulsoTypography.titleScreen),
+        backgroundColor: MovvaColors.surface,
+        title: const Text('Encerrar a sessão?', style: MovvaTypography.titleScreen),
         content: const Text(
           'A coleta para e a viagem vai para a lista de viagens, de onde pode '
           'ser exportada. Uma sessão encerrada não pode ser retomada.',
-          style: PulsoTypography.body,
+          style: MovvaTypography.body,
         ),
         actions: [
           TextButton(
@@ -397,16 +397,16 @@ class _GaugeCenter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final valueStyle = labelFirst ? PulsoTypography.valueLg : PulsoTypography.displayGauge;
+    final valueStyle = labelFirst ? MovvaTypography.valueLg : MovvaTypography.displayGauge;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (labelFirst && caption != null)
-          Text(caption!, style: PulsoTypography.micro, textAlign: TextAlign.center),
+          Text(caption!, style: MovvaTypography.micro, textAlign: TextAlign.center),
         Text(value, style: valueStyle),
-        Text(unit, style: PulsoTypography.micro),
+        Text(unit, style: MovvaTypography.micro),
         if (!labelFirst && caption != null)
-          Text(caption!, style: PulsoTypography.micro, textAlign: TextAlign.center),
+          Text(caption!, style: MovvaTypography.micro, textAlign: TextAlign.center),
       ],
     );
   }
@@ -419,11 +419,11 @@ class _AlertBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = severityColor(anomaly.severidade) ?? PulsoColors.ink;
+    final color = severityColor(anomaly.severidade) ?? MovvaColors.ink;
     return Container(
-      padding: const EdgeInsets.all(PulsoSpacing.s4),
+      padding: const EdgeInsets.all(MovvaSpacing.s4),
       decoration: BoxDecoration(
-        color: PulsoColors.surface,
+        color: MovvaColors.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
@@ -431,20 +431,20 @@ class _AlertBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.warning_amber_rounded, color: color, size: 20),
-          const SizedBox(width: PulsoSpacing.s3),
+          const SizedBox(width: MovvaSpacing.s3),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '${severityLabel(anomaly.severidade).toUpperCase()} · ${anomaly.pidKey}',
-                  style: PulsoTypography.micro.copyWith(color: color),
+                  style: MovvaTypography.micro.copyWith(color: color),
                 ),
-                const SizedBox(height: PulsoSpacing.s1),
+                const SizedBox(height: MovvaSpacing.s1),
                 Text(
                   '${anomaly.valor.toStringAsFixed(1)} onde o normal deste carro é '
                   '${anomaly.mediaEsperada.toStringAsFixed(1)} ±${anomaly.desvioPadrao.toStringAsFixed(1)}',
-                  style: PulsoTypography.body,
+                  style: MovvaTypography.body,
                 ),
               ],
             ),

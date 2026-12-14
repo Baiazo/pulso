@@ -56,17 +56,17 @@ class _AppShellState extends State<AppShell> {
     ];
 
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                PulsoSpacing.s4,
-                PulsoSpacing.s3,
-                PulsoSpacing.s4,
-                PulsoSpacing.s2,
+                MovvaSpacing.s4,
+                MovvaSpacing.s3,
+                MovvaSpacing.s4,
+                MovvaSpacing.s2,
               ),
               child: Row(
                 children: [
@@ -97,7 +97,7 @@ class _BottomNav extends StatelessWidget {
     return Container(
       height: 76,
       decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: PulsoColors.hairline)),
+        border: Border(top: BorderSide(color: MovvaColors.hairline)),
       ),
       child: Row(
         children: [
@@ -110,15 +110,15 @@ class _BottomNav extends StatelessWidget {
                   children: [
                     Text(
                       _tabs[i],
-                      style: PulsoTypography.label.copyWith(
-                        color: i == selected ? PulsoColors.ink : PulsoColors.inkMeta,
+                      style: MovvaTypography.label.copyWith(
+                        color: i == selected ? MovvaColors.ink : MovvaColors.inkMeta,
                       ),
                     ),
-                    const SizedBox(height: PulsoSpacing.s2),
+                    const SizedBox(height: MovvaSpacing.s2),
                     Container(
                       height: 2,
                       width: 20,
-                      color: i == selected ? PulsoColors.accent : Colors.transparent,
+                      color: i == selected ? MovvaColors.accent : Colors.transparent,
                     ),
                   ],
                 ),
@@ -145,10 +145,10 @@ class _FalhasTab extends ConsumerWidget {
     if (activeSession == null && sessionEnded) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(PulsoSpacing.s6),
+          padding: const EdgeInsets.all(MovvaSpacing.s6),
           child: Text(
             'Sessão encerrada. Para ler os códigos de falha, conecte de novo.',
-            style: PulsoTypography.body,
+            style: MovvaTypography.body,
             textAlign: TextAlign.center,
           ),
         ),
@@ -156,7 +156,7 @@ class _FalhasTab extends ConsumerWidget {
     }
     if (activeSession == null) {
       return const Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+        child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
       );
     }
     return DtcListScreen(client: client, sessionId: activeSession.sessionId);

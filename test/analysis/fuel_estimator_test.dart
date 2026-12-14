@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/fuel_estimator.dart';
-import 'package:pulso/domain/entities/enums.dart';
+import 'package:movva/domain/analysis/fuel_estimator.dart';
+import 'package:movva/domain/entities/enums.dart';
 
 void main() {
   group('fuelRateFromMaf — os três combustíveis (§12.6, §15)', () {

@@ -46,55 +46,55 @@ class _DeviceScanViewState extends ConsumerState<DeviceScanView> {
     // altura zero.
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         children: [
           Row(
             children: [
               IconButton(
                 onPressed: controller.reset,
-                icon: const Icon(Icons.arrow_back, color: PulsoColors.ink),
+                icon: const Icon(Icons.arrow_back, color: MovvaColors.ink),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               ),
-              const SizedBox(width: PulsoSpacing.s2),
-              const Text('Conectar', style: PulsoTypography.titleScreen),
+              const SizedBox(width: MovvaSpacing.s2),
+              const Text('Conectar', style: MovvaTypography.titleScreen),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s2),
+          const SizedBox(height: MovvaSpacing.s2),
           Row(
             children: [
               if (!widget.finished) ...[
                 const SizedBox(
                   width: 16,
                   height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
                 ),
-                const SizedBox(width: PulsoSpacing.s2),
+                const SizedBox(width: MovvaSpacing.s2),
               ],
               Text(
                 widget.finished ? 'Busca terminada' : 'Procurando adaptador',
-                style: PulsoTypography.body,
+                style: MovvaTypography.body,
               ),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           if (shown.isNotEmpty) ...[
-            Text('ENCONTRADOS', style: PulsoTypography.titleSection),
-            const SizedBox(height: PulsoSpacing.s3),
+            Text('ENCONTRADOS', style: MovvaTypography.titleSection),
+            const SizedBox(height: MovvaSpacing.s3),
             for (final device in shown) ...[
               _DeviceTile(
                 device: device,
                 showAddress: (nameCount[device.name] ?? 0) > 1,
                 onTap: () => controller.connectToDevice(device),
               ),
-              const SizedBox(height: PulsoSpacing.s2),
+              const SizedBox(height: MovvaSpacing.s2),
             ],
           ] else if (widget.finished)
             Padding(
-              padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+              padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
               child: Text(
                 'Nenhum adaptador OBD encontrado.',
-                style: PulsoTypography.body.copyWith(color: PulsoColors.ink),
+                style: MovvaTypography.body.copyWith(color: MovvaColors.ink),
               ),
             ),
           if (others.isNotEmpty)
@@ -109,28 +109,28 @@ class _DeviceScanViewState extends ConsumerState<DeviceScanView> {
                 ),
               ),
             ),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s3),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(PulsoSpacing.s4),
+              padding: const EdgeInsets.all(MovvaSpacing.s4),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Não aparece nenhum?', style: PulsoTypography.label.copyWith(color: PulsoColors.ink)),
-                  const SizedBox(height: PulsoSpacing.s2),
+                  Text('Não aparece nenhum?', style: MovvaTypography.label.copyWith(color: MovvaColors.ink)),
+                  const SizedBox(height: MovvaSpacing.s2),
                   Text(
                     'O adaptador só liga quando a ignição está na posição II. '
                     'Confira também se ele está firme na porta, embaixo do volante. '
                     'Se ainda assim não aparecer, pareie o adaptador nas configurações '
                     'de Bluetooth do Android (a senha costuma ser 1234 ou 0000) e '
                     'procure de novo: antes de parear, muitos aparecem sem nome.',
-                    style: PulsoTypography.body,
+                    style: MovvaTypography.body,
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s3),
           OutlinedButton(
             onPressed: controller.startScan,
             child: const Text('PROCURAR DE NOVO'),
@@ -160,15 +160,15 @@ class _DeviceTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Padding(
-          padding: const EdgeInsets.all(PulsoSpacing.s4),
+          padding: const EdgeInsets.all(MovvaSpacing.s4),
           child: Row(
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(device.name, style: PulsoTypography.label.copyWith(color: PulsoColors.ink)),
-                    const SizedBox(height: PulsoSpacing.s1),
+                    Text(device.name, style: MovvaTypography.label.copyWith(color: MovvaColors.ink)),
+                    const SizedBox(height: MovvaSpacing.s1),
                     // O endereço MAC só aparece para o que não parece OBD,
                     // onde ele é a única pista do que é o aparelho.
                     Text(
@@ -177,12 +177,12 @@ class _DeviceTile extends StatelessWidget {
                           : device.name == device.address
                               ? 'sem nome · não parece OBD'
                               : '$address · não parece OBD',
-                      style: PulsoTypography.micro,
+                      style: MovvaTypography.micro,
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: PulsoColors.inkMeta),
+              const Icon(Icons.chevron_right, color: MovvaColors.inkMeta),
             ],
           ),
         ),

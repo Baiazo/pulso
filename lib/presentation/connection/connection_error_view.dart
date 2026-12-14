@@ -13,7 +13,7 @@ class _ErrorContent {
     required this.steps,
     required this.primaryAction,
     this.secondaryAction,
-    this.severityColor = PulsoColors.criticalInk,
+    this.severityColor = MovvaColors.criticalInk,
   });
 
   final String title;
@@ -53,7 +53,7 @@ const _content = {
     ],
     primaryAction: 'JÁ LIGUEI — VERIFICAR DE NOVO',
     secondaryAction: 'IR PARA CÓDIGOS DE FALHA',
-    severityColor: PulsoColors.attentionInk,
+    severityColor: MovvaColors.attentionInk,
   ),
   ConnectionErrorKind.protocolNotRecognized: _ErrorContent(
     title: 'Protocolo não reconhecido',
@@ -98,7 +98,7 @@ const _content = {
       'Tente buscar de novo.',
     ],
     primaryAction: 'TENTAR DE NOVO',
-    severityColor: PulsoColors.attentionInk,
+    severityColor: MovvaColors.attentionInk,
   ),
 };
 
@@ -122,23 +122,23 @@ class ConnectionErrorView extends StatelessWidget {
     final content = _content[kind]!;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(Icons.error_outline, color: content.severityColor, size: 32),
-            const SizedBox(height: PulsoSpacing.s4),
-            Text(content.title, style: PulsoTypography.titleScreen),
-            const SizedBox(height: PulsoSpacing.s1),
-            Text(content.subtitle, style: PulsoTypography.body.copyWith(color: PulsoColors.ink2)),
-            const SizedBox(height: PulsoSpacing.s5),
-            Text(content.reason, style: PulsoTypography.body),
-            const SizedBox(height: PulsoSpacing.s6),
-            Text('TENTE NESTA ORDEM', style: PulsoTypography.titleSection),
-            const SizedBox(height: PulsoSpacing.s3),
+            const SizedBox(height: MovvaSpacing.s4),
+            Text(content.title, style: MovvaTypography.titleScreen),
+            const SizedBox(height: MovvaSpacing.s1),
+            Text(content.subtitle, style: MovvaTypography.body.copyWith(color: MovvaColors.ink2)),
+            const SizedBox(height: MovvaSpacing.s5),
+            Text(content.reason, style: MovvaTypography.body),
+            const SizedBox(height: MovvaSpacing.s6),
+            Text('TENTE NESTA ORDEM', style: MovvaTypography.titleSection),
+            const SizedBox(height: MovvaSpacing.s3),
             for (var i = 0; i < content.steps.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+                padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -147,20 +147,20 @@ class ConnectionErrorView extends StatelessWidget {
                       height: 20,
                       alignment: Alignment.center,
                       decoration: const BoxDecoration(
-                        color: PulsoColors.surfaceRaised,
+                        color: MovvaColors.surfaceRaised,
                         shape: BoxShape.circle,
                       ),
-                      child: Text('${i + 1}', style: PulsoTypography.micro.copyWith(color: PulsoColors.ink)),
+                      child: Text('${i + 1}', style: MovvaTypography.micro.copyWith(color: MovvaColors.ink)),
                     ),
-                    const SizedBox(width: PulsoSpacing.s2),
-                    Expanded(child: Text(content.steps[i], style: PulsoTypography.body)),
+                    const SizedBox(width: MovvaSpacing.s2),
+                    Expanded(child: Text(content.steps[i], style: MovvaTypography.body)),
                   ],
                 ),
               ),
             const Spacer(),
             ElevatedButton(onPressed: onPrimaryAction, child: Text(content.primaryAction)),
             if (content.secondaryAction != null) ...[
-              const SizedBox(height: PulsoSpacing.s3),
+              const SizedBox(height: MovvaSpacing.s3),
               OutlinedButton(onPressed: onSecondaryAction, child: Text(content.secondaryAction!)),
             ],
           ],

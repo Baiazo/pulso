@@ -1,15 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/core/errors.dart';
-import 'package:pulso/core/result.dart';
-import 'package:pulso/data/obd/dtc/dtc_decoder.dart';
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/elm327/elm327_commands.dart';
-import 'package:pulso/data/obd/pids/pid_decoder.dart';
-import 'package:pulso/data/obd/transport/mock/mock_vehicle.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
-import 'package:pulso/data/obd/transport/obd_transport.dart';
+import 'package:movva/core/errors.dart';
+import 'package:movva/core/result.dart';
+import 'package:movva/data/obd/dtc/dtc_decoder.dart';
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/elm327/elm327_commands.dart';
+import 'package:movva/data/obd/pids/pid_decoder.dart';
+import 'package:movva/data/obd/transport/mock/mock_vehicle.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/obd/transport/obd_transport.dart';
 
 /// Transporte falso que só registra a ordem dos comandos escritos e
 /// detecta se algum `write()` aconteceu enquanto o anterior ainda não

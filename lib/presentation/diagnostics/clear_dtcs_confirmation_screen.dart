@@ -58,54 +58,54 @@ class _ClearDtcsConfirmationScreenState extends State<ClearDtcsConfirmationScree
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       appBar: AppBar(
-        backgroundColor: PulsoColors.bg,
+        backgroundColor: MovvaColors.bg,
         elevation: 0,
-        title: const Text('Códigos de falha', style: PulsoTypography.titleScreen),
+        title: const Text('Códigos de falha', style: MovvaTypography.titleScreen),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         children: [
-          Text('Apagar apaga a prova', style: PulsoTypography.titleScreen),
-          const SizedBox(height: PulsoSpacing.s3),
+          Text('Apagar apaga a prova', style: MovvaTypography.titleScreen),
+          const SizedBox(height: MovvaSpacing.s3),
           Text(
             'A luz do painel some, mas o defeito continua. Você também perde o '
             'registro das condições em que a falha aconteceu — é justamente '
             'isso que a oficina usa para achar o problema.',
-            style: PulsoTypography.body,
+            style: MovvaTypography.body,
           ),
-          const SizedBox(height: PulsoSpacing.s6),
-          Text('SERÃO APAGADOS', style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s6),
+          Text('SERÃO APAGADOS', style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           for (final code in widget.toDelete) _CodeRow(code: code, willBeDeleted: true),
           for (final code in widget.keptPermanent) _CodeRow(code: code, willBeDeleted: false),
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           Text(
-            'O Pulso guarda uma cópia do que foi lido antes de apagar, em '
+            'O Movva guarda uma cópia do que foi lido antes de apagar, em '
             'Viagens → Diagnóstico.',
-            style: PulsoTypography.micro,
+            style: MovvaTypography.micro,
           ),
           if (_error != null) ...[
-            const SizedBox(height: PulsoSpacing.s4),
-            Text(_error!, style: PulsoTypography.body.copyWith(color: PulsoColors.criticalInk)),
+            const SizedBox(height: MovvaSpacing.s4),
+            Text(_error!, style: MovvaTypography.body.copyWith(color: MovvaColors.criticalInk)),
           ],
-          const SizedBox(height: PulsoSpacing.s7),
+          const SizedBox(height: MovvaSpacing.s7),
           SizedBox(
             height: 52,
             child: FilledButton(
               onPressed: _clearing ? null : _confirm,
-              style: FilledButton.styleFrom(backgroundColor: PulsoColors.criticalInk),
+              style: FilledButton.styleFrom(backgroundColor: MovvaColors.criticalInk),
               child: _clearing
                   ? const SizedBox(
                       width: 20,
                       height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.ink),
+                      child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.ink),
                     )
                   : Text('Apagar os ${widget.toDelete.length} códigos'),
             ),
           ),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s3),
           SizedBox(
             height: 52,
             child: OutlinedButton(
@@ -128,16 +128,16 @@ class _CodeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(code.code, style: PulsoTypography.monoCode),
-          const SizedBox(width: PulsoSpacing.s3),
+          Text(code.code, style: MovvaTypography.monoCode),
+          const SizedBox(width: MovvaSpacing.s3),
           Expanded(
             child: Text(
               willBeDeleted ? describeDtc(code) : 'permanente — não será apagado',
-              style: PulsoTypography.micro,
+              style: MovvaTypography.micro,
             ),
           ),
         ],

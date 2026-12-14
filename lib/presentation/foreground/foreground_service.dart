@@ -30,7 +30,7 @@ Future<void> startCollectionForegroundService() async {
 
     await FlutterForegroundTask.startService(
       serviceId: 1,
-      notificationTitle: 'Pulso está coletando',
+      notificationTitle: 'Movva está coletando',
       notificationText: 'Lendo o veículo em segundo plano. Toque para voltar ao app.',
       callback: startCollectionTaskCallback,
     );

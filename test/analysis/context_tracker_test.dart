@@ -1,15 +1,15 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/db/database.dart' show AppDatabase;
-import 'package:pulso/data/obd/pids/pid_catalog.dart';
-import 'package:pulso/data/repositories/reading_repository.dart';
-import 'package:pulso/data/repositories/session_repository.dart';
-import 'package:pulso/data/repositories/vehicle_repository.dart';
-import 'package:pulso/domain/analysis/context_classifier.dart';
-import 'package:pulso/domain/analysis/context_clustering.dart';
-import 'package:pulso/domain/analysis/context_model_service.dart';
-import 'package:pulso/domain/analysis/context_tracker.dart';
-import 'package:pulso/domain/entities/enums.dart';
+import 'package:movva/data/db/database.dart' show AppDatabase;
+import 'package:movva/data/obd/pids/pid_catalog.dart';
+import 'package:movva/data/repositories/reading_repository.dart';
+import 'package:movva/data/repositories/session_repository.dart';
+import 'package:movva/data/repositories/vehicle_repository.dart';
+import 'package:movva/domain/analysis/context_classifier.dart';
+import 'package:movva/domain/analysis/context_clustering.dart';
+import 'package:movva/domain/analysis/context_model_service.dart';
+import 'package:movva/domain/analysis/context_tracker.dart';
+import 'package:movva/domain/entities/enums.dart';
 
 final DateTime _t0 = DateTime.utc(2026, 3, 2, 8);
 

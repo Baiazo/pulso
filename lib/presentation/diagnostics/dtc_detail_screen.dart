@@ -48,32 +48,32 @@ class DtcDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       appBar: AppBar(
-        backgroundColor: PulsoColors.bg,
+        backgroundColor: MovvaColors.bg,
         elevation: 0,
-        title: Text(event.codigo, style: PulsoTypography.titleScreen),
+        title: Text(event.codigo, style: MovvaTypography.titleScreen),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         children: [
           DtcChip(
             code: event.codigo,
             system: _systemFromCode(event.codigo),
             tipo: event.tipo,
           ),
-          const SizedBox(height: PulsoSpacing.s5),
-          Text(event.descricao, style: PulsoTypography.body),
+          const SizedBox(height: MovvaSpacing.s5),
+          Text(event.descricao, style: MovvaTypography.body),
           if (event.freezeFrame.isNotEmpty) ...[
-            const SizedBox(height: PulsoSpacing.s7),
-            Text('O CARRO NO INSTANTE DA FALHA', style: PulsoTypography.titleSection),
-            const SizedBox(height: PulsoSpacing.s4),
+            const SizedBox(height: MovvaSpacing.s7),
+            Text('O CARRO NO INSTANTE DA FALHA', style: MovvaTypography.titleSection),
+            const SizedBox(height: MovvaSpacing.s4),
             GridView.count(
               crossAxisCount: 2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: PulsoSpacing.s3,
-              crossAxisSpacing: PulsoSpacing.s3,
+              mainAxisSpacing: MovvaSpacing.s3,
+              crossAxisSpacing: MovvaSpacing.s3,
               childAspectRatio: 2.4,
               children: [
                 for (final field in _freezeFrameFields)
@@ -86,12 +86,12 @@ class DtcDetailScreen extends ConsumerWidget {
               ],
             ),
           ],
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           Text(
             'Registrado em ${_formatTimestamp(event.ts)}',
-            style: PulsoTypography.micro,
+            style: MovvaTypography.micro,
           ),
-          const SizedBox(height: PulsoSpacing.s5),
+          const SizedBox(height: MovvaSpacing.s5),
           SizedBox(
             height: 52,
             child: OutlinedButton(
@@ -131,18 +131,18 @@ class _FreezeFrameStat extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.micro),
-        const SizedBox(height: PulsoSpacing.s1),
+        Text(label, style: MovvaTypography.micro),
+        const SizedBox(height: MovvaSpacing.s1),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
             Text(
               value != null ? value!.toStringAsFixed(decimals) : '—',
-              style: PulsoTypography.valueMd,
+              style: MovvaTypography.valueMd,
             ),
-            const SizedBox(width: PulsoSpacing.s1),
-            Text(unit, style: PulsoTypography.micro),
+            const SizedBox(width: MovvaSpacing.s1),
+            Text(unit, style: MovvaTypography.micro),
           ],
         ),
       ],

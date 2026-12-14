@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/obd/dtc/dtc_catalog.dart';
-import 'package:pulso/data/obd/dtc/dtc_decoder.dart';
+import 'package:movva/data/obd/dtc/dtc_catalog.dart';
+import 'package:movva/data/obd/dtc/dtc_decoder.dart';
 
 void main() {
   group('decodeDtc — os seis vetores do §9', () {

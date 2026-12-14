@@ -5,85 +5,85 @@ import 'spacing.dart';
 import 'typography.dart';
 
 /// `ThemeData` construído sobre os tokens do mockup — widgets do app
-/// devem preferir `PulsoColors`/`PulsoTypography`/`PulsoSpacing`
+/// devem preferir `MovvaColors`/`MovvaTypography`/`MovvaSpacing`
 /// diretamente (o design é específico demais pro Material genérico), mas
 /// o `ThemeData` cobre os poucos widgets Material usados (Scaffold,
 /// InkWell, etc.) pra não destoar.
-ThemeData buildPulsoTheme() {
+ThemeData buildMovvaTheme() {
   final colorScheme = ColorScheme.fromSeed(
-    seedColor: PulsoColors.accent,
+    seedColor: MovvaColors.accent,
     brightness: Brightness.dark,
-    surface: PulsoColors.surface,
-    error: PulsoColors.critical,
+    surface: MovvaColors.surface,
+    error: MovvaColors.critical,
   );
 
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: PulsoColors.bg,
+    scaffoldBackgroundColor: MovvaColors.bg,
     colorScheme: colorScheme,
     fontFamily: 'IBM Plex Sans',
     textTheme: const TextTheme(
-      displayLarge: PulsoTypography.displayHero,
-      displayMedium: PulsoTypography.displayGauge,
-      headlineSmall: PulsoTypography.titleScreen,
-      titleSmall: PulsoTypography.titleSection,
-      bodyLarge: PulsoTypography.body,
-      labelLarge: PulsoTypography.label,
-      labelSmall: PulsoTypography.micro,
+      displayLarge: MovvaTypography.displayHero,
+      displayMedium: MovvaTypography.displayGauge,
+      headlineSmall: MovvaTypography.titleScreen,
+      titleSmall: MovvaTypography.titleSection,
+      bodyLarge: MovvaTypography.body,
+      labelLarge: MovvaTypography.label,
+      labelSmall: MovvaTypography.micro,
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-      titleTextStyle: PulsoTypography.titleScreen,
-      iconTheme: IconThemeData(color: PulsoColors.ink),
+      titleTextStyle: MovvaTypography.titleScreen,
+      iconTheme: IconThemeData(color: MovvaColors.ink),
     ),
     cardTheme: CardThemeData(
-      color: PulsoColors.surface,
+      color: MovvaColors.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(PulsoRadius.card),
-        side: const BorderSide(color: PulsoColors.hairline),
+        borderRadius: BorderRadius.circular(MovvaRadius.card),
+        side: const BorderSide(color: MovvaColors.hairline),
       ),
     ),
     dividerTheme: const DividerThemeData(
-      color: PulsoColors.hairline,
+      color: MovvaColors.hairline,
       thickness: 1,
       space: 1,
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: PulsoColors.accent,
-        foregroundColor: PulsoColors.accentInk,
-        disabledBackgroundColor: PulsoColors.surfaceRaised,
-        disabledForegroundColor: PulsoColors.inkMeta,
+        backgroundColor: MovvaColors.accent,
+        foregroundColor: MovvaColors.accentInk,
+        disabledBackgroundColor: MovvaColors.surfaceRaised,
+        disabledForegroundColor: MovvaColors.inkMeta,
         minimumSize: const Size.fromHeight(52),
-        textStyle: PulsoTypography.label.copyWith(
+        textStyle: MovvaTypography.label.copyWith(
           fontWeight: FontWeight.w600,
-          color: PulsoColors.accentInk,
+          color: MovvaColors.accentInk,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(PulsoRadius.button),
+          borderRadius: BorderRadius.circular(MovvaRadius.button),
         ),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        foregroundColor: PulsoColors.ink,
+        foregroundColor: MovvaColors.ink,
         minimumSize: const Size.fromHeight(52),
-        side: const BorderSide(color: PulsoColors.hairlineStrong),
-        textStyle: PulsoTypography.label.copyWith(fontWeight: FontWeight.w600),
+        side: const BorderSide(color: MovvaColors.hairlineStrong),
+        textStyle: MovvaTypography.label.copyWith(fontWeight: FontWeight.w600),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(PulsoRadius.button),
+          borderRadius: BorderRadius.circular(MovvaRadius.button),
         ),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: PulsoColors.surfaceRaised,
-      contentTextStyle: PulsoTypography.body.copyWith(color: PulsoColors.ink),
+      backgroundColor: MovvaColors.surfaceRaised,
+      contentTextStyle: MovvaTypography.body.copyWith(color: MovvaColors.ink),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(PulsoRadius.card),
+        borderRadius: BorderRadius.circular(MovvaRadius.card),
       ),
     ),
   );

@@ -32,28 +32,28 @@ class StatTile extends StatelessWidget {
     final color = severityColor(severity);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(label, style: PulsoTypography.label),
-            const SizedBox(height: PulsoSpacing.s2),
+            Text(label, style: MovvaTypography.label),
+            const SizedBox(height: MovvaSpacing.s2),
             Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Text(value, style: PulsoTypography.valueMd),
+                Text(value, style: MovvaTypography.valueMd),
                 if (unit.isNotEmpty) ...[
-                  const SizedBox(width: PulsoSpacing.s1),
-                  Text(unit, style: PulsoTypography.micro),
+                  const SizedBox(width: MovvaSpacing.s1),
+                  Text(unit, style: MovvaTypography.micro),
                 ],
               ],
             ),
             if (caption != null) ...[
-              const SizedBox(height: PulsoSpacing.s1),
+              const SizedBox(height: MovvaSpacing.s1),
               Text(
                 caption!,
-                style: PulsoTypography.micro.copyWith(color: color ?? PulsoColors.inkMeta),
+                style: MovvaTypography.micro.copyWith(color: color ?? MovvaColors.inkMeta),
               ),
             ],
           ],

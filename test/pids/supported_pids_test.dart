@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/core/errors.dart';
-import 'package:pulso/core/result.dart';
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/pids/pid_catalog.dart';
-import 'package:pulso/data/obd/pids/supported_pids.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
-import 'package:pulso/data/obd/transport/obd_transport.dart';
+import 'package:movva/core/errors.dart';
+import 'package:movva/core/result.dart';
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/pids/pid_catalog.dart';
+import 'package:movva/data/obd/pids/supported_pids.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/obd/transport/obd_transport.dart';
 
 /// Encaminha tudo para um [MockTransport], só contando quantas vezes cada
 /// comando `01XX` de bitmap foi escrito — para provar que a descoberta

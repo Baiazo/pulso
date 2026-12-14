@@ -1,8 +1,8 @@
 /// Espaçamento e raio — escala base 4 dp (docs/design). Nada acima de
 /// 20 dp em container: canto muito arredondado rouba largura útil de
 /// número tabular e amolece o tom de instrumento.
-class PulsoSpacing {
-  const PulsoSpacing._();
+class MovvaSpacing {
+  const MovvaSpacing._();
 
   static const s1 = 4.0; // valor ↔ unidade
   static const s2 = 8.0; // rótulo ↔ valor
@@ -14,8 +14,8 @@ class PulsoSpacing {
   static const s8 = 48.0; // respiro de estado vazio · alvo mínimo de toque
 }
 
-class PulsoRadius {
-  const PulsoRadius._();
+class MovvaRadius {
+  const MovvaRadius._();
 
   static const chip = 4.0;
   static const button = 8.0;

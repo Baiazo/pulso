@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/core/errors.dart';
-import 'package:pulso/data/obd/elm327/response_parser.dart';
+import 'package:movva/core/errors.dart';
+import 'package:movva/data/obd/elm327/response_parser.dart';
 
 void main() {
   group('parseResponse — dado (Modo 01–0A)', () {

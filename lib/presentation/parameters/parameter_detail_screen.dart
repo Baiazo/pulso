@@ -85,14 +85,14 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
     final severity = pidAnomalies.isEmpty ? null : pidAnomalies.first.severidade;
 
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       appBar: AppBar(
-        backgroundColor: PulsoColors.bg,
+        backgroundColor: MovvaColors.bg,
         elevation: 0,
-        title: Text(def.label, style: PulsoTypography.titleScreen),
+        title: Text(def.label, style: MovvaTypography.titleScreen),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         children: [
           Center(
             child: ArcGauge(
@@ -105,13 +105,13 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
               child: _GaugeCenter(def: def, value: latest.value?.valor),
             ),
           ),
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           _ContextTabs(
             labels: [for (final t in tabs) t.label],
             selected: tabIndex,
             onSelect: (i) => setState(() => _tabIndex = i),
           ),
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
           Row(
             children: [
               _StatChip(
@@ -120,23 +120,23 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
                     ? '${baseline.value!.media.toStringAsFixed(1)} ${def.unit}'
                     : '—',
               ),
-              const SizedBox(width: PulsoSpacing.s6),
+              const SizedBox(width: MovvaSpacing.s6),
               _StatChip(
                 label: 'DESVIO PADRÃO',
                 value: baseline.value != null
                     ? '±${baseline.value!.stdDev.toStringAsFixed(1)}'
                     : '—',
               ),
-              const SizedBox(width: PulsoSpacing.s6),
+              const SizedBox(width: MovvaSpacing.s6),
               _StatChip(
                 label: 'AMOSTRAS',
                 value: baseline.value != null ? '${baseline.value!.n}' : '0',
               ),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s7),
-          Text('ÚLTIMOS 30 MIN', style: PulsoTypography.titleSection),
-          const SizedBox(height: PulsoSpacing.s3),
+          const SizedBox(height: MovvaSpacing.s7),
+          Text('ÚLTIMOS 30 MIN', style: MovvaTypography.titleSection),
+          const SizedBox(height: MovvaSpacing.s3),
           SizedBox(
             height: 200,
             child: _RecentSeriesChart(
@@ -147,12 +147,12 @@ class _ParameterDetailScreenState extends ConsumerState<ParameterDetailScreen> {
             ),
           ),
           if (pidAnomalies.isNotEmpty) ...[
-            const SizedBox(height: PulsoSpacing.s7),
-            Text('MOMENTOS DE DESVIO', style: PulsoTypography.titleSection),
-            const SizedBox(height: PulsoSpacing.s3),
+            const SizedBox(height: MovvaSpacing.s7),
+            Text('MOMENTOS DE DESVIO', style: MovvaTypography.titleSection),
+            const SizedBox(height: MovvaSpacing.s3),
             for (final anomaly in pidAnomalies) _AnomalyTile(anomaly: anomaly, unit: def.unit),
           ],
-          const SizedBox(height: PulsoSpacing.s6),
+          const SizedBox(height: MovvaSpacing.s6),
         ],
       ),
     );
@@ -184,10 +184,10 @@ class _ContextTabs extends StatelessWidget {
         // passar da largura disponível por arredondamento e jogar a
         // terceira aba para a linha de baixo.
         final width =
-            ((constraints.maxWidth - PulsoSpacing.s2 * (_perRow - 1)) / _perRow).floorToDouble();
+            ((constraints.maxWidth - MovvaSpacing.s2 * (_perRow - 1)) / _perRow).floorToDouble();
         return Wrap(
-          spacing: PulsoSpacing.s2,
-          runSpacing: PulsoSpacing.s2,
+          spacing: MovvaSpacing.s2,
+          runSpacing: MovvaSpacing.s2,
           children: [
             for (var i = 0; i < labels.length; i++)
               SizedBox(
@@ -195,19 +195,19 @@ class _ContextTabs extends StatelessWidget {
                 child: GestureDetector(
                   onTap: () => onSelect(i),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: PulsoSpacing.s2),
+                    padding: const EdgeInsets.symmetric(vertical: MovvaSpacing.s2),
                     decoration: BoxDecoration(
-                      color: i == selected ? PulsoColors.surfaceRaised : PulsoColors.surface,
-                      borderRadius: BorderRadius.circular(PulsoRadius.button),
+                      color: i == selected ? MovvaColors.surfaceRaised : MovvaColors.surface,
+                      borderRadius: BorderRadius.circular(MovvaRadius.button),
                       border: Border.all(
-                        color: i == selected ? PulsoColors.accent : PulsoColors.hairline,
+                        color: i == selected ? MovvaColors.accent : MovvaColors.hairline,
                       ),
                     ),
                     child: Text(
                       labels[i],
                       textAlign: TextAlign.center,
-                      style: PulsoTypography.label.copyWith(
-                        color: i == selected ? PulsoColors.ink : PulsoColors.inkMeta,
+                      style: MovvaTypography.label.copyWith(
+                        color: i == selected ? MovvaColors.ink : MovvaColors.inkMeta,
                       ),
                     ),
                   ),
@@ -242,7 +242,7 @@ class _RecentSeriesChart extends ConsumerWidget {
     );
     final readings = readingsAsync.value ?? const [];
     if (readings.isEmpty) {
-      return Center(child: Text('Sem dados ainda', style: PulsoTypography.micro));
+      return Center(child: Text('Sem dados ainda', style: MovvaTypography.micro));
     }
 
     final cutoff = readings.last.ts.subtract(const Duration(minutes: 30));
@@ -277,7 +277,7 @@ class _RecentSeriesChart extends ConsumerWidget {
               reservedSize: 24,
               interval: maxX > 0 ? maxX / 4 : 1,
               getTitlesWidget: (value, meta) =>
-                  Text('${(value / 60).round()} min', style: PulsoTypography.micro),
+                  Text('${(value / 60).round()} min', style: MovvaTypography.micro),
             ),
           ),
         ),
@@ -285,13 +285,13 @@ class _RecentSeriesChart extends ConsumerWidget {
         extraLinesData: ExtraLinesData(
           horizontalLines: [
             if (mean != null)
-              HorizontalLine(y: mean, color: PulsoColors.ink2, strokeWidth: 1, dashArray: const [4, 4]),
+              HorizontalLine(y: mean, color: MovvaColors.ink2, strokeWidth: 1, dashArray: const [4, 4]),
           ],
           verticalLines: [
             for (final x in anomalyMarkers)
               VerticalLine(
                 x: x,
-                color: PulsoColors.attentionInk,
+                color: MovvaColors.attentionInk,
                 strokeWidth: 1,
                 dashArray: const [4, 4],
               ),
@@ -303,14 +303,14 @@ class _RecentSeriesChart extends ConsumerWidget {
                 BetweenBarsData(
                   fromIndex: 1,
                   toIndex: 2,
-                  color: PulsoColors.ink2.withValues(alpha: 0.08),
+                  color: MovvaColors.ink2.withValues(alpha: 0.08),
                 ),
               ],
         lineBarsData: [
           LineChartBarData(
             spots: spots,
             isCurved: false,
-            color: PulsoColors.accent,
+            color: MovvaColors.accent,
             barWidth: 2,
             dotData: const FlDotData(show: false),
           ),
@@ -342,14 +342,14 @@ class _AnomalyTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = severityColor(anomaly.severidade) ?? PulsoColors.ink;
+    final color = severityColor(anomaly.severidade) ?? MovvaColors.ink;
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
       child: Container(
-        padding: const EdgeInsets.all(PulsoSpacing.s3),
+        padding: const EdgeInsets.all(MovvaSpacing.s3),
         decoration: BoxDecoration(
-          color: PulsoColors.surface,
-          borderRadius: BorderRadius.circular(PulsoRadius.card),
+          color: MovvaColors.surface,
+          borderRadius: BorderRadius.circular(MovvaRadius.card),
           border: Border.all(color: color.withValues(alpha: 0.4)),
         ),
         child: Row(
@@ -362,13 +362,13 @@ class _AnomalyTile extends StatelessWidget {
                     '${severityLabel(anomaly.severidade).toUpperCase()} · '
                     '${anomaly.ts.hour.toString().padLeft(2, '0')}:'
                     '${anomaly.ts.minute.toString().padLeft(2, '0')}',
-                    style: PulsoTypography.micro.copyWith(color: color),
+                    style: MovvaTypography.micro.copyWith(color: color),
                   ),
-                  const SizedBox(height: PulsoSpacing.s1),
+                  const SizedBox(height: MovvaSpacing.s1),
                   Text(
                     '${anomaly.valor.toStringAsFixed(1)} $unit — normal é '
                     '${anomaly.mediaEsperada.toStringAsFixed(1)} ±${anomaly.desvioPadrao.toStringAsFixed(1)}',
-                    style: PulsoTypography.body,
+                    style: MovvaTypography.body,
                   ),
                 ],
               ),
@@ -391,8 +391,8 @@ class _GaugeCenter extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(value != null ? value!.toStringAsFixed(1) : '—', style: PulsoTypography.displayGauge),
-        Text(def.unit, style: PulsoTypography.micro),
+        Text(value != null ? value!.toStringAsFixed(1) : '—', style: MovvaTypography.displayGauge),
+        Text(def.unit, style: MovvaTypography.micro),
       ],
     );
   }
@@ -409,8 +409,8 @@ class _StatChip extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.micro),
-        Text(value, style: PulsoTypography.valueMd),
+        Text(label, style: MovvaTypography.micro),
+        Text(value, style: MovvaTypography.valueMd),
       ],
     );
   }

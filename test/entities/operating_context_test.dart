@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/zscore_detector.dart' show debounceKey;
-import 'package:pulso/domain/entities/enums.dart';
+import 'package:movva/domain/analysis/zscore_detector.dart' show debounceKey;
+import 'package:movva/domain/entities/enums.dart';
 
 /// `OperatingContext` deixou de ser enum para acomodar os grupos do
 /// agrupamento (`g<versão>_<índice>`). O que não pode mudar com isso: a

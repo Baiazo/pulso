@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/core/errors.dart';
-import 'package:pulso/data/obd/pids/pid_catalog.dart';
-import 'package:pulso/data/obd/pids/pid_decoder.dart';
+import 'package:movva/core/errors.dart';
+import 'package:movva/data/obd/pids/pid_catalog.dart';
+import 'package:movva/data/obd/pids/pid_decoder.dart';
 
 /// Converte uma string hex ("1AF8") na lista de bytes ([0x1A, 0xF8]) que o
 /// [PidDefinition.decode] espera — já "convertidos de hexadecimal para

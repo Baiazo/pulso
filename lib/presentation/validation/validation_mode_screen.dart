@@ -16,7 +16,7 @@ import '../theme/typography.dart';
 
 /// "Modo de validação" (item 16, RF22): liga `ATH1` em toda consulta e
 /// grava cada par comando/resposta bruta em `raw_frames` — a evidência que
-/// a seção 5.7 do TCC usa para comparar a leitura do Pulso contra a de um
+/// a seção 5.7 do TCC usa para comparar a leitura do Movva contra a de um
 /// scanner comercial. É uma tela alcançada por push (a partir de
 /// Veículo), não uma aba do AppShell — por isso tem Scaffold/AppBar
 /// próprios.
@@ -28,11 +28,11 @@ class ValidationModeScreen extends ConsumerWidget {
     final connectionState = ref.watch(connectionControllerProvider);
 
     return Scaffold(
-      backgroundColor: PulsoColors.bg,
+      backgroundColor: MovvaColors.bg,
       appBar: AppBar(
-        backgroundColor: PulsoColors.bg,
+        backgroundColor: MovvaColors.bg,
         elevation: 0,
-        title: Text('Modo de validação', style: PulsoTypography.titleScreen),
+        title: Text('Modo de validação', style: MovvaTypography.titleScreen),
       ),
       body: SafeArea(
         child: switch (connectionState) {
@@ -43,7 +43,7 @@ class ValidationModeScreen extends ConsumerWidget {
           _ => Center(
               child: Text(
                 'Sem conexão com o adaptador.',
-                style: PulsoTypography.body,
+                style: MovvaTypography.body,
               ),
             ),
         },
@@ -62,21 +62,21 @@ class _ValidationBody extends ConsumerWidget {
     final activeSession = ref.watch(activeSessionProvider);
     if (activeSession == null) {
       return const Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+        child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
       );
     }
 
     return ListView(
-      padding: const EdgeInsets.all(PulsoSpacing.s4),
+      padding: const EdgeInsets.all(MovvaSpacing.s4),
       children: [
         _ValidationSwitch(enabled: activeSession.validationMode, client: client),
-        const SizedBox(height: PulsoSpacing.s6),
+        const SizedBox(height: MovvaSpacing.s6),
         if (activeSession.validationMode)
           _RawFrameList(sessionId: activeSession.sessionId)
         else
           Text(
             'Ligue para começar a gravar o tráfego bruto desta sessão.',
-            style: PulsoTypography.micro,
+            style: MovvaTypography.micro,
           ),
       ],
     );
@@ -92,10 +92,10 @@ class _ValidationSwitch extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Container(
-      padding: const EdgeInsets.all(PulsoSpacing.s4),
+      padding: const EdgeInsets.all(MovvaSpacing.s4),
       decoration: BoxDecoration(
-        color: PulsoColors.surface,
-        borderRadius: BorderRadius.circular(PulsoRadius.card),
+        color: MovvaColors.surface,
+        borderRadius: BorderRadius.circular(MovvaRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,23 +105,23 @@ class _ValidationSwitch extends ConsumerWidget {
               Expanded(
                 child: Text(
                   'Modo de validação',
-                  style: PulsoTypography.label.copyWith(color: PulsoColors.ink),
+                  style: MovvaTypography.label.copyWith(color: MovvaColors.ink),
                 ),
               ),
               Switch(
                 value: enabled,
-                activeThumbColor: PulsoColors.accent,
+                activeThumbColor: MovvaColors.accent,
                 onChanged: (value) =>
                     ref.read(activeSessionProvider.notifier).setValidationMode(value, client),
               ),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s2),
+          const SizedBox(height: MovvaSpacing.s2),
           Text(
             'Liga os cabeçalhos CAN em toda resposta e grava o tráfego bruto '
             'desta sessão — evidência para comparar contra um scanner '
             'comercial.',
-            style: PulsoTypography.body,
+            style: MovvaTypography.body,
           ),
         ],
       ),
@@ -143,11 +143,11 @@ class _RawFrameList extends ConsumerWidget {
         final frames = snapshot.data;
         if (frames == null) {
           return const Center(
-            child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+            child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
           );
         }
         if (frames.isEmpty) {
-          return Text('Nenhum quadro capturado ainda.', style: PulsoTypography.micro);
+          return Text('Nenhum quadro capturado ainda.', style: MovvaTypography.micro);
         }
 
         // `watchForSession` devolve em ordem crescente de `ts` (mesma
@@ -158,8 +158,8 @@ class _RawFrameList extends ConsumerWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('QUADROS CAPTURADOS · ${ordered.length}', style: PulsoTypography.titleSection),
-            const SizedBox(height: PulsoSpacing.s3),
+            Text('QUADROS CAPTURADOS · ${ordered.length}', style: MovvaTypography.titleSection),
+            const SizedBox(height: MovvaSpacing.s3),
             for (final frame in ordered) _RawFrameRow(frame: frame),
           ],
         );
@@ -177,11 +177,11 @@ class _RawFrameRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final decoded = _bestEffortDecode(frame.comando, frame.respostaBruta);
     return Container(
-      margin: const EdgeInsets.only(bottom: PulsoSpacing.s3),
-      padding: const EdgeInsets.all(PulsoSpacing.s3),
+      margin: const EdgeInsets.only(bottom: MovvaSpacing.s3),
+      padding: const EdgeInsets.all(MovvaSpacing.s3),
       decoration: BoxDecoration(
-        color: PulsoColors.surface,
-        borderRadius: BorderRadius.circular(PulsoRadius.card),
+        color: MovvaColors.surface,
+        borderRadius: BorderRadius.circular(MovvaRadius.card),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,14 +189,14 @@ class _RawFrameRow extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(frame.comando, style: PulsoTypography.monoCode),
-              Text(decoded, style: PulsoTypography.monoCode.copyWith(color: PulsoColors.ink2)),
+              Text(frame.comando, style: MovvaTypography.monoCode),
+              Text(decoded, style: MovvaTypography.monoCode.copyWith(color: MovvaColors.ink2)),
             ],
           ),
-          const SizedBox(height: PulsoSpacing.s1),
+          const SizedBox(height: MovvaSpacing.s1),
           Text(
             _trimRawResponse(frame.respostaBruta),
-            style: PulsoTypography.monoCode.copyWith(color: PulsoColors.inkMeta),
+            style: MovvaTypography.monoCode.copyWith(color: MovvaColors.inkMeta),
           ),
         ],
       ),

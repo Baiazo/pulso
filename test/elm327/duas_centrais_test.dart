@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/obd/dtc/dtc_decoder.dart';
-import 'package:pulso/data/obd/elm327/elm327_client.dart';
-import 'package:pulso/data/obd/elm327/elm327_commands.dart';
-import 'package:pulso/data/obd/pids/pid_decoder.dart';
-import 'package:pulso/data/obd/pids/supported_pids.dart';
-import 'package:pulso/data/obd/transport/mock_transport.dart';
+import 'package:movva/data/obd/dtc/dtc_decoder.dart';
+import 'package:movva/data/obd/elm327/elm327_client.dart';
+import 'package:movva/data/obd/elm327/elm327_commands.dart';
+import 'package:movva/data/obd/pids/pid_decoder.dart';
+import 'package:movva/data/obd/pids/supported_pids.dart';
+import 'package:movva/data/obd/transport/mock_transport.dart';
 
 /// O caso do V40 2019 real: motor (7E8) e câmbio (7E9) respondem juntos à
 /// consulta funcional de rotação, velocidade, acelerador e PIDs

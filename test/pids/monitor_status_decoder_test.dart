@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/data/obd/pids/monitor_status_decoder.dart';
+import 'package:movva/data/obd/pids/monitor_status_decoder.dart';
 
 void main() {
   group('decodeMonitorStatus', () {

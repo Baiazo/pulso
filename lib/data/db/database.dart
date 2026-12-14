@@ -51,7 +51,7 @@ class AppDatabase extends _$AppDatabase {
   static QueryExecutor _openConnection() {
     return LazyDatabase(() async {
       final dir = await getApplicationDocumentsDirectory();
-      final file = File(p.join(dir.path, 'pulso.db'));
+      final file = File(p.join(dir.path, 'movva.db'));
       return NativeDatabase.createInBackground(file);
     });
   }

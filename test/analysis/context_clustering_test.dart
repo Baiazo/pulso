@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/context_clustering.dart';
+import 'package:movva/domain/analysis/context_clustering.dart';
 
 // Todos os dados daqui são gerados por fórmula (seno/cosseno do índice),
 // nunca por `Random`: o próprio agrupamento promete determinismo, e um

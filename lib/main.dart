@@ -8,7 +8,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   FlutterForegroundTask.initCommunicationPort();
   _initForegroundTask();
-  runApp(const ProviderScope(child: PulsoApp()));
+  runApp(const ProviderScope(child: MovvaApp()));
 }
 
 /// Configuração do serviço em primeiro plano (item 17, RNF10) — só
@@ -17,9 +17,9 @@ void main() {
 void _initForegroundTask() {
   FlutterForegroundTask.init(
     androidNotificationOptions: AndroidNotificationOptions(
-      channelId: 'pulso_coleta',
+      channelId: 'movva_coleta',
       channelName: 'Coleta em andamento',
-      channelDescription: 'Aparece enquanto o Pulso está lendo o veículo.',
+      channelDescription: 'Aparece enquanto o Movva está lendo o veículo.',
       onlyAlertOnce: true,
     ),
     iosNotificationOptions: const IOSNotificationOptions(

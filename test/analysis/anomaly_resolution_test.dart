@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/anomaly_resolution.dart';
-import 'package:pulso/domain/entities/anomaly.dart';
-import 'package:pulso/domain/entities/enums.dart';
-import 'package:pulso/domain/entities/session.dart';
+import 'package:movva/domain/analysis/anomaly_resolution.dart';
+import 'package:movva/domain/entities/anomaly.dart';
+import 'package:movva/domain/entities/enums.dart';
+import 'package:movva/domain/entities/session.dart';
 
 Session _session(
   int id, {

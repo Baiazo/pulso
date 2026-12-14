@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulso/domain/analysis/context_classifier.dart';
-import 'package:pulso/domain/entities/enums.dart';
+import 'package:movva/domain/analysis/context_classifier.dart';
+import 'package:movva/domain/entities/enums.dart';
 
 void main() {
   group('classifyContext (§12.2) — fronteiras', () {

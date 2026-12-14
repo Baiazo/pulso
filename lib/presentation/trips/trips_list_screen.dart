@@ -33,17 +33,17 @@ class TripsListScreen extends ConsumerWidget {
 
     return vehicleIdAsync.when(
       loading: () => const Center(
-        child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+        child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
       ),
-      error: (error, stack) => Center(child: Text('$error', style: PulsoTypography.body)),
+      error: (error, stack) => Center(child: Text('$error', style: MovvaTypography.body)),
       data: (vehicleId) {
         if (vehicleId == null) return const _EmptyTrips();
         final sessionsAsync = ref.watch(sessionsForVehicleProvider(vehicleId));
         return sessionsAsync.when(
           loading: () => const Center(
-            child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+            child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
           ),
-          error: (error, stack) => Center(child: Text('$error', style: PulsoTypography.body)),
+          error: (error, stack) => Center(child: Text('$error', style: MovvaTypography.body)),
           data: (sessions) {
             final finished = sessions.where((s) => !s.emAndamento).toList();
             if (finished.isEmpty) return const _EmptyTrips();
@@ -70,19 +70,19 @@ class _TripsList extends StatelessWidget {
             withConsumption.length;
 
     return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: PulsoSpacing.s4),
+      padding: const EdgeInsets.symmetric(horizontal: MovvaSpacing.s4),
       children: [
-        const SizedBox(height: PulsoSpacing.s4),
-        const Text('Viagens', style: PulsoTypography.titleScreen),
-        const SizedBox(height: PulsoSpacing.s1),
+        const SizedBox(height: MovvaSpacing.s4),
+        const Text('Viagens', style: MovvaTypography.titleScreen),
+        const SizedBox(height: MovvaSpacing.s1),
         Text(
           '${sessions.length} sessões · ${totalKm.toStringAsFixed(0)} km'
           '${avgConsumption != null ? ' · ${avgConsumption.toStringAsFixed(1)} km/l' : ''}',
-          style: PulsoTypography.micro,
+          style: MovvaTypography.micro,
         ),
-        const SizedBox(height: PulsoSpacing.s5),
+        const SizedBox(height: MovvaSpacing.s5),
         for (final session in sessions) _TripTile(session: session),
-        const SizedBox(height: PulsoSpacing.s6),
+        const SizedBox(height: MovvaSpacing.s6),
       ],
     );
   }
@@ -101,7 +101,7 @@ class _TripTile extends StatelessWidget {
         : (end != null ? '${end.difference(session.iniciadaEm).inMinutes} min' : '—');
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: PulsoSpacing.s3),
+      padding: const EdgeInsets.only(bottom: MovvaSpacing.s3),
       child: Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
@@ -111,7 +111,7 @@ class _TripTile extends StatelessWidget {
             );
           },
           child: Padding(
-            padding: const EdgeInsets.all(PulsoSpacing.s4),
+            padding: const EdgeInsets.all(MovvaSpacing.s4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -121,13 +121,13 @@ class _TripTile extends StatelessWidget {
                       '${_formatDate(session.iniciadaEm)} · '
                       '${_timeFmt.format(session.iniciadaEm)}'
                       '${end != null ? ' → ${_timeFmt.format(end)}' : ''}',
-                      style: PulsoTypography.label.copyWith(color: PulsoColors.ink),
+                      style: MovvaTypography.label.copyWith(color: MovvaColors.ink),
                     ),
                   ],
                 ),
-                const SizedBox(height: PulsoSpacing.s1),
-                Text(durationLabel, style: PulsoTypography.micro),
-                const SizedBox(height: PulsoSpacing.s3),
+                const SizedBox(height: MovvaSpacing.s1),
+                Text(durationLabel, style: MovvaTypography.micro),
+                const SizedBox(height: MovvaSpacing.s3),
                 Row(
                   children: [
                     _StatChip(
@@ -136,7 +136,7 @@ class _TripTile extends StatelessWidget {
                           ? '${session.distanciaKm!.toStringAsFixed(1)} km'
                           : '—',
                     ),
-                    const SizedBox(width: PulsoSpacing.s5),
+                    const SizedBox(width: MovvaSpacing.s5),
                     _StatChip(
                       label: 'CONSUMO',
                       value: session.consumoMedioKml != null
@@ -165,8 +165,8 @@ class _StatChip extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: PulsoTypography.micro),
-        Text(value, style: PulsoTypography.label.copyWith(color: PulsoColors.ink)),
+        Text(label, style: MovvaTypography.micro),
+        Text(value, style: MovvaTypography.label.copyWith(color: MovvaColors.ink)),
       ],
     );
   }
@@ -179,16 +179,16 @@ class _EmptyTrips extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(PulsoSpacing.s6),
+        padding: const EdgeInsets.all(MovvaSpacing.s6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Nenhuma viagem gravada', style: PulsoTypography.titleScreen),
-            const SizedBox(height: PulsoSpacing.s3),
+            const Text('Nenhuma viagem gravada', style: MovvaTypography.titleScreen),
+            const SizedBox(height: MovvaSpacing.s3),
             Text(
               'A gravação começa sozinha quando o app está conectado e o '
               'carro passa dos 5 km/h. Termina quando o motor desliga.',
-              style: PulsoTypography.body,
+              style: MovvaTypography.body,
               textAlign: TextAlign.center,
             ),
           ],

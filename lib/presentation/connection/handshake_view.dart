@@ -18,53 +18,53 @@ class HandshakeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(PulsoSpacing.s4),
+        padding: const EdgeInsets.all(MovvaSpacing.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Negociando protocolo', style: PulsoTypography.titleScreen),
-            const SizedBox(height: PulsoSpacing.s2),
-            Text('Conversando com a central do carro', style: PulsoTypography.body),
-            const SizedBox(height: PulsoSpacing.s1),
+            const Text('Negociando protocolo', style: MovvaTypography.titleScreen),
+            const SizedBox(height: MovvaSpacing.s2),
+            Text('Conversando com a central do carro', style: MovvaTypography.body),
+            const SizedBox(height: MovvaSpacing.s1),
             Text(
               'Leva alguns segundos. Mantenha a ignição ligada.',
-              style: PulsoTypography.micro,
+              style: MovvaTypography.micro,
             ),
-            const SizedBox(height: PulsoSpacing.s7),
+            const SizedBox(height: MovvaSpacing.s7),
             Row(
               children: [
                 const SizedBox(
                   width: 20,
                   height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: PulsoColors.accent),
+                  child: CircularProgressIndicator(strokeWidth: 2, color: MovvaColors.accent),
                 ),
-                const SizedBox(width: PulsoSpacing.s3),
+                const SizedBox(width: MovvaSpacing.s3),
                 Expanded(
-                  child: Text(state.stepLabel, style: PulsoTypography.label.copyWith(color: PulsoColors.ink)),
+                  child: Text(state.stepLabel, style: MovvaTypography.label.copyWith(color: MovvaColors.ink)),
                 ),
               ],
             ),
-            const SizedBox(height: PulsoSpacing.s6),
+            const SizedBox(height: MovvaSpacing.s6),
             Expanded(
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(PulsoSpacing.s4),
+                padding: const EdgeInsets.all(MovvaSpacing.s4),
                 decoration: BoxDecoration(
-                  color: PulsoColors.surface,
+                  color: MovvaColors.surface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: PulsoColors.hairline),
+                  border: Border.all(color: MovvaColors.hairline),
                 ),
                 child: ListView(
                   reverse: true,
                   children: [
                     for (final line in state.log.reversed)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: PulsoSpacing.s1),
+                        padding: const EdgeInsets.only(bottom: MovvaSpacing.s1),
                         child: Text.rich(
                           TextSpan(
                             children: [
-                              TextSpan(text: '> ${line.command}    ', style: PulsoTypography.monoCode.copyWith(color: PulsoColors.inkMeta)),
-                              TextSpan(text: line.response, style: PulsoTypography.monoCode),
+                              TextSpan(text: '> ${line.command}    ', style: MovvaTypography.monoCode.copyWith(color: MovvaColors.inkMeta)),
+                              TextSpan(text: line.response, style: MovvaTypography.monoCode),
                             ],
                           ),
                         ),
@@ -73,7 +73,7 @@ class HandshakeView extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: PulsoSpacing.s4),
+            const SizedBox(height: MovvaSpacing.s4),
             OutlinedButton(onPressed: onCancel, child: const Text('CANCELAR')),
           ],
         ),
